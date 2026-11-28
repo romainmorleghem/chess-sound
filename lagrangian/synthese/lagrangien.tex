@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{or}{HTML}{C8901A}
+\definecolor{bleu}{HTML}{2F6DB5}
+\definecolor{rouge}{HTML}{C8442A}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{exemple}[definition]{Exemple}
+\newtheorem{remarque}[definition]{Remarque}
+\theoremstyle{plain}
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemme}[definition]{Lemme}
+
+\tcolorboxenvironment{theoreme}{colback=bleu!5,colframe=bleu!60,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt}
+\tcolorboxenvironment{definition}{colback=or!6,colframe=or!70,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ddt}{\frac{\dd}{\dd t}}
+\newcommand{\Cinf}{C^\infty}
+
+\title{\textbf{Le formalisme lagrangien}\\[2mm]\large Définitions, théorèmes et exemples}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+\begin{abstract}
+Cette synthèse présente la mécanique lagrangienne sous une forme mathématiquement précise :
+espace des configurations (une variété), fibré tangent, action, principe de l'action stationnaire,
+équations d'Euler--Lagrange, lois de conservation et théorème de Noether. Chaque notion est
+illustrée par des exemples classiques : chute libre, oscillateur, pendule, problème de Kepler,
+particule chargée, géodésiques, référentiel tournant, particule relativiste.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Le cadre géométrique}
+%======================================================================
+
+\subsection{Variétés et coordonnées}
+
+\begin{definition}[Variété lisse]
+Une \emph{variété lisse de dimension $n$} est un espace topologique $M$ séparé, à base dénombrable,
+muni d'un \emph{atlas} : une famille de \emph{cartes} $(U_\alpha,\varphi_\alpha)$ où les $U_\alpha$
+sont des ouverts recouvrant $M$ et $\varphi_\alpha : U_\alpha \to \varphi_\alpha(U_\alpha)\subset\R^n$
+des homéomorphismes, tels que les \emph{changements de cartes}
+$\varphi_\beta\circ\varphi_\alpha^{-1}$ soient $\Cinf$ là où ils sont définis.
+Une carte fournit des \emph{coordonnées locales} $q=(q^1,\dots,q^n)$.
+\end{definition}
+
+En mécanique, $M$ est l'\emph{espace des configurations} : l'ensemble des positions possibles du système.
+Sa dimension est le nombre de \emph{degrés de liberté}.
+
+\begin{exemple}
+\begin{itemize}[nosep]
+\item Une particule libre dans l'espace : $M=\R^3$ ; dans un plan : $M=\R^2$, $q=(x,y)$.
+\item Le pendule simple (tige rigide de longueur $\ell$, mouvement plan) : $M=S^1$, le cercle.
+Une seule coordonnée $\theta$ ne couvre pas tout le cercle sans saut : il faut deux cartes, par exemple
+$\theta\in\,]-\pi,\pi[$ et $\theta'\in\,]0,2\pi[$, avec $\theta'=\theta$ ou $\theta+2\pi$ sur les recouvrements.
+\item Le pendule double : $M=S^1\times S^1$ (un tore). Un solide en rotation autour d'un point fixe : $M=SO(3)$.
+\item $N$ particules libres dans l'espace : $M=\R^{3N}$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Vecteurs tangents}
+
+Sur une variété, on ne peut pas soustraire deux points pour obtenir une vitesse. On définit un
+vecteur tangent par son action sur les fonctions.
+
+\begin{definition}[Espace tangent]
+Soit $q\in M$. Pour une courbe lisse $\gamma:\,]-1,1[\,\to M$ avec $\gamma(0)=q$, on pose
+\[
+v_\gamma(\varphi)=\ddt\Big|_{t=0}\varphi(\gamma(t)), \qquad \varphi\in\Cinf(M).
+\]
+L'\emph{espace tangent} $T_qM$ est l'ensemble des applications $v_\gamma:\Cinf(M)\to\R$ ainsi obtenues.
+\end{definition}
+
+\begin{theoreme}[Caractérisation algébrique]
+$T_qM$ coïncide avec l'ensemble des \emph{dérivations en $q$} : les applications linéaires
+$v:\Cinf(M)\to\R$ vérifiant la règle de Leibniz
+\[
+v(\varphi\psi)=v(\varphi)\,\psi(q)+\varphi(q)\,v(\psi).
+\]
+C'est un espace vectoriel de dimension $n$. Dans une carte, les dérivations
+$\big(\pd{}{q^1}\big)_q,\dots,\big(\pd{}{q^n}\big)_q$ en forment une base, et tout $v\in T_qM$ s'écrit
+$v=\sum_i v^i\,\pd{}{q^i}$ avec $v^i=v(q^i)$.
+\end{theoreme}
+
+\begin{definition}[Fibré tangent]
+Le \emph{fibré tangent} est l'union disjointe $TM=\bigsqcup_{q\in M}T_qM$, dont les éléments sont les couples
+$(q,v)$ avec $v\in T_qM$, muni de la projection $\pi:TM\to M$, $(q,v)\mapsto q$.
+C'est une variété lisse de dimension $2n$.
+\end{definition}
+
+\begin{definition}[Coordonnées standard]
+Une carte $(q^1,\dots,q^n)$ de $M$ induit sur $\pi^{-1}(U)\subset TM$ les coordonnées
+\[
+(q,v)\longmapsto(q^1,\dots,q^n,\,v^1,\dots,v^n),\qquad v=\textstyle\sum_i v^i\,\pd{}{q^i}.
+\]
+On note traditionnellement $\dot q^i:=v^i$. \textbf{Attention :} à ce stade, $\dot q^i$ est une
+\emph{coordonnée indépendante} sur $TM$ et non la dérivée de quoi que ce soit ; elle ne coïncide avec
+une dérivée temporelle que le long d'un chemin (proposition~\ref{prop:releve}).
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick,bleu] (0,0) circle (1.3);
+  \foreach \a in {0,30,...,330}{
+    \draw[or] ($(\a:1.3)+(\a+90:1.1)$) -- ($(\a:1.3)+(\a-90:1.1)$);
+  }
+  \node[font=\small] at (0,-2.3) {$M=S^1$ et ses droites tangentes};
+  \begin{scope}[xshift=7.2cm]
+    \draw[->] (-2.2,0) -- (2.4,0) node[right] {$\theta$};
+    \draw[->] (0,-1.7) -- (0,1.9) node[above] {$\dot\theta$};
+    \foreach \x in {-2,-1.6,...,2}{ \draw[or] (\x,-1.5) -- (\x,1.5); }
+    \draw[dashed] (-2.0,-1.5) -- (-2.0,1.5); \draw[dashed] (2.0,-1.5) -- (2.0,1.5);
+    \node[below] at (-2.0,-1.5) {$-\pi$}; \node[below] at (2.0,-1.5) {$\pi$};
+    \node[font=\small] at (0.2,-2.3) {$TS^1\simeq S^1\times\R$ : un cylindre (bords $\pm\pi$ identifiés)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Le fibré tangent du cercle, espace des états du pendule.}
+\end{figure}
+
+\begin{exemple}
+$T\R^n=\R^n\times\R^n$ (position, vitesse) ; $TS^1\simeq S^1\times\R$ (angle, vitesse angulaire), un cylindre.
+\end{exemple}
+
+\begin{definition}[Application dérivée]
+Soit $f:M\to N$ lisse. Sa différentielle en $q$ est $T_qf:T_qM\to T_{f(q)}N$,
+$(T_qf)(v)(\varphi)=v(\varphi\circ f)$ pour $\varphi\in\Cinf(N)$. L'\emph{application dérivée} est
+\[
+f_*:TM\to TN,\qquad f_*(q,v)=\big(f(q),\,(T_qf)(v)\big).
+\]
+En coordonnées, $(T_qf)(v)^j=\sum_i \pd{f^j}{q^i}(q)\,v^i$ : c'est la matrice jacobienne.
+\end{definition}
+
+\begin{exemple}[Énergie cinétique du pendule]
+L'application $f:S^1\to\R^2$, $f(\theta)=(\ell\sin\theta,-\ell\cos\theta)$ place la masse dans le plan.
+Elle envoie $\dot\theta\,\pd{}{\theta}$ sur la vitesse $\ell\dot\theta(\cos\theta,\sin\theta)$ de la masse, d'où
+$T=\frac12 m\,|f_*v|^2=\frac12 m\ell^2\dot\theta^2$.
+\end{exemple}
+
+%======================================================================
+\section{Action et principe de l'action stationnaire}
+%======================================================================
+
+\begin{definition}[Système lagrangien]
+Un \emph{système lagrangien} est un couple $(M,L)$ formé d'une variété lisse $M$ et d'une fonction lisse
+$L:TM\times\R\to\R$, le \emph{lagrangien}. En mécanique newtonienne non relativiste, typiquement $L=T-V$
+(énergie cinétique moins énergie potentielle).
+\end{definition}
+
+\begin{definition}[Chemins et variations]
+Soient $t_0<t_1$ et $q_0,q_1\in M$. On note
+\[
+\mathcal P=\mathcal P(M)_{q_0,t_0}^{q_1,t_1}=\big\{\gamma:[t_0,t_1]\to M \text{ lisse} \;\big|\; \gamma(t_0)=q_0,\ \gamma(t_1)=q_1\big\},
+\]
+un espace de dimension infinie. Une \emph{variation} de $\gamma\in\mathcal P$ est une application lisse
+$[t_0,t_1]\times\,]-\varepsilon_0,\varepsilon_0[\,\to M$, $(t,\varepsilon)\mapsto\gamma_\varepsilon(t)$, telle que
+$\gamma_0=\gamma$ et $\gamma_\varepsilon\in\mathcal P$ pour tout $\varepsilon$ (extrémités fixes).
+\end{definition}
+
+\begin{definition}[Relevé tangent]
+Le \emph{relevé tangent} d'un chemin $\gamma$ est $\gamma':[t_0,t_1]\to TM$,
+$\gamma'(t)=\gamma_*\big(t,\pd{}{t}\big)$ : la position et la vitesse à l'instant $t$.
+\end{definition}
+
+\begin{proposition}\label{prop:releve}
+Si $\gamma(t)=(q^1(t),\dots,q^n(t))$ dans une carte, alors en coordonnées standard
+$\gamma'(t)=\big(q(t),\ \frac{\dd q}{\dd t}(t)\big)$. Le long du chemin, et seulement là, la coordonnée $\dot q$
+prend la valeur de la dérivée de $q$.
+\end{proposition}
+
+\begin{definition}[Action]
+L'\emph{action} est la fonctionnelle
+\[
+S:\mathcal P\to\R,\qquad S(\gamma)=\int_{t_0}^{t_1}L\big(\gamma'(t),t\big)\,\dd t=\int_{t_0}^{t_1}L\big(q(t),\dot q(t),t\big)\,\dd t.
+\]
+\end{definition}
+
+\begin{tcolorbox}[colback=rouge!4,colframe=rouge!70,boxrule=0.6pt,arc=2pt,title={Principe de l'action stationnaire (Hamilton)}]
+Un chemin $\gamma\in\mathcal P$ décrit un mouvement physique du système $(M,L)$ si et seulement si c'est un
+\emph{point critique} de $S$ :
+\[
+\frac{\dd}{\dd\varepsilon}\,S(\gamma_\varepsilon)\Big|_{\varepsilon=0}=0\qquad\text{pour toute variation }\gamma_\varepsilon\text{ de }\gamma.
+\]
+\end{tcolorbox}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.92\linewidth]{fig/action.pdf}
+\caption{Balle lancée verticalement ($y(0)=y(1)=0$). À gauche, la trajectoire réelle (or) et des chemins
+$y+\varepsilon\sin(\pi t)$ ; à droite, l'action en fonction de $\varepsilon$ : elle est stationnaire en $\varepsilon=0$.}
+\end{figure}
+
+\begin{remarque}[« Moindre » action ?]
+Le nom historique est trompeur : la trajectoire physique est un point \emph{stationnaire}, pas forcément un
+minimum. Pour l'oscillateur harmonique (exemple~\ref{ex:osc}), elle est un minimum si et seulement si la durée
+est inférieure à une demi-période ; au-delà, l'action est un point-selle. Le premier instant où la minimalité
+se perd est un \emph{point conjugué} (théorie de Jacobi).
+\end{remarque}
+
+%======================================================================
+\section{Les équations d'Euler--Lagrange}
+%======================================================================
+
+\begin{lemme}[Lemme fondamental du calcul des variations]
+Si $f:[t_0,t_1]\to\R$ est continue et $\int_{t_0}^{t_1}f(t)\,\eta(t)\,\dd t=0$ pour toute fonction lisse $\eta$
+nulle en $t_0$ et $t_1$, alors $f\equiv0$.
+\end{lemme}
+\begin{proof}
+Si $f(t^*)>0$, $f>0$ sur un intervalle $I\ni t^*$ par continuité ; une « bosse » lisse $\eta\ge0$ à support
+dans $I$, non nulle, donne $\int f\eta>0$ : contradiction.
+\end{proof}
+
+\begin{theoreme}[Euler--Lagrange]
+En coordonnées standard, $\gamma$ est un point critique de $S$ si et seulement si, pour tout $t$,
+\[
+\boxed{\ \ddt\Big(\pd{L}{\dot q^i}\big(q(t),\dot q(t),t\big)\Big)=\pd{L}{q^i}\big(q(t),\dot q(t),t\big),\qquad i=1,\dots,n.\ }
+\]
+\end{theoreme}
+\begin{proof}
+Soit $\gamma_\varepsilon(t)=q(t,\varepsilon)$ une variation, et $\eta^i=\partial_\varepsilon q^i|_{\varepsilon=0}$, nulle aux extrémités.
+En dérivant sous l'intégrale (somme sur $i$ implicite),
+\[
+\frac{\dd}{\dd\varepsilon}S(\gamma_\varepsilon)\Big|_0=\int_{t_0}^{t_1}\Big(\eta^i\pd{L}{q^i}+\dot\eta^i\pd{L}{\dot q^i}\Big)\dd t
+=\Big[\eta^i\pd{L}{\dot q^i}\Big]_{t_0}^{t_1}+\int_{t_0}^{t_1}\eta^i\Big(\pd{L}{q^i}-\ddt\pd{L}{\dot q^i}\Big)\dd t,
+\]
+où l'on a utilisé $\partial_\varepsilon\dot q=\ddt\partial_\varepsilon q$ (le long des chemins, $\dot q$ est la dérivée de $q$)
+et une intégration par parties. Le terme de bord est nul. Comme les $\eta^i$ sont arbitraires (nulles aux bords),
+le lemme fondamental conclut ; la réciproque est immédiate.
+\end{proof}
+
+Dans la lecture newtonienne, $p_i:=\pd{L}{\dot q^i}$ est le \emph{moment conjugué} (impulsion généralisée)
+et $\pd{L}{q^i}$ la \emph{force généralisée} : $\dot p_i=\pd{L}{q^i}$.
+
+\begin{proposition}[Covariance]
+Les équations d'Euler--Lagrange ont la même forme dans toute carte : si $Q=Q(q,t)$ est un changement de
+coordonnées et $\tilde L(Q,\dot Q,t)=L(q,\dot q,t)$, les équations pour $\tilde L$ en $Q$ sont équivalentes à celles
+pour $L$ en $q$. Cela découle de ce que le principe variationnel ne fait référence à aucune coordonnée.
+\end{proposition}
+
+\begin{proposition}[Lagrangiens équivalents]
+Si $F:M\times\R\to\R$ est lisse, $L'=L+\ddt F(q,t)=L+\pd{F}{q^i}\dot q^i+\pd{F}{t}$ a les mêmes équations
+d'Euler--Lagrange que $L$ : son action ne diffère que de $F(q_1,t_1)-F(q_0,t_0)$, constant sur $\mathcal P$.
+\end{proposition}
+
+\begin{proposition}[Contraintes holonomes et multiplicateurs de Lagrange]
+Si le système est astreint à $f(q,t)=0$, les mouvements sont les points critiques de
+$\tilde L=L+\lambda f$, où $\lambda(t)$ est traité comme une coordonnée supplémentaire :
+\[
+\ddt\pd{L}{\dot q^i}-\pd{L}{q^i}=\lambda\,\pd{f}{q^i},\qquad f(q,t)=0.
+\]
+Le terme $\lambda\,\nabla f$ est la force de contrainte (normale à la surface $f=0$).
+\end{proposition}
+
+%======================================================================
+\section{Exemples fondamentaux}
+%======================================================================
+
+\begin{exemple}[Particule dans un potentiel : on retrouve Newton]
+$M=\R^3$, $L=\frac12 m|\dot{\mathbf r}|^2-V(\mathbf r)$. Alors $\mathbf p=m\dot{\mathbf r}$ et
+$m\ddot{\mathbf r}=-\nabla V$. En particulier, la \emph{chute libre}, $L=\frac12 m(\dot x^2+\dot y^2)-mgy$,
+donne $\ddot x=0$, $\ddot y=-g$, et la trajectoire est la parabole $y=-\frac{g}{2}\big(\frac{x}{v_x}\big)^2+v_y\frac{x}{v_x}$.
+\end{exemple}
+
+\begin{exemple}[Oscillateur harmonique ; minimum ou non]\label{ex:osc}
+$L=\frac12 m\dot q^2-\frac12 m\omega^2q^2$ donne $\ddot q+\omega^2q=0$. Pour une variation $q+\varepsilon\eta$ d'une
+solution, l'action étant quadratique,
+\[
+S(q+\varepsilon\eta)-S(q)=\frac{\varepsilon^2}{2}\,m\int_{t_0}^{t_1}\big(\dot\eta^2-\omega^2\eta^2\big)\dd t .
+\]
+Avec $\eta_k=\sin\frac{k\pi(t-t_0)}{T}$, $T=t_1-t_0$, cette quantité vaut $\frac{\varepsilon^2 mT}{4}\big(\frac{k^2\pi^2}{T^2}-\omega^2\big)$.
+Comme les $\eta_k$ forment une base hilbertienne et que $\int(\dot\eta^2-\omega^2\eta^2)$ y est diagonale, l'action
+est un \emph{minimum} si et seulement si $T<\pi/\omega$ ; pour $T>\pi/\omega$, la direction $\eta_1$ la fait décroître.
+\end{exemple}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.55\linewidth]{fig/oscillateur.pdf}
+\caption{Oscillateur ($\omega=1$), variation $\eta_1$ : minimum si $T<\pi$, point-selle sinon.}
+\end{figure}
+
+\begin{exemple}[Pendule simple, deux méthodes]
+\emph{(a) Coordonnée adaptée.} $M=S^1$, $L=\frac12 m\ell^2\dot\theta^2+mg\ell\cos\theta$ : en une ligne,
+$\ddot\theta+\frac{g}{\ell}\sin\theta=0$. La tension de la tige n'apparaît jamais.
+
+\emph{(b) Contrainte.} $M=\R^2$, $\tilde L=\frac12 m(\dot x^2+\dot y^2)-mgy+\lambda(x^2+y^2-\ell^2)$ :
+\[
+m\ddot x=2\lambda x,\qquad m\ddot y=-mg+2\lambda y,\qquad x^2+y^2=\ell^2 .
+\]
+La force de contrainte $2\lambda(x,y)=2\lambda\ell\,\mathbf e_r$ est la tension $-T\mathbf e_r$ : $\lambda=-T/(2\ell)$, avec
+$T=mg\cos\theta+m\ell\dot\theta^2$. Le multiplicateur mesure la force de contrainte.
+\end{exemple}
+
+\begin{exemple}[Problème de Kepler]
+$L=\frac12 m(\dot r^2+r^2\dot\theta^2)+\frac{k}{r}$ en coordonnées polaires. La coordonnée $\theta$ est
+\emph{cyclique} ($\partial L/\partial\theta=0$) : le moment conjugué $p_\theta=mr^2\dot\theta=:\ell_z$ est conservé,
+ce qui équivaut à la loi des aires $\dd A/\dd t=\ell_z/(2m)$. L'équation radiale s'écrit
+\[
+m\ddot r=-V_{\mathrm{eff}}'(r),\qquad V_{\mathrm{eff}}(r)=\frac{\ell_z^2}{2mr^2}-\frac{k}{r},
+\]
+problème à un degré de liberté : orbites liées pour $E<0$ (ellipses), non liées pour $E\ge0$.
+\end{exemple}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.92\linewidth]{fig/kepler.pdf}
+\caption{Potentiel effectif de Kepler et loi des aires.}
+\end{figure}
+
+\begin{exemple}[Particule chargée dans un champ électromagnétique]
+Avec les potentiels $(\phi,\mathbf A)$, $L=\frac12 m|\dot{\mathbf r}|^2-q\phi(\mathbf r,t)+q\,\dot{\mathbf r}\cdot\mathbf A(\mathbf r,t)$.
+Le moment conjugué est $\mathbf p=m\dot{\mathbf r}+q\mathbf A$ (différent de $m\dot{\mathbf r}$) et Euler--Lagrange donne la force de Lorentz
+\[
+m\ddot{\mathbf r}=q\big(\mathbf E+\dot{\mathbf r}\times\mathbf B\big),\qquad \mathbf E=-\nabla\phi-\partial_t\mathbf A,\quad \mathbf B=\nabla\times\mathbf A.
+\]
+Ce lagrangien n'est pas de la forme $T-V$. Un changement de jauge $\phi\to\phi-\partial_t\chi$, $\mathbf A\to\mathbf A+\nabla\chi$
+ajoute à $L$ la dérivée totale $q\,\dd\chi/\dd t$ : les équations sont inchangées.
+\end{exemple}
+
+\begin{exemple}[Géodésiques]
+Sur une variété riemannienne $(M,g)$, $L=\frac12 g_{ij}(q)\,\dot q^i\dot q^j$ (énergie cinétique d'une particule libre).
+Euler--Lagrange donne l'\emph{équation des géodésiques}
+\[
+\ddot q^k+\Gamma^k_{ij}\,\dot q^i\dot q^j=0,\qquad \Gamma^k_{ij}=\tfrac12 g^{kl}\big(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\big).
+\]
+Sur la sphère de rayon $R$, $L=\frac{R^2}{2}(\dot\vartheta^2+\sin^2\vartheta\,\dot\varphi^2)$ : $\varphi$ est cyclique,
+$\sin^2\vartheta\,\dot\varphi$ est conservé, et les solutions sont les grands cercles. C'est le cadre de la relativité générale.
+\end{exemple}
+
+\begin{exemple}[Référentiel tournant]
+Dans un repère tournant à vitesse angulaire constante $\boldsymbol\Omega$, la vitesse absolue est
+$\dot{\mathbf r}+\boldsymbol\Omega\times\mathbf r$, d'où $L=\frac12 m|\dot{\mathbf r}+\boldsymbol\Omega\times\mathbf r|^2-V(\mathbf r)$, et
+\[
+m\ddot{\mathbf r}=-\nabla V-2m\,\boldsymbol\Omega\times\dot{\mathbf r}-m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r) :
+\]
+les forces de Coriolis et centrifuge sortent du calcul, sans raisonnement sur les référentiels.
+\end{exemple}
+
+\begin{exemple}[Particule relativiste]
+$L=-mc^2\sqrt{1-|\dot{\mathbf r}|^2/c^2}-V(\mathbf r)$ donne $\mathbf p=\gamma m\dot{\mathbf r}$, $\gamma=(1-v^2/c^2)^{-1/2}$, et
+$\ddt(\gamma m\dot{\mathbf r})=-\nabla V$ ; l'énergie (section~\ref{sec:energie}) vaut $\gamma mc^2+V$.
+Pour $v\ll c$, $L\simeq-mc^2+\frac12 mv^2-V$ : on retrouve $T-V$ à une constante près.
+\end{exemple}
+
+%======================================================================
+\section{Lois de conservation}\label{sec:energie}
+%======================================================================
+
+\begin{definition}[Loi de conservation]
+Une \emph{loi de conservation} (ou intégrale première) de $(M,L)$ est une fonction lisse $I:TM\times\R\to\R$
+telle que $\ddt\,I(\gamma'(t),t)=0$ pour tout mouvement physique $\gamma$.
+\end{definition}
+
+\begin{proposition}[Coordonnée cyclique]
+Si $\partial L/\partial q^k=0$, le moment conjugué $p_k=\partial L/\partial\dot q^k$ est conservé (Euler--Lagrange).
+\end{proposition}
+
+\begin{definition}[Énergie]
+L'\emph{énergie} (fonction de Jacobi) est $E(q,\dot q,t)=\sum_i\dot q^i\,\pd{L}{\dot q^i}-L$.
+\end{definition}
+
+\begin{theoreme}
+Le long d'un mouvement, $\ddt E=-\pd{L}{t}$. En particulier, si $L$ ne dépend pas explicitement du temps,
+l'énergie est conservée.
+\end{theoreme}
+\begin{proof}
+$\ddt E=\ddot q^i\pd{L}{\dot q^i}+\dot q^i\ddt\pd{L}{\dot q^i}-\pd{L}{q^i}\dot q^i-\pd{L}{\dot q^i}\ddot q^i-\pd{L}{t}=-\pd{L}{t}$
+par Euler--Lagrange.
+\end{proof}
+
+\begin{exemple}
+Si $L=T-V$ avec $T$ quadratique en $\dot q$, le théorème d'Euler sur les fonctions homogènes donne
+$\sum\dot q^i\,\partial T/\partial\dot q^i=2T$, d'où $E=T+V$. Pour le pendule,
+$E=\frac12 m\ell^2\dot\theta^2-mg\ell\cos\theta$ : les mouvements restent sur ses lignes de niveau dans $TS^1$.
+\end{exemple}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.62\linewidth]{fig/pendule.pdf}
+\caption{Portrait de phase du pendule : oscillations (courbes fermées), rotations (courbes ouvertes), séparatrice.}
+\end{figure}
+
+%======================================================================
+\section{Symétries et théorème de Noether}
+%======================================================================
+
+\begin{definition}[Symétrie]
+Soit $(M,L)$ avec $L$ indépendant du temps. Un difféomorphisme $g:M\to M$ est une \emph{symétrie} si
+$L\big(g_*(v)\big)=L(v)$ pour tout $v\in TM$. Un \emph{groupe à un paramètre de symétries} est une famille
+lisse $(g_s)_{s\in\R}$ de symétries avec $g_0=\mathrm{id}$ et $g_{s+s'}=g_s\circ g_{s'}$ ; son générateur est le
+champ de vecteurs $X(q)=\frac{\dd}{\dd s}g_s(q)\big|_{s=0}$.
+\end{definition}
+
+\begin{theoreme}[Noether, 1918]
+Si $(g_s)$ est un groupe à un paramètre de symétries de $(M,L)$, alors
+\[
+I(q,\dot q)=\sum_i\pd{L}{\dot q^i}(q,\dot q)\,X^i(q)=\sum_i p_i\,\frac{\dd g_s^i}{\dd s}\Big|_{s=0}
+\]
+est une loi de conservation.
+\end{theoreme}
+\begin{proof}
+Soit $q(t)$ un mouvement. Pour tout $s$, $L\big(g_s(q),\,\pd{g_s}{q}\dot q\big)=L(q,\dot q)$. En dérivant en $s=0$,
+et en notant que $\frac{\dd}{\dd s}\big(\pd{g_s}{q}\dot q\big)\big|_0=\pd{X}{q}\dot q=\ddt X(q(t))$,
+\[
+0=X^i\pd{L}{q^i}+\Big(\ddt X^i\Big)\pd{L}{\dot q^i}=X^i\ddt\pd{L}{\dot q^i}+\Big(\ddt X^i\Big)\pd{L}{\dot q^i}=\ddt\Big(X^i\pd{L}{\dot q^i}\Big),
+\]
+où l'on a utilisé Euler--Lagrange dans la deuxième égalité.
+\end{proof}
+
+\begin{exemple}[Les grands théorèmes de conservation]
+\begin{itemize}[nosep]
+\item \emph{Translations} $\mathbf r_a\mapsto\mathbf r_a+s\mathbf u$ (pour toutes les particules) : si $L$ est invariant,
+$\mathbf P\cdot\mathbf u=\sum_a\mathbf p_a\cdot\mathbf u$ est conservé (quantité de mouvement).
+Pour la chute libre, seule la translation horizontale est une symétrie : $m\dot x$ est conservé, pas $m\dot y$.
+\item \emph{Rotations} autour de l'axe $\mathbf u$ : $X(\mathbf r)=\mathbf u\times\mathbf r$, d'où $I=\mathbf u\cdot\sum_a\mathbf r_a\times\mathbf p_a$
+(moment cinétique). Pour Kepler, c'est $\ell_z$ et la loi des aires. Pour le pendule, $\theta\mapsto\theta+s$ n'est pas
+une symétrie ($\cos\theta$ change) : $\dot\theta$ n'est pas conservé.
+\item \emph{Translations dans le temps} : si $\partial L/\partial t=0$, l'énergie est conservée (section~\ref{sec:energie}).
+\end{itemize}
+\end{exemple}
+
+\begin{proposition}[Noether avec dérivée totale]
+Si l'on a seulement $\frac{\dd}{\dd s}L\big((g_s)_*v\big)\big|_{s=0}=\ddt F(q,t)$ (le lagrangien change d'une dérivée totale),
+alors $I=\sum_ip_iX^i-F$ est conservé. La même démonstration vaut si le générateur $X$ dépend aussi du temps, $X=X(q,t)$.
+\end{proposition}
+\begin{exemple}[Transformations de Galilée]
+Pour des particules libres, $L=\sum_a\frac12 m_a|\dot{\mathbf r}_a|^2$, la transformation
+$\mathbf r_a\mapsto\mathbf r_a+s\mathbf u\,t$ donne $\frac{\dd}{\dd s}L\big|_0=\ddt\big(\sum_am_a\mathbf u\cdot\mathbf r_a\big)$. La quantité conservée
+$\mathbf u\cdot\big(\mathbf P\,t-\sum_am_a\mathbf r_a\big)$ exprime que le centre de masse se déplace à vitesse constante.
+\end{exemple}
+
+%======================================================================
+\section{Ouvertures}
+%======================================================================
+
+\paragraph{Formulation hamiltonienne.} Si la \emph{transformation de Legendre} $(q,\dot q)\mapsto(q,p)$, $p_i=\partial L/\partial\dot q^i$,
+est un difféomorphisme (lagrangien \emph{régulier} : $\det\big(\partial^2L/\partial\dot q^i\partial\dot q^j\big)\neq0$), on définit sur le
+fibré cotangent $T^*M$ le hamiltonien $H(q,p,t)=p_i\dot q^i-L$, et Euler--Lagrange équivaut à
+\[
+\dot q^i=\pd{H}{p_i},\qquad \dot p_i=-\pd{H}{q^i}.
+\]
+$H$ est l'énergie exprimée en $(q,p)$ : c'est le point de départ de la géométrie symplectique et de la mécanique quantique canonique.
+
+\paragraph{Théorie des champs.} Pour un champ $\varphi(x)$ sur l'espace-temps, $S=\int\mathcal L(\varphi,\partial_\mu\varphi)\,\dd^4x$ et
+$\partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\varphi)}=\frac{\partial\mathcal L}{\partial\varphi}$. Avec
+$\mathcal L=\frac12\partial_\mu\varphi\,\partial^\mu\varphi-\frac12 m^2\varphi^2$ (signature $+\,-\,-\,-$), on obtient l'équation de Klein--Gordon
+$(\Box+m^2)\varphi=0$. Le modèle standard et la relativité générale s'écrivent ainsi, schématiquement
+$\mathcal L=\sqrt{-g}\,\big(\frac{R}{16\pi G}-\frac14F_{\mu\nu}F^{\mu\nu}+\bar\psi\,i\gamma^\mu D_\mu\psi+\dots\big)$, et le théorème de Noether
+relie leurs symétries aux charges conservées.
+
+\paragraph{Mécanique quantique.} Dans la formulation de Feynman, l'amplitude de transition est une « somme »
+sur tous les chemins de $e^{iS[\gamma]/\hbar}$. Loin des chemins stationnaires, les phases varient vite et se compensent ;
+près d'eux, elles s'ajoutent (phase stationnaire). Dans la limite $\hbar\to0$, seuls comptent les chemins classiques :
+le principe de l'action stationnaire apparaît comme la limite classique de la mécanique quantique.
+
+\vspace{4mm}
+\noindent\textbf{Résumé.}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}
+espace des configurations & variété $M$, états dans $TM$\\
+loi du mouvement & points critiques de $S=\int L\,\dd t$ \ $\Longleftrightarrow$ \ $\ddt\pd{L}{\dot q}=\pd{L}{q}$\\
+coordonnées & libres (covariance), contraintes par multiplicateurs\\
+conservation & coordonnée cyclique $\Rightarrow p_k$ ; $\partial_tL=0\Rightarrow E$ ; symétrie $\Rightarrow$ Noether\\
+\end{tabular}
+\end{center}
+
+\end{document}
