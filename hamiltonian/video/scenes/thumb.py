@@ -36,7 +36,7 @@ class Thumbnail(Scene):
             m.set_stroke(BG, 6, background=True)
         tag.next_to(txt, UP, buff=0.4, aligned_edge=LEFT)
         mins = VGroup(Circle(radius=0.62, color=FG, stroke_width=4, fill_color=BG, fill_opacity=1),
-                      Text("20", font="DejaVu Sans", weight=BOLD, font_size=34, color=FG), Text("min", font="DejaVu Sans", font_size=18, color=MUTED))
+                      Text("32", font="DejaVu Sans", weight=BOLD, font_size=34, color=FG), Text("min", font="DejaVu Sans", font_size=18, color=MUTED))
         mins[1].move_to(mins[0]).shift(0.1 * UP); mins[2].next_to(mins[1], DOWN, buff=0.02)
         mins.move_to(ax.get_corner(UP + LEFT) + np.array([0.55, -0.45, 0]))
         self.add(ax, lev, blob0, blob, eq, txt, tag, mins)
