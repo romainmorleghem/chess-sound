@@ -67,6 +67,6 @@ class Recurrence(Narrated):
         self.play(Write(pf[:2]), run_time=1.6)
         self.say("So two of them overlap, and flowing back, some image of U meets U itself: some states return. A "
                  "refinement of this argument gives almost every state, infinitely often.", Indicate(VGroup(Us[0], Us[10]), color=RED), Write(pf[2]))
-        self.say("A gas in a box will eventually return close to its initial state. But its phase space has more than ten "
-                 "to the twenty three dimensions, and the waiting time dwarfs the age of the universe.")
+        self.say("A gas in a box will eventually come back close to its initial state, but only after a time that dwarfs the "
+                 "age of the universe.")
         self.clear(box, bl, Us, labs, pf, thm)

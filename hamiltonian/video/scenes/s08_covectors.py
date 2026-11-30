@@ -32,9 +32,8 @@ class Covectors(Narrated):
                      Tex(r"tangent vector at $q$: the velocity $\gamma'(0)$ of a curve through $q$", font_size=30),
                      MathTex(r"v = v^1\frac{\partial}{\partial q^1} + \dots + v^n\frac{\partial}{\partial q^n}\in T_qM", font_size=36, color=BLUE)
                      ).arrange(DOWN, buff=0.35).next_to(intro, DOWN, buff=0.6)
-        self.say("A quick reminder from part one. Positions form a manifold M: a space that looks like ordinary space "
-                 "near each point, where coordinates are just labels. For the pendulum, a circle.", Write(rec[0]))
-        self.say("A tangent vector at a point is the velocity of a curve passing through it.", Write(rec[1]))
+        self.say("A reminder from part one. Positions form a manifold M, where coordinates are just labels; for the "
+                 "pendulum, a circle. A tangent vector is the velocity of a curve.", Write(rec[:2]))
         self.say("Velocities at q form a vector space, the tangent space, with one basis vector per coordinate: d by d q "
                  "i, the velocity of moving along the i-th coordinate.", Write(rec[2]))
         self.clear(intro, rec)
@@ -80,10 +79,8 @@ class Covectors(Narrated):
                        MathTex(r"\alpha = p_1\,dq^1 + \dots + p_n\,dq^n,\qquad df = \frac{\partial f}{\partial q^1}dq^1 + \dots + \frac{\partial f}{\partial q^n}dq^n", font_size=36, color=RED),
                        Tex(r"vectors: upper indices \quad$\cdot$\quad covectors: lower indices", font_size=30, color=MUTED)
                        ).arrange(DOWN, buff=0.4).to_edge(UP, buff=1.0)
-        self.say("Each coordinate q i is itself a function, so it has a differential, d q i. Fed a vector, it simply reads "
-                 "off its i-th component.", Write(basis[0]), Write(basis[1]))
-        self.say("These form a basis of covectors. Any covector is p i d q i, and the differential of f has components "
-                 "the partial derivatives of f.", Write(basis[2]))
+        self.say("Each coordinate q i is a function, so it has a differential, d q i, which reads off the i-th component "
+                 "of a vector. Any covector is p i d q i; for d f, the components are the partial derivatives.", Write(basis[:3]))
         self.say("So the partial derivatives of a function naturally carry a lower index. The gradient we turned in chapter "
                  "one was really this covector, d E.", Write(basis[3]))
         self.clear(basis)

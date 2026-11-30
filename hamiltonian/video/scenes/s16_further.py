@@ -76,7 +76,5 @@ class Further(Narrated):
                        Tex(r"J. V. José \& E. J. Saletan, \emph{Classical Dynamics: A Contemporary Approach}", font_size=30),
                        Tex(r"D. McDuff \& D. Salamon, \emph{Introduction to Symplectic Topology}", font_size=30)
                        ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).next_to(bs, DOWN, buff=0.6)
-        self.say("If you want to go further, here are four books. Arnold's is the classic, and it is beautiful. Cannas da "
-                 "Silva is a clear first course in symplectic geometry. José and Saletan for the physics, and McDuff and "
-                 "Salamon for the topology.", Write(books))
+        self.say("To go further: Arnold's classic, and Cannas da Silva for symplectic geometry.", Write(books))
         self.clear(bs, books, hold=2.0)

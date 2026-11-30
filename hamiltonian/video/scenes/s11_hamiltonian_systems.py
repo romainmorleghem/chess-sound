@@ -46,6 +46,5 @@ class HamiltonianSystems(Narrated):
                  "to d L by d q dot, d q.", Write(leg[2]))
         self.say("If the Hessian of L in the velocities is invertible, the Legendre map is a local diffeomorphism, and the "
                  "Hamiltonian is simply the energy, transported to phase space.", Write(leg[3:5]))
-        self.say("For the pendulum, it just stretches the velocity axis by m l squared: the cylinder of velocities becomes "
-                 "the cylinder of momenta.", Write(leg[5]))
+        self.play(Write(leg[5]), run_time=1.6)
         self.clear(leg)

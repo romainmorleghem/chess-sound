@@ -54,6 +54,6 @@ class Energy(Narrated):
         self.play(FadeOut(VGroup(pend, top)), run_time=0.8)
         self.say("And check against Newton: the factor is exactly one. Theta dot is the derivative of E with respect to p, "
                  "and p dot is minus the derivative with respect to theta.", Write(chk))
-        self.say("These are Hamilton's equations. The energy function draws the motion: its gradient, turned by a quarter "
-                 "turn. Keep this picture in mind; the whole episode is about making it precise.")
+        self.say("These are Hamilton's equations: the gradient of the energy, turned by a quarter turn. The whole episode is "
+                 "about making this picture precise.")
         self.clear(ax, lab, lev, pt, arr, g, chk, e4)

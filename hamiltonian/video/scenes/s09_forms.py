@@ -14,10 +14,8 @@ class Forms(Narrated):
                     MathTex(r"\int_\gamma df = f(\gamma(b)) - f(\gamma(a))", font_size=36),
                     MathTex(r"\int_\sigma p\,dq = \int_{t_1}^{t_2} p\,\dot q\,dt", font_size=36, color=TEAL)
                     ).arrange(DOWN, buff=0.45).to_edge(UP, buff=1.0)
-        self.say("A covector at every point of a space is called a one-form. One-forms are made to be integrated along "
-                 "curves.", Write(d1[0]))
-        self.say("Walk along a curve; at each instant, feed your velocity to the form, and add up the numbers. That is the "
-                 "integral of alpha along gamma. It does not depend on how fast you walk.", Write(d1[1]))
+        self.say("A covector at every point is a one-form, and one-forms are made to be integrated along curves.", Write(d1[0]))
+        self.say("Walk along a curve, feed your velocity to the form at each instant, and add up the numbers.", Write(d1[1]))
         self.say("For the differential of a function, the sum telescopes: you get the change of f between the two ends.", Write(d1[2]))
         self.say("And on phase space, integrating p d q along a path gives the integral of p q dot: the first half of the "
                  "phase-space action of chapter seven.", Write(d1[3]))
@@ -43,8 +41,7 @@ class Forms(Narrated):
         self.say("Take a tangent vector X at that point. It has a shadow on M, pi star X: just forget its momentum part.",
                  Create(Xa), FadeIn(Xl), Create(dl), Create(sh), FadeIn(shl))
         self.say("And p is a covector at q, so it can eat that shadow. That number defines lambda of X.", Write(lam[:2]))
-        self.say("In coordinates, lambda is p d q. It is called the tautological form, because it just says: the momentum "
-                 "is a covector. It needs no Lagrangian, no coordinates, no choice. The tangent bundle has nothing like it.",
+        self.say("In coordinates, lambda is p d q: the tautological form. It needs no Lagrangian, no coordinates, no choice.",
                  Write(lam[2:]))
         self.clear(ax, lab, pt, ptl, Xa, Xl, sh, shl, dl, lam)
         # 2-formes

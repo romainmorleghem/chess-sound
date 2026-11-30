@@ -22,8 +22,8 @@ class Symplectic(Narrated):
                  "real condition, and it forces the dimension to be even.", Write(props[1]))
         self.say("A space with such a form is called a symplectic manifold. Phase space is the first example; there are "
                  "many others.", Write(props[2]))
-        self.say("And Darboux's theorem says that near any point, every symplectic form looks exactly like this one. There "
-                 "is no local curvature, nothing to measure locally. All the interesting information is global.", Write(props[3]))
+        self.say("And by Darboux's theorem, near any point every symplectic form looks exactly like this one: nothing to measure "
+                 "locally.", Write(props[3]))
         self.clear(props)
         tab = MathTex(r"\omega\Big(\frac{\partial}{\partial p}, \frac{\partial}{\partial q}\Big) = 1,\qquad \omega\Big(\frac{\partial}{\partial q}, \frac{\partial}{\partial p}\Big) = -1,\qquad \omega(v, v) = 0", font_size=34).next_to(top, DOWN, buff=0.5)
         self.say("On the basis vectors: omega of d by d p and d by d q is one; in the reverse order, minus one; and any vector "

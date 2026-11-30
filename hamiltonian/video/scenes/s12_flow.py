@@ -50,8 +50,7 @@ class Flow(Narrated):
                        MathTex(r"\mathcal L_X\omega = d\big(\iota_X\omega\big) + \iota_X\big(d\omega\big)\qquad(\text{Cartan})", font_size=36, color=TEAL),
                        Tex(r"$\iota_X\omega = \omega(X, \cdot\,)$: plug $X$ into the first slot", font_size=30, color=MUTED)
                        ).arrange(DOWN, buff=0.3).next_to(thm, DOWN, buff=0.5)
-        self.say("To prove it, we need the rate of change of a form along a flow. It has a name, the Lie derivative, and "
-                 "the time derivative of the transported omega is the transported Lie derivative.", Write(tools[:2]))
+        self.say("To prove it, we need the rate of change of a form along a flow: the Lie derivative.", Write(tools[:2]))
         self.say("There is a famous formula to compute it, Cartan's magic formula: d of the contraction, plus the "
                  "contraction of d. Contracting means plugging X into the first slot of the form.", Write(tools[2:]))
         self.clear(tools)
@@ -88,6 +87,6 @@ class Flow(Narrated):
         self.say("And preserving omega is much stronger than preserving volume. Gromov proved in 1985 that a symplectic map "
                  "cannot squeeze a ball through a cylinder of smaller radius, if the cylinder is taken in a position and "
                  "momentum plane.", Write(gr), FadeIn(ball_), FadeIn(bl), Create(cyl), FadeIn(cl))
-        self.say("A volume-preserving map could easily flatten the ball and push it through. A Hamiltonian flow never can. "
-                 "This is the start of symplectic topology, a whole modern field born from mechanics.", FadeIn(squash), FadeIn(sl))
+        self.say("A volume-preserving map could flatten the ball and push it through; a Hamiltonian flow never can. This is the "
+                 "birth of symplectic topology.", FadeIn(squash), FadeIn(sl))
         self.clear(gr, ball_, bl, cyl, cl, squash, sl)

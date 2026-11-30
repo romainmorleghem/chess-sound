@@ -27,10 +27,8 @@ class Solving(Narrated):
                     MathTex(r"S = -\alpha_1 t + \alpha_2\varphi + \int\sqrt{\alpha_3 - 2m\,b(\vartheta) - \frac{\alpha_2^2}{\sin^2\vartheta}}\,d\vartheta + \int\sqrt{2m\big(\alpha_1 - a(r)\big) - \frac{\alpha_3}{r^2}}\,dr", font_size=32, color=GOLD),
                     Tex(r"three constants $\alpha_1 = E$, $\alpha_2 = p_\varphi$, $\alpha_3$: \ solved by quadratures", font_size=30, color=MUTED)
                     ).arrange(DOWN, buff=0.45).to_edge(UP, buff=1.0)
-        self.say("The method shines when Newton gets stuck. Take a particle in a potential that is not spherically "
-                 "symmetric: a radial part, plus an angular part divided by r squared.", Write(kp[0]))
-        self.say("The Hamilton-Jacobi equation separates anyway, in spherical coordinates. Three constants appear: the "
-                 "energy, the angular momentum about the axis, and a hidden third one. The motion is reduced to integrals.",
+        self.say("The method shines when Newton gets stuck: a potential that is not spherically symmetric.", Write(kp[0]))
+        self.say("Hamilton-Jacobi still separates, with three constants, one of them hidden: the motion reduces to integrals.",
                  Write(kp[1:]))
         sch = VGroup(MathTex(r"i\hbar\,\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\Delta\psi + V\psi,\qquad \psi = A\,e^{iS/\hbar}", font_size=36),
                      MathTex(r"\hbar\to 0:\qquad \frac{\partial S}{\partial t} + \frac{|\nabla S|^2}{2m} + V = 0", font_size=40, color=PURPLE)
