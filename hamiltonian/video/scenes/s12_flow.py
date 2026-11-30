@@ -1,5 +1,5 @@
 """s12 · Why the flow preserves ω: transported parallelogram (numerical), pull-back, Lie derivative, Cartan, proof;
-corollaries (Liouville in any dimension, energy); symplectic is more than volume: Gromov's non-squeezing."""
+corollaries (Liouville in any dimension, energy)."""
 from hc import (UL, UR, DL, DR, Narrated, np, VGroup, Dot, Arrow, Line, VMobject, Circle, FG, MUTED, GOLD, RED, GREEN, TEAL, BLUE,
                 PURPLE, UP, DOWN, LEFT, RIGHT, PI, phase_axes, to_scene, level_curves, flow, sample)
 from manim import FadeIn, FadeOut, Create, Write, Tex, MathTex, always_redraw, linear, Polygon, DecimalNumber, Rectangle, Ellipse
@@ -72,21 +72,3 @@ class Flow(Narrated):
                  "preserves omega, it preserves volume. That is Liouville's theorem, in any dimension.", Write(cor[:2]))
         self.say("And energy is conserved, by antisymmetry, as we saw.", Write(cor[2]))
         self.clear(cor)
-        gr = VGroup(Tex(r"preserving $\omega$ is \emph{much} stronger than preserving volume", font_size=34),
-                    Tex(r"\textbf{Gromov's non-squeezing theorem (1985):} a ball of radius $R$ can be sent into the cylinder"
-                        r" $\{q_1^2 + p_1^2 < r^2\}$ by a symplectic map only if $R\le r$.", font_size=30, color=GOLD)
-                    ).arrange(DOWN, buff=0.35).to_edge(UP, buff=0.9)
-        for m_ in gr:
-            m_.scale_to_fit_width(min(m_.width, 12.6))
-        ball_ = Circle(radius=1.4, color=TEAL, fill_opacity=0.3).shift(4.0 * LEFT + 1.4 * DOWN)
-        bl = MathTex("B(R)", font_size=30, color=TEAL).move_to(ball_)
-        cyl = VGroup(Line([-1.2, -0.4, 0], [5.6, -0.4, 0], color=FG), Line([-1.2, -2.4, 0], [5.6, -2.4, 0], color=FG))
-        cl = MathTex(r"q_1^2 + p_1^2 < r^2", font_size=30).next_to(cyl, DOWN, buff=0.2)
-        squash = Ellipse(width=5.2, height=0.9, color=RED, fill_opacity=0.3).move_to([2.2, -1.4, 0])
-        sl = Tex(r"same volume, but forbidden", font_size=26, color=RED).next_to(squash, UP, buff=0.25)
-        self.say("And preserving omega is much stronger than preserving volume. Gromov proved in 1985 that a symplectic map "
-                 "cannot squeeze a ball through a cylinder of smaller radius, if the cylinder is taken in a position and "
-                 "momentum plane.", Write(gr), FadeIn(ball_), FadeIn(bl), Create(cyl), FadeIn(cl))
-        self.say("A volume-preserving map could flatten the ball and push it through; a Hamiltonian flow never can. This is the "
-                 "birth of symplectic topology.", FadeIn(squash), FadeIn(sl))
-        self.clear(gr, ball_, bl, cyl, cl, squash, sl)

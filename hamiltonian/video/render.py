@@ -17,7 +17,7 @@ SEQUENCE = [
     ("s04_legendre", "Legendre"), ("s05_liouville", "Liouville"), ("s06_recurrence", "Recurrence"), ("s07_action", "Action"),
     ("s08_covectors", "Covectors"), ("s09_forms", "Forms"), ("s10_symplectic", "Symplectic"),
     ("s11_hamiltonian_systems", "HamiltonianSystems"), ("s12_flow", "Flow"), ("s13_poisson", "Poisson"),
-    ("s14_canonical", "Canonical"), ("s15_solving", "Solving"), ("s16_further", "Further"), ("s17_outro", "Outro"),
+    ("s14_canonical", "Canonical"), ("s15_solving", "Solving"), ("s17_outro", "Outro"),
 ]
 QUALITY = {"f": "1080p30", "l": "480p15", "m": "720p30", "h": "1080p60", "k": "2160p60"}
 

@@ -1,7 +1,7 @@
 # YouTube — Deep Math, Part 2
 
 ## Title (recommended first)
-1. 32 Minutes to Understand the Deep Math Behind Hamiltonian Mechanics
+1. 30 Minutes to Understand the Deep Math Behind Hamiltonian Mechanics
 2. Hamiltonian Mechanics, Done Rigorously: Phase Space, Symplectic Geometry & Liouville
 3. The Real Math of Hamiltonian Mechanics
 
@@ -13,7 +13,7 @@ Thumbnail badge: 30 min (DEEP MATH · PART 2).
 ## Description
 Part 2 of Deep Math. In Part 1, a motion was a path chosen by the action. Here we look at the same systems through Hamilton's eyes: every state is a point in phase space, and the whole space flows like a fluid with very rigid rules.
 
-We start from something simple, the energy of a pendulum and of a spring, and see Hamilton's equations appear as "the gradient of the energy, turned by a quarter turn". Then we build everything properly, slowly, for someone who knows Hamilton's equations but has never seen the differential-geometric side: the Hamiltonian as the Legendre transform of the Lagrangian (with proof), Liouville's theorem (with proof) and its consequences (no attractors, Poincaré recurrence), the phase-space action principle, covectors (the differential df as a stack of level lines) and why momenta are covectors, the cotangent bundle T*M, 1-forms and 2-forms, the exterior derivative and Stokes (∮ p dq = enclosed area), the tautological 1-form, the symplectic form ω = dp∧dq, Hamiltonian vector fields, the proof that the flow preserves ω (Cartan's formula), Poisson brackets and Noether's theorem in Hamiltonian form, canonical transformations, generating functions and the Hamilton-Jacobi equation, solved on the oscillator and on an asymmetric Kepler problem. We end with where to go next: integrable systems and invariant tori, KAM and chaos (the standard map), Gromov's non-squeezing theorem, Bohr–Sommerfeld, and a reading list. Three examples followed all the way: the pendulum, the spring and the falling ball.
+We start from something simple, the energy of a pendulum and of a spring, and see Hamilton's equations appear as "the gradient of the energy, turned by a quarter turn". Then we build everything properly, slowly, for someone who knows Hamilton's equations but has never seen the differential-geometric side: the Hamiltonian as the Legendre transform of the Lagrangian (with proof), Liouville's theorem (with proof) and its consequences (no attractors, Poincaré recurrence), the phase-space action principle, covectors (the differential df as a stack of level lines) and why momenta are covectors, the cotangent bundle T*M, 1-forms and 2-forms, the exterior derivative and Stokes (∮ p dq = enclosed area), the tautological 1-form, the symplectic form ω = dp∧dq, Hamiltonian vector fields, the proof that the flow preserves ω (Cartan's formula), Poisson brackets and Noether's theorem in Hamiltonian form, canonical transformations, generating functions and the Hamilton-Jacobi equation, solved on the oscillator and on an asymmetric Kepler problem. Three examples followed all the way: the pendulum, the spring and the falling ball.
 
 Chapters
 0:00 Hamilton's view: phase space flows
