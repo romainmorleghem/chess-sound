@@ -13,7 +13,19 @@ Thumbnail badge: 30 min (DEEP MATH · PART 2).
 ## Description
 Part 2 of Deep Math. In Part 1, a motion was a path chosen by the action. Here we look at the same systems through Hamilton's eyes: every state is a point in phase space, and the whole space flows like a fluid with very rigid rules.
 
-We start from something simple, the energy of a pendulum and of a spring, and see Hamilton's equations appear as "the gradient of the energy, turned by a quarter turn". Then we build everything properly, slowly, for someone who knows Hamilton's equations but has never seen the differential-geometric side: the Hamiltonian as the Legendre transform of the Lagrangian (with proof), Liouville's theorem (with proof) and its consequences (no attractors, Poincaré recurrence), the phase-space action principle, covectors (the differential df as a stack of level lines) and why momenta are covectors, the cotangent bundle T*M, 1-forms and 2-forms, the exterior derivative and Stokes (∮ p dq = enclosed area), the tautological 1-form, the symplectic form ω = dp∧dq, Hamiltonian vector fields, the proof that the flow preserves ω (Cartan's formula), Poisson brackets and Noether's theorem in Hamiltonian form, canonical transformations, generating functions and the Hamilton-Jacobi equation, solved on the oscillator and on an asymmetric Kepler problem. Three examples followed all the way: the pendulum, the spring and the falling ball.
+We start simple, with the energy of a pendulum and of a spring, and watch Hamilton's equations appear as "the gradient of the energy, turned by a quarter turn". Then we take our time to build the real mathematics, for anyone who knows Hamilton's equations but has never seen the geometry behind them:
+
+• the Hamiltonian as the Legendre transform of the Lagrangian (with proof)
+• Liouville's theorem (with proof), no attractors, Poincaré recurrence
+• the stationary-action principle in phase space
+• covectors, and why momenta are covectors: the cotangent bundle T*M
+• differential forms, the exterior derivative and Stokes: ∮ p dq is an area
+• the tautological 1-form and the symplectic form ω = dp∧dq
+• Hamiltonian vector fields, and why the flow preserves ω (Cartan's formula)
+• Poisson brackets, and Noether's theorem in Hamiltonian form
+• canonical transformations, generating functions and the Hamilton-Jacobi equation, solved on the oscillator and on an asymmetric Kepler problem
+
+Three examples are followed all the way through: the pendulum, the spring and the falling ball.
 
 Chapters
 0:00 Hamilton's view: phase space flows
