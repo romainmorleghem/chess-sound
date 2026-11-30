@@ -277,6 +277,25 @@ de coordonnées standard $(q^1,\dots,q^n,p_1,\dots,p_n)$ : c'est l'espace des ph
 Pendule : $M=S^1$ et $T^*S^1\simeq S^1\times\R$ est un cylindre (le portrait de phase, bords $\theta=\pm\pi$ recollés).
 \end{exemple}
 
+\subsection{Covecteurs et différentielles}
+Le prototype d'un covecteur est la différentielle d'une fonction : $\dd f_q(v)=\ddt\big|_{0}f(\gamma(t))$ pour toute
+courbe $\gamma$ de vitesse $v$ en $q$. En zoomant, les lignes de niveau de $f$ deviennent une famille de droites
+parallèles équidistantes ; $\dd f_q(v)$ « compte » les lignes traversées par $v$. Les $\dd q^i$ sont les différentielles des
+fonctions coordonnées et $\dd f=\sum_i\pd f{q^i}\dd q^i$ : les dérivées partielles portent naturellement un indice bas.
+Enfin $p=\partial L/\partial\dot q$ est la différentielle de $L$ dans les directions de vitesse :
+$\delta v\mapsto\pd L{\dot q}\delta v$, ce qui en fait intrinsèquement un covecteur.
+
+\subsection{Formes différentielles et formule de Stokes}
+Une 1-forme $\alpha$ s'intègre le long d'une courbe : $\int_\gamma\alpha=\int_a^b\alpha_{\gamma(t)}(\gamma'(t))\,\dd t$
+(indépendant du paramétrage croissant) ; $\int_\gamma\dd f=f(\gamma(b))-f(\gamma(a))$. Une 2-forme est bilinéaire
+antisymétrique ; $(\alpha\wedge\beta)(u,v)=\alpha(u)\beta(v)-\alpha(v)\beta(u)$. La dérivée extérieure vérifie
+$\dd\dd=0$ et la formule de Stokes $\oint_{\partial D}\alpha=\int_D\dd\alpha$. Avec $\dd(p\,\dd q)=\dd p\wedge\dd q$ :
+\[
+\oint_{\partial D}p\,\dd q=\int_D\dd p\wedge\dd q=\operatorname{aire}(D),
+\]
+le bord étant parcouru dans le sens des aiguilles d'une montre dans le plan $(q,p)$ (sens du mouvement). Pour le
+ressort réduit, une orbite de rayon $r$ donne $\oint p\,\dd q=\pi r^2=2\pi P$ : la variable $P$ est une aire divisée par $2\pi$.
+
 \subsection{La forme de Liouville et la forme symplectique}
 
 \begin{definition}
@@ -341,6 +360,13 @@ $\ddt\varphi_t^*\omega=\varphi_t^*\mathcal L_{X_H}\omega$ et, par la formule de 
 $\mathcal L_{X_H}\omega=\dd(\iota_{X_H}\omega)+\iota_{X_H}\dd\omega$. Or $\iota_{X_H}\omega=\omega(X_H,\cdot)=-\omega(\cdot,X_H)=-\dd H$,
 donc $\mathcal L_{X_H}\omega=-\dd\dd H+0=0$ ($\omega$ est fermée).
 \end{proof}
+\begin{remarque}
+Concrètement, $\varphi_t^*\omega=\omega$ signifie $\omega(D\varphi_t\,u,D\varphi_t\,v)=\omega(u,v)$ : un petit parallélogramme
+transporté par le flot est cisaillé mais garde son aire symplectique. En dimension $2n\ge4$ c'est beaucoup plus fort
+que la conservation du volume : par le théorème de non-tassement de Gromov (1985), une boule de rayon $R$ ne se plonge
+symplectiquement dans le cylindre $\{q_1^2+p_1^2<r^2\}$ que si $R\le r$.
+\end{remarque}
+
 \begin{proposition}
 (i) $\varphi_t$ préserve la forme volume $\omega^n/n!$ : c'est le théorème de Liouville en toute dimension.
 (ii) $H$ est conservé : $\ddt H=\dd H(X_H)=\omega(X_H,X_H)=0$, par antisymétrie.
@@ -436,5 +462,22 @@ Le mouvement s'obtient par quadratures ($\alpha_1=E$, $\alpha_2=p_\varphi$, $\al
 Avec $\psi=A\,e^{iS/\hbar}$ dans $i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\Delta\psi+V\psi$, l'ordre dominant quand
 $\hbar\to0$ donne $\partial_tS+\frac{|\nabla S|^2}{2m}+V=0$ : l'équation de Hamilton--Jacobi.
 \end{remarque}
+
+%======================================================================
+\section{Ouvertures}
+%======================================================================
+\begin{itemize}[leftmargin=*]
+\item \textbf{Systèmes intégrables.} Si $f_1=H,\dots,f_n$ sont conservées, indépendantes et en involution
+($\{f_i,f_j\}=0$), les niveaux compacts sont des tores $T^n$ (théorème d'Arnold--Liouville) et il existe des
+variables action--angle $(I,\varphi)$ avec $H=H(I)$, $\dot I=0$, $\dot\varphi=\partial H/\partial I$ : le ressort en est le prototype.
+\item \textbf{KAM.} Une petite perturbation d'un système intégrable non dégénéré conserve la plupart des tores
+(fréquences « suffisamment irrationnelles ») ; entre eux apparaît le chaos. L'application standard
+$p'=p+K\sin\theta$, $\theta'=\theta+p'$ (symplectique : $\dd p'\wedge\dd\theta'=\dd p\wedge\dd\theta$) en donne une image.
+\item \textbf{Quantification.} Règle de Bohr--Sommerfeld $\oint p\,\dd q=(n+\frac12)h$ ; pour l'oscillateur
+$E=\omega P=(n+\frac12)\hbar\omega$. Quantification de Dirac : $\{\,,\}\to\frac1{i\hbar}[\,,]$.
+\item \textbf{Lectures.} V.~I.~Arnold, \emph{Méthodes mathématiques de la mécanique classique} ; A.~Cannas da Silva,
+\emph{Lectures on Symplectic Geometry} ; J.~V.~José et E.~J.~Saletan, \emph{Classical Dynamics} ; D.~McDuff et
+D.~Salamon, \emph{Introduction to Symplectic Topology}.
+\end{itemize}
 
 \end{document}
