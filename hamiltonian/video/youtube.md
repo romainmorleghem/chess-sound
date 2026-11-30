@@ -29,11 +29,10 @@ Chapters
 17:08 The symplectic form
 19:43 Hamiltonian systems, intrinsically
 21:15 Why the flow preserves ω
-23:30 Poisson brackets
-26:03 Canonical transformations and Hamilton-Jacobi
-28:00 Solving by Hamilton-Jacobi
-29:20 Where to go next
-30:42 Recap
+23:03 Poisson brackets
+25:36 Canonical transformations and Hamilton-Jacobi
+27:33 Solving by Hamilton-Jacobi
+28:52 Recap
 
 Companion notes (PDF, in French): https://github.com/romainmorleghem/chess-sound/blob/main/hamiltonian/synthese/hamiltonien.pdf
 Animation code (Manim): https://github.com/romainmorleghem/chess-sound/tree/main/hamiltonian/video
