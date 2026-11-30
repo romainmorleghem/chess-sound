@@ -5,7 +5,7 @@
 2. Hamiltonian Mechanics, Done Rigorously: Phase Space, Symplectic Geometry & Liouville
 3. The Real Math of Hamiltonian Mechanics
 
-Thumbnail badge: 32 min (DEEP MATH · PART 2).
+Thumbnail badge: 30 min (DEEP MATH · PART 2).
 
 ## Thumbnail
 `hamiltonian/video/thumbnail.png` (1280×720) — source: `hamiltonian/video/scenes/thumb.py`
