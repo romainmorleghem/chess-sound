@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{or}{HTML}{C8901A}
+\definecolor{bleu}{HTML}{2F6DB5}
+\definecolor{rouge}{HTML}{C8442A}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{exemple}[definition]{Exemple}
+\newtheorem{remarque}[definition]{Remarque}
+\theoremstyle{plain}
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemme}[definition]{Lemme}
+
+\tcolorboxenvironment{theoreme}{colback=bleu!5,colframe=bleu!60,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt}
+\tcolorboxenvironment{definition}{colback=or!6,colframe=or!70,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ddt}{\frac{\dd}{\dd t}}
+\newcommand{\Cinf}{C^\infty}
+\newcommand{\X}{X_H}
+
+\title{\textbf{Le formalisme hamiltonien}\\[2mm]\large Espace des phases, géométrie symplectique, crochets de Poisson, Hamilton--Jacobi}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+\begin{abstract}
+Suite de la synthèse sur le formalisme lagrangien. On part de l'énergie et des portraits de phase (pendule,
+ressort, chute libre), on construit le hamiltonien par transformation de Legendre, puis on étudie le flot dans
+l'espace des phases (théorème de Liouville, absence d'attracteurs, récurrence de Poincaré). On dégage ensuite la
+structure géométrique : fibré cotangent $T^*M$, forme de Liouville, forme symplectique, champ hamiltonien,
+crochets de Poisson. On termine par les transformations canoniques et l'équation de Hamilton--Jacobi.
+Conventions : $L=T-V$, $\omega=\dd p\wedge\dd q$, $\{f,g\}=\sum_i(\partial_{q^i}f\,\partial_{p_i}g-\partial_{p_i}f\,\partial_{q^i}g)$.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{L'énergie dessine le mouvement}
+%======================================================================
+
+\begin{exemple}[pendule simple]
+Masse $m$, tige de longueur $\ell$, angle $\theta$. L'énergie vaut
+$E=\tfrac12 m\ell^2\dot\theta^2-mg\ell\cos\theta$ et
+\[
+\ddt E = m\ell^2\dot\theta\ddot\theta+mg\ell\,\dot\theta\sin\theta = m\ell\,\dot\theta\,\big(\ell\ddot\theta+g\sin\theta\big).
+\]
+La conservation de l'énergie donne donc, là où $\dot\theta\neq0$, l'équation du mouvement
+$\ddot\theta+\frac g\ell\sin\theta=0$ (par continuité, partout sauf pour les solutions d'équilibre).
+\end{exemple}
+
+Posons $p=m\ell^2\dot\theta$ (moment cinétique). Alors $E(\theta,p)=\dfrac{p^2}{2m\ell^2}-mg\ell\cos\theta$, et l'état
+du pendule est un point du plan $(\theta,p)$. Comme $E$ est conservée, l'état reste sur une courbe de niveau de $E$ :
+sa vitesse $(\dot\theta,\dot p)$ est tangente à cette courbe, donc orthogonale à $\nabla E$. Dans le plan, cela
+impose $(\dot\theta,\dot p)=\mu\,(\partial_pE,-\partial_\theta E)$ (gradient tourné d'un quart de tour), et la
+comparaison avec Newton donne $\mu=1$ :
+\[
+\dot\theta=\pd Ep=\frac{p}{m\ell^2},\qquad \dot p=-\pd E\theta=-mg\ell\sin\theta .
+\]
+Ce sont les équations de Hamilton ; on retrouve bien $\ddot\theta=\dot p/(m\ell^2)=-\frac g\ell\sin\theta$.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.7\linewidth]{fig/pendule.pdf}
+\caption{Portrait de phase du pendule ($m=\ell=g=1$). Courbes fermées : oscillations ; courbes ouvertes :
+révolutions ; en rouge, la séparatrice $H=1$. La vitesse $X_H$ est le gradient tourné d'un quart de tour.}
+\end{figure}
+
+\begin{exemple}[ressort]
+$E(q,p)=\dfrac{p^2}{2m}+\tfrac12kq^2$ ; les équations $\dot p=-\partial_qE=-kq$, $\dot q=\partial_pE=p/m$ donnent
+$\ddot q+\omega^2q=0$ avec $\omega^2=k/m$. Les courbes de niveau sont des ellipses. Avec
+$\tilde p=p/\sqrt{m\omega}$, $\tilde q=\sqrt{m\omega}\,q$ (même unité, celle d'une action : $\mathrm{kg\,m^2\,s^{-1}}$),
+$E=\frac\omega2(\tilde p^2+\tilde q^2)$ : des cercles, et $\dot{\tilde q}=\omega\tilde p$, $\dot{\tilde p}=-\omega\tilde q$.
+En « coordonnées polaires » $P=\frac12(\tilde p^2+\tilde q^2)$, $Q=\arctan(\tilde q/\tilde p)$, on a $E=\omega P$ et
+\[
+\dot Q=\frac{\dot{\tilde q}\,\tilde p-\tilde q\,\dot{\tilde p}}{\tilde p^2+\tilde q^2}=\omega=\pd EP,\qquad \dot P=\tilde p\dot{\tilde p}+\tilde q\dot{\tilde q}=0=-\pd EQ .
+\]
+Les équations de Hamilton gardent leur forme dans ces nouvelles variables, et le mouvement y est trivial :
+$P$ constant, $Q=\omega t+Q_0$. C'est le prototype des transformations canoniques (section~\ref{sec:canon}).
+\end{exemple}
+
+%======================================================================
+\section{Du lagrangien au hamiltonien}
+%======================================================================
+
+\subsection{Le hamiltonien}
+
+Soit $L(q,\dot q,t)$ un lagrangien, $p=\partial L/\partial\dot q$ le moment conjugué et $E=p\dot q-L$ l'énergie
+(première partie). On suppose que la relation $p=\partial L/\partial\dot q(q,\dot q,t)$ s'inverse en
+$\dot q=\dot q(q,p,t)$ (c'est le cas si $\partial^2L/\partial\dot q^2>0$, voir §\ref{sec:legendre}).
+
+\begin{definition}
+Le \emph{hamiltonien} est $H(q,p,t)=p\,\dot q-L(q,\dot q,t)$ où $\dot q=\dot q(q,p,t)$.
+\end{definition}
+
+\begin{theoreme}
+On a identiquement $\pd Hp=\dot q$, $\pd Hq=-\pd Lq$ et $\pd Ht=-\pd Lt$. En particulier, $q(t)$ est solution
+des équations d'Euler--Lagrange si et seulement si $(q(t),p(t))$, avec $p=\partial L/\partial\dot q$, vérifie
+\[
+\dot q=\pd Hp,\qquad \dot p=-\pd Hq .
+\]
+\end{theoreme}
+\begin{proof}
+$\dd H=\dot q\,\dd p+p\,\dd\dot q-\pd Lq\dd q-\pd L{\dot q}\dd\dot q-\pd Lt\dd t=\dot q\,\dd p-\pd Lq\dd q-\pd Lt\dd t$,
+car $p=\partial L/\partial\dot q$ : les termes en $\dd\dot q$ se compensent. On lit les dérivées partielles. Enfin
+$\dot p=-\partial H/\partial q=\partial L/\partial q$ équivaut à $\ddt\pd L{\dot q}=\pd Lq$.
+\end{proof}
+
+\begin{exemple}
+$L=\tfrac12m\dot q^2-V(q)$ : $p=m\dot q$, $H=\dfrac{p^2}{2m}+V(q)$, $\dot q=p/m$, $\dot p=-V'(q)$ (la force).
+Chute libre : $V=mgy$ ; ressort : $V=\frac12kq^2$ ; pendule : $V=-mg\ell\cos\theta$ et $m\to m\ell^2$.
+\end{exemple}
+
+\begin{remarque}
+Avec $n$ degrés de liberté, $H=\sum_ip_i\dot q^i-L$. Les indices sont placés exprès : les $\dot q^i$ sont les
+composantes d'un vecteur, les $p_i$ celles d'une forme linéaire (section~\ref{sec:geo}).
+\end{remarque}
+
+\subsection{La transformation de Legendre}\label{sec:legendre}
+
+\begin{definition}
+Soit $f:I\to\R$ de classe $\Cinf$ avec $f''>0$. Sa \emph{transformée de Legendre} est
+\[
+g(p)=\max_q\big(pq-f(q)\big)=pq-f(q)\quad\text{où } f'(q)=p .
+\]
+\end{definition}
+Géométriquement, $g(p)$ est l'écart vertical maximal entre la droite de pente $p$ passant par l'origine et le
+graphe de $f$ ; il est atteint au point où la tangente est parallèle à la droite. Comme $f'$ est strictement
+croissante, ce point est unique (s'il existe).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.42\linewidth]{fig/legendre.pdf}
+\caption{$g(p)$ est l'écart maximal entre $q\mapsto pq$ et $f$, atteint là où $f'(q)=p$.}
+\end{figure}
+
+\begin{proposition}
+$\dd g=q\,\dd p$, donc $g'(p)=q$, $g''>0$, et la transformée de $g$ est $f$ : la transformation est involutive.
+\end{proposition}
+\begin{proof}
+$\dd g=\dd(pq-f)=q\,\dd p+p\,\dd q-f'(q)\,\dd q=q\,\dd p$. Ensuite $g''(p)=\dd q/\dd p=1/f''(q)>0$, et
+$pq-g(p)=f(q)$ avec $g'(p)=q$.
+\end{proof}
+
+\begin{exemple}
+$q^2\leftrightarrow p^2/4$ ; \ $e^q\leftrightarrow p(\ln p-1)$ ; \ $q^\alpha/\alpha\leftrightarrow p^\beta/\beta$ avec
+$\frac1\alpha+\frac1\beta=1$ ($q,p>0$) ; \ $\frac12m\dot q^2\leftrightarrow p^2/(2m)$.
+\end{exemple}
+
+\begin{remarque}[thermodynamique]
+Le même procédé relie $U(S,V)$, $F=U-TS$, $H=U+PV$ et $G=H-TS$ ($\dd U=T\dd S-P\dd V$,
+$\dd F=-S\dd T-P\dd V$, $\dd H=T\dd S+V\dd P$, $\dd G=-S\dd T+V\dd P$) ; les physiciens utilisent la
+convention de signe opposée ($U-TS=-(TS-U)$).
+\end{remarque}
+
+Le hamiltonien est la transformée de Legendre de $L$ par rapport à $\dot q$, à $q$ et $t$ fixés :
+$H(q,p,t)=\max_{\dot q}\big(p\dot q-L\big)$, ce qui requiert $\partial^2L/\partial\dot q^2>0$ (masse positive).
+
+%======================================================================
+\section{Le flot hamiltonien}
+%======================================================================
+
+L'espace des configurations est de dimension $n$, l'espace des phases (les couples $(q,p)$) de dimension $2n$.
+Les équations de Hamilton définissent un champ de vecteurs $X_H=(\partial_pH,-\partial_qH)$ ; on note $\varphi_t$
+son flot (pour $H$ indépendant du temps) : $\varphi_t(q_0,p_0)$ est l'état à l'instant $t$ partant de $(q_0,p_0)$.
+On a $\varphi_{t+s}=\varphi_s\circ\varphi_t$.
+
+\begin{theoreme}[Liouville]
+Le flot hamiltonien préserve le volume de l'espace des phases : pour tout domaine mesurable $D$,
+$\operatorname{vol}(\varphi_tD)=\operatorname{vol}(D)$.
+\end{theoreme}
+\begin{proof}
+On a $\varphi_t(x)=x+tX_H(x)+O(t^2)$, donc $\det D\varphi_t=1+t\operatorname{div}X_H+O(t^2)$, et
+\[
+\operatorname{div}X_H=\sum_i\Big(\frac{\partial}{\partial q^i}\pd H{p_i}+\frac{\partial}{\partial p_i}\Big(-\pd H{q^i}\Big)\Big)=0
+\]
+par symétrie des dérivées secondes. Ainsi $\ddt\big|_{t=0}\operatorname{vol}(\varphi_tD)=\int_D\operatorname{div}X_H=0$ pour tout
+$D$ ; appliqué à $\varphi_{t_0}D$ et avec $\varphi_{t_0+t}=\varphi_t\circ\varphi_{t_0}$, la dérivée est nulle en tout
+$t_0$. (Attention : c'est la \emph{trace} de la jacobienne de $X_H$ qui s'annule, pas son déterminant.)
+\end{proof}
+
+\begin{exemple}
+Chute libre : $\varphi_t(y,p)=\big(y+\frac pmt-\frac12gt^2,\ p-mgt\big)$ est un cisaillement suivi d'une
+translation, de déterminant~$1$. Pour le pendule, une tache s'étire en filament d'aire constante (figure~\ref{fig:liouville}).
+\end{exemple}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.95\linewidth]{fig/liouville.pdf}
+\caption{Une tache de conditions initiales à $t=0,4,16$. Sans frottement, elle s'étire mais garde son aire ;
+avec frottement ($\dot p=-\sin\theta-\gamma p$, non hamiltonien), l'aire décroît comme $e^{-\gamma t}$.}\label{fig:liouville}
+\end{figure}
+
+\begin{proposition}[pas d'attracteur]
+Un système hamiltonien n'a ni équilibre asymptotiquement stable, ni cycle limite attractif.
+\end{proposition}
+\begin{proof}
+Si un voisinage ouvert $U$ d'un équilibre $x_*$ vérifiait $\varphi_t(x)\to x_*$ pour tout $x\in U$, avec
+stabilité, on aurait $\varphi_tU$ contenu dans des boules de rayon tendant vers $0$ pour $t$ grand sur un
+compact $K\subset U$ d'intérieur non vide, d'où $\operatorname{vol}(\varphi_tK)\to0$ : contradiction. Même argument
+pour un cycle, de volume nul.
+\end{proof}
+
+\begin{theoreme}[récurrence de Poincaré]
+Soit $\varphi$ une application préservant le volume d'un domaine $D$ de volume fini, avec $\varphi(D)=D$ (par
+exemple $\varphi=\varphi_\tau$ et $D=\{H\le E\}$ borné). Pour tout ouvert $U\subset D$, \emph{presque tout} point de $U$
+revient dans $U$ une infinité de fois.
+\end{theoreme}
+\begin{proof}
+Soit $B=\{x\in U:\varphi^k(x)\notin U\ \forall k\ge1\}$. Les ensembles $\varphi^{-k}(B)$, $k\ge0$, sont deux à deux
+disjoints (si $x\in\varphi^{-j}B\cap\varphi^{-k}B$ avec $j<k$, alors $y=\varphi^jx\in B$ et $\varphi^{k-j}y\in B\subset U$,
+absurde), de même volume, et contenus dans $D$ : donc $\operatorname{vol}(B)=0$. Presque tout point de $U$ revient
+donc au moins une fois ; en appliquant ceci à $\varphi^m$ pour tout $m\ge1$ (réunion dénombrable d'ensembles
+négligeables), presque tout point revient une infinité de fois.
+\end{proof}
+\begin{remarque}
+L'énoncé « toute orbite passant par $U$ y repasse une infinité de fois » est faux en général : il faut
+« presque toute ». Pour un gaz ($\dim\sim10^{24}$), les temps de récurrence dépassent de loin l'âge de l'univers.
+\end{remarque}
+
+%======================================================================
+\section{Principe de moindre action dans l'espace des phases}
+%======================================================================
+
+\begin{theoreme}
+Soient $t_1<t_2$, $q_1,q_2$. Pour un chemin $\sigma(t)=(q(t),p(t))$ de l'espace des phases avec
+$q(t_1)=q_1$, $q(t_2)=q_2$ (aucune condition sur $p$), posons
+$S(\sigma)=\int_{t_1}^{t_2}\big(p\dot q-H(q,p,t)\big)\dd t=\int_\sigma p\,\dd q-H\,\dd t$.
+Alors $\sigma$ est stationnaire pour $S$ si et seulement si elle vérifie les équations de Hamilton.
+\end{theoreme}
+\begin{proof}
+Pour une variation $(\delta q,\delta p)$ avec $\delta q(t_1)=\delta q(t_2)=0$,
+\[
+\delta S=\int_{t_1}^{t_2}\Big[\delta p\Big(\dot q-\pd Hp\Big)+\delta q\Big(-\dot p-\pd Hq\Big)\Big]\dd t+\big[p\,\delta q\big]_{t_1}^{t_2},
+\]
+après intégration par parties de $p\,\delta\dot q$. Le terme de bord est nul ; $\delta p$ et $\delta q$ étant
+arbitraires à l'intérieur, $\delta S=0$ équivaut (lemme fondamental) à l'annulation des deux crochets.
+\end{proof}
+Le long d'une solution, $p\dot q-H=L$ : c'est la même action que dans la première partie.
+
+%======================================================================
+\section{La structure géométrique}\label{sec:geo}
+%======================================================================
+
+\subsection{Fibré tangent, fibré cotangent}
+
+Rappel : $M$ est la variété des configurations (coordonnées $q^1,\dots,q^n$), $TM$ son fibré tangent
+(coordonnées standard $(q^i,\dot q^i)$, avec $v=\sum\dot q^i\,\partial/\partial q^i$), et un système lagrangien est
+un couple $(M,L)$ avec $L:TM\to\R$.
+
+Si l'on change d'unité, $q\to2q$, alors $\dot q\to2\dot q$ mais $p=\partial L/\partial\dot q\to p/2$, et
+$p\dot q$ est inchangé : $p$ est une forme linéaire sur les vitesses.
+
+\begin{definition}
+$T_q^*M=(T_qM)^*$ est l'espace des formes linéaires sur $T_qM$ (covecteurs), de base duale
+$\dd q^1,\dots,\dd q^n$ : $\dd q^i(\partial/\partial q^j)=\delta^i_j$. Tout covecteur s'écrit $\alpha=\sum p_i\,\dd q^i$.
+Le \emph{fibré cotangent} $T^*M=\bigsqcup_qT_q^*M$, muni de $\pi:T^*M\to M$, est une variété de dimension $2n$,
+de coordonnées standard $(q^1,\dots,q^n,p_1,\dots,p_n)$ : c'est l'espace des phases.
+\end{definition}
+\begin{exemple}
+Pendule : $M=S^1$ et $T^*S^1\simeq S^1\times\R$ est un cylindre (le portrait de phase, bords $\theta=\pm\pi$ recollés).
+\end{exemple}
+
+\subsection{La forme de Liouville et la forme symplectique}
+
+\begin{definition}
+La \emph{forme tautologique} (ou de Liouville) $\lambda$ sur $T^*M$ est définie, en $(q,p)\in T^*M$ et pour
+$X\in T_{(q,p)}(T^*M)$, par $\lambda_{(q,p)}(X)=p\big(\pi_*X\big)$. En coordonnées, $\lambda=\sum_ip_i\,\dd q^i$.
+\end{definition}
+Elle ne dépend d'aucun choix (ni de $L$, ni de coordonnées) ; $TM$ ne possède pas d'objet analogue.
+
+\begin{definition}
+La \emph{forme symplectique canonique} est $\omega=\dd\lambda=\sum_i\dd p_i\wedge\dd q^i$. C'est une 2-forme :
+$(\dd p\wedge\dd q)(u,v)=\dd p(u)\,\dd q(v)-\dd q(u)\,\dd p(v)$, aire orientée du parallélogramme projeté sur
+le plan $(q,p)$. Elle est \emph{fermée} ($\dd\omega=\dd\dd\lambda=0$) et \emph{non dégénérée}
+($\omega(X,\cdot)=0\Rightarrow X=0$). Une variété munie d'une telle forme est dite \emph{symplectique}.
+\end{definition}
+\begin{remarque}
+Théorème de Darboux : localement, toute forme symplectique s'écrit $\sum\dd p_i\wedge\dd q^i$ dans des coordonnées
+convenables. Dans la base $(\partial_q,\partial_p)$ : $\omega(\partial_p,\partial_q)=1$, $\omega(\partial_q,\partial_p)=-1$,
+$\omega(\partial_q,\partial_q)=\omega(\partial_p,\partial_p)=0$ ; la matrice $\big(\omega(e_i,e_j)\big)$ vaut
+$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+\end{remarque}
+
+\begin{proposition}
+Il existe un unique isomorphisme $J$ des 1-formes sur $T^*M$ vers les champs de vecteurs sur $T^*M$ tel que
+$\omega(X,J(\alpha))=\alpha(X)$ pour tout $X$. On a $J(\dd p)=\partial/\partial q$ et $J(\dd q)=-\partial/\partial p$.
+\end{proposition}
+\begin{proof}
+L'application $Y\mapsto\omega(\cdot,Y)$ est linéaire injective (non-dégénérescence) entre espaces de même dimension,
+donc bijective ; $J$ est son inverse. Si $J(\dd p)=a\partial_q+b\partial_p$, alors $1=\dd p(\partial_p)=\omega(\partial_p,J\dd p)=a$
+et $0=\dd p(\partial_q)=\omega(\partial_q,J\dd p)=-b$. De même pour $\dd q$.
+\end{proof}
+
+%======================================================================
+\section{Systèmes hamiltoniens}
+%======================================================================
+
+\begin{definition}
+Un \emph{système hamiltonien} est un couple $(M,H)$ où $H:T^*M\to\R$ est lisse. Son \emph{champ hamiltonien}
+est $X_H=J(\dd H)$, c'est-à-dire $\omega(Y,X_H)=\dd H(Y)$ pour tout $Y$ ; en coordonnées
+\[
+X_H=\pd Hp\,\frac{\partial}{\partial q}-\pd Hq\,\frac{\partial}{\partial p},
+\]
+et ses courbes intégrales sont les solutions des équations de Hamilton.
+\end{definition}
+
+\begin{definition}[version intrinsèque de Legendre]
+Soit $(M,L)$ un système lagrangien. L'\emph{application de Legendre} (dérivée fibre) est
+$\tau_L:TM\to T^*M$, $(q,\dot q)\mapsto(q,\partial L/\partial\dot q)$ ; elle préserve la base et vérifie
+$\tau_L^*\lambda=\theta_L:=\sum_i\pd L{\dot q^i}\dd q^i$. Si $L$ est \emph{non dégénéré}
+($\big(\partial^2L/\partial\dot q^i\partial\dot q^j\big)$ inversible), $\tau_L$ est un difféomorphisme local ; s'il est
+un difféomorphisme global (lagrangien hyperrégulier), on définit $H$ par $H\circ\tau_L=E=\sum\dot q^i\pd L{\dot q^i}-L$,
+et $\tau_L$ envoie les solutions d'Euler--Lagrange sur celles de Hamilton.
+\end{definition}
+\begin{exemple}
+Pendule : $\tau_L(\theta,\dot\theta)=(\theta,m\ell^2\dot\theta)$, simple dilatation de l'axe des vitesses.
+\end{exemple}
+
+\begin{theoreme}
+Le flot $\varphi_t$ de $X_H$ préserve $\omega$ : $\varphi_t^*\omega=\omega$.
+\end{theoreme}
+\begin{proof}
+$\ddt\varphi_t^*\omega=\varphi_t^*\mathcal L_{X_H}\omega$ et, par la formule de Cartan,
+$\mathcal L_{X_H}\omega=\dd(\iota_{X_H}\omega)+\iota_{X_H}\dd\omega$. Or $\iota_{X_H}\omega=\omega(X_H,\cdot)=-\omega(\cdot,X_H)=-\dd H$,
+donc $\mathcal L_{X_H}\omega=-\dd\dd H+0=0$ ($\omega$ est fermée).
+\end{proof}
+\begin{proposition}
+(i) $\varphi_t$ préserve la forme volume $\omega^n/n!$ : c'est le théorème de Liouville en toute dimension.
+(ii) $H$ est conservé : $\ddt H=\dd H(X_H)=\omega(X_H,X_H)=0$, par antisymétrie.
+\end{proposition}
+
+%======================================================================
+\section{Crochets de Poisson}
+%======================================================================
+
+Une \emph{observable} est une fonction lisse $f:T^*M\to\R$. Le long du mouvement,
+$\ddt f=\pd fq\dot q+\pd fp\dot p=\pd fq\pd Hp-\pd fp\pd Hq$.
+
+\begin{definition}
+$\{f,g\}=\dd f(X_g)=\omega(X_g,X_f)=\sum_i\Big(\pd f{q^i}\pd g{p_i}-\pd f{p_i}\pd g{q^i}\Big)$. Ainsi $\dot f=\{f,H\}$.
+\end{definition}
+\begin{remarque}
+Les notes manuscrites posent $\{f,g\}=\omega(J\dd f,J\dd g)=\partial_pf\,\partial_qg-\partial_qf\,\partial_pg$, opposé
+de la convention ci-dessus ; elles écrivent alors $\dot f=\{H,f\}$. Les deux sont cohérentes, seul le signe change.
+\end{remarque}
+
+\begin{proposition}
+Le crochet est bilinéaire, antisymétrique, vérifie la règle de Leibniz $\{fg,h\}=f\{g,h\}+\{f,h\}g$ et
+l'identité de Jacobi $\{f,\{g,h\}\}+\{g,\{h,f\}\}+\{h,\{f,g\}\}=0$ (conséquence de $\dd\omega=0$).
+$\big(\Cinf(T^*M),\cdot,\{\,,\}\big)$ est une \emph{algèbre de Poisson}. On a $\{q^i,p_j\}=\delta^i_j$,
+$\{q^i,q^j\}=\{p_i,p_j\}=0$.
+\end{proposition}
+
+\begin{proposition}
+(i) $f$ est conservée si et seulement si $\{f,H\}=0$ ; en particulier $\{H,H\}=0$.
+(ii) (Noether hamiltonien) $\{f,H\}=0$ signifie aussi que $H$ est invariant par le flot de $X_f$.
+(iii) (Poisson) si $f$ et $g$ sont conservées, $\{f,g\}$ l'est (Jacobi).
+\end{proposition}
+\begin{exemple}
+Chute libre : $H=\frac{p_x^2+p_y^2}{2m}+mgy$, $\{p_x,H\}=-\partial_xH=0$, et le flot de $p_x$ est la translation
+$X_{p_x}=\partial/\partial x$. Pendule : $\{p,H\}=-mg\ell\sin\theta\neq0$.
+\end{exemple}
+\begin{remarque}
+Quantification de Dirac : $\{f,g\}\mapsto\frac1{i\hbar}[\hat f,\hat g]$, et $\{q,p\}=1$ devient $[\hat q,\hat p]=i\hbar$.
+\end{remarque}
+
+%======================================================================
+\section{Transformations canoniques et Hamilton--Jacobi}\label{sec:canon}
+%======================================================================
+
+\begin{definition}
+Une \emph{transformation canonique} est un difféomorphisme $\phi:T^*M\to T^*M$ tel que $\phi^*\omega=\omega$.
+Exemples : $(q,p)\mapsto(\alpha q,p/\alpha)$ ; $(\tilde q,\tilde p)\mapsto(Q,P)$ de l'oscillateur
+(car $\dd P\wedge\dd Q=\dd\tilde p\wedge\dd\tilde q$) ; le flot $\varphi_t$.
+\end{definition}
+
+\paragraph{Fonctions génératrices.} Les principes $\delta\int p\,\dd q-H\dd t=0$ et $\delta\int P\,\dd Q-K\dd t=0$
+ont les mêmes solutions s'il existe $F(q,Q,t)$ avec $p\,\dd q-H\dd t=P\,\dd Q-K\dd t+\dd F$ (la différence ne
+dépend que des extrémités). Avec $\Phi(q,P,t)=F+PQ$ (transformée de Legendre en $Q$) :
+\[
+\dd\Phi=p\,\dd q+Q\,\dd P+(K-H)\,\dd t,\qquad p=\pd\Phi q,\quad Q=\pd\Phi P,\quad K=H+\pd\Phi t .
+\]
+Exemple : $\Phi=qP$ donne l'identité.
+
+\paragraph{L'équation de Hamilton--Jacobi.} On cherche $K=0$ : alors $\dot P=\dot Q=0$. La condition sur
+$S=\Phi$ est
+\[
+\pd St+H\Big(q,\pd Sq,t\Big)=0 .
+\]
+Si $S(q,\alpha,t)$ en est une solution dépendant de $n$ constantes $\alpha_i$ (avec $\det\partial^2S/\partial q\partial\alpha\neq0$),
+les $\alpha_i$ sont les nouveaux moments et $\beta^i=\partial S/\partial\alpha_i$ les nouvelles positions, constantes ;
+on en tire $q(t)$.
+
+\paragraph{Sens de $S$.} Fixons $(t_1,q_1)$ et notons $S(t_2,q_2)$ l'action du mouvement réel de $(t_1,q_1)$ à
+$(t_2,q_2)$. Alors $\dd S=p\,\dd q-H\,\dd t$ en $(t_2,q_2)$, d'où $\partial_qS=p$, $\partial_tS=-H$ : $S$ vérifie
+Hamilton--Jacobi.
+
+\begin{exemple}[oscillateur]
+$H=\frac\omega2(p^2+q^2)$. Avec $S=-Et+W(q)$ : $\frac\omega2(W'^2+q^2)=E$, d'où $S=-Et+\int\sqrt{2E/\omega-q^2}\,\dd q$.
+Puis $\beta=\pd SE=-t+\frac1\omega\arcsin\big(\sqrt{\omega/2E}\,q\big)=t_0$, soit $q(t)=\sqrt{2E/\omega}\,\sin\big(\omega(t+t_0)\big)$.
+\end{exemple}
+
+\begin{exemple}[Kepler asymétrique]
+$V(r,\vartheta,\varphi)=a(r)+b(\vartheta)/r^2$ et
+$H=\frac1{2m}\big(p_r^2+\frac{p_\vartheta^2}{r^2}+\frac{p_\varphi^2}{r^2\sin^2\vartheta}\big)+V$. En posant
+$S=-\alpha_1t+\alpha_2\varphi+S'(r,\vartheta)$ et en multipliant l'équation par $r^2$, les variables se séparent :
+\[
+\Big(\pd{S'}\vartheta\Big)^2+\frac{\alpha_2^2}{\sin^2\vartheta}+2m\,b(\vartheta)=\alpha_3,\qquad
+r^2\Big(\pd{S'}r\Big)^2+\alpha_3=2mr^2\big(\alpha_1-a(r)\big),
+\]
+\[
+S=-\alpha_1t+\alpha_2\varphi+\int\sqrt{\alpha_3-2m\,b(\vartheta)-\frac{\alpha_2^2}{\sin^2\vartheta}}\,\dd\vartheta
++\int\sqrt{2m\big(\alpha_1-a(r)\big)-\frac{\alpha_3}{r^2}}\,\dd r .
+\]
+Le mouvement s'obtient par quadratures ($\alpha_1=E$, $\alpha_2=p_\varphi$, $\alpha_3$ constante « cachée »).
+\end{exemple}
+
+\begin{remarque}[limite semi-classique]
+Avec $\psi=A\,e^{iS/\hbar}$ dans $i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\Delta\psi+V\psi$, l'ordre dominant quand
+$\hbar\to0$ donne $\partial_tS+\frac{|\nabla S|^2}{2m}+V=0$ : l'équation de Hamilton--Jacobi.
+\end{remarque}
+
+\end{document}
