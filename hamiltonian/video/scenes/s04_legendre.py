@@ -46,8 +46,7 @@ class Legendre(Narrated):
                      ).arrange(DOWN, buff=0.4).to_edge(RIGHT, buff=0.5).shift(0.6 * UP)
         self.say("Why is this the right operation? Differentiate g: the p d q terms cancel, and d g is q d p. So the "
                  "derivative of g gives back q, and applying the transform twice returns f.", Write(inv[0]), Write(inv[1]))
-        self.say("Same information, other variable: nothing is lost. Thermodynamics uses the very same trick, from "
-                 "internal energy to free energy and enthalpy.", Write(inv[2]))
+        self.say("Same information, other variable: nothing is lost.", Write(inv[2]))
         self.clear(ax, lx, gr, fl, line, gp, inv)
         fin = VGroup(MathTex(r"H(q,p,t) = \max_{\dot q}\big(p\,\dot q - L(q,\dot q,t)\big)", font_size=44, color=GOLD),
                      Tex(r"Legendre transform of $L$ in the velocity, $q$ and $t$ frozen;\\ requires $\dfrac{\partial^2 L}{\partial\dot q^2} > 0$ (e.g.\ $m > 0$)", font_size=32, color=MUTED)

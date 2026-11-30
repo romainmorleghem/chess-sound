@@ -148,7 +148,7 @@ def _synth(text):
 
 _nar.synth = _synth
 WRITE = 1.6          # durée standard d'apparition d'un texte / d'une équation
-GAP = 0.45           # silence après chaque phrase
+GAP = 0.4           # silence après chaque phrase
 
 
 class Narrated(_nar.Narrated):
@@ -162,7 +162,7 @@ class Narrated(_nar.Narrated):
         self.add(s)
         return s
 
-    def clear(self, *mobs, hold=1.0):
+    def clear(self, *mobs, hold=0.9):
         """Transition douce : on laisse lire, on efface, on respire."""
         self.wait(hold)
         self.play(*[_FadeOut(m) for m in mobs], run_time=0.9)

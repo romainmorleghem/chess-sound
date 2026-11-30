@@ -45,5 +45,5 @@ class Hamiltonian(Narrated):
                     ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).next_to(ex, DOWN, buff=0.7)
         nd[0][0].set_color(BLUE); nd[1][0].set_color(RED)
         self.say("With n degrees of freedom, positions get an upper index and momenta a lower one. Not cosmetic: momenta "
-                 "are a different kind of object, linear forms. We will see why.", Write(nd))
+                 "are a different kind of object.", Write(nd))
         self.clear(ex, nd)

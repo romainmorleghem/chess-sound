@@ -78,8 +78,7 @@ class Liouville(Narrated):
                  "plus order t squared.", Write(pr[0]))
         self.say("Its Jacobian determinant is one, plus t times the difference of the two mixed second derivatives of H, "
                  "which is zero. Volume does not change to first order.", Write(pr[1]))
-        self.say("Said differently, the divergence of the Hamiltonian field vanishes, by symmetry of second "
-                 "derivatives.", Write(pr[2]))
+        self.say("Said differently: the divergence of the field vanishes.", Write(pr[2]))
         self.say("And since flowing for t plus s is flowing for t then for s, the derivative vanishes at every time: "
                  "the volume is constant. The same computation works in any dimension.", Write(pr[3]))
         self.clear(pr, thm)
