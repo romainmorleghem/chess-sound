@@ -29,7 +29,7 @@ class Legendre(Narrated):
         self.say("Pick a slope p, and draw the line through the origin with that slope, in red. Look at the vertical gap "
                  "between the line and the graph, p q minus f of q.", Create(line))
         self.say("The gap is largest exactly where the graph is parallel to the line: where f prime of q equals p. That "
-                 "maximal gap, in purple, is the Legendre transform g of p.", FadeIn(gp), Write(dfn), run_time=3)
+                 "maximal gap, in purple, is the Legendre transform g of p.", FadeIn(gp), Write(dfn))
         self.play(p.animate.set_value(2.2), run_time=2.5, rate_func=smooth)
         self.play(p.animate.set_value(0.6), run_time=2.5, rate_func=smooth)
         exs = VGroup(MathTex(r"q^2 \ \longleftrightarrow\ \frac{p^2}{4}", font_size=34),
@@ -38,21 +38,21 @@ class Legendre(Narrated):
                      MathTex(r"\tfrac12 m\dot q^2 \ \longleftrightarrow\ \frac{p^2}{2m}", font_size=38, color=GOLD)
                      ).arrange(DOWN, buff=0.32, aligned_edge=LEFT).next_to(dfn, DOWN, buff=0.5)
         self.say("Examples. q squared becomes p squared over four; the exponential, p log p minus p; a power alpha, the "
-                 "conjugate power beta. And kinetic energy becomes p squared over two m.", Write(exs), run_time=4)
-        self.play(FadeOut(VGroup(exs, dfn, hyp)), run_time=0.5)
+                 "conjugate power beta. And kinetic energy becomes p squared over two m.", Write(exs))
+        self.clear(exs, dfn, hyp)
         inv = VGroup(MathTex(r"dg = d(pq - f) = q\,dp + p\,dq - f'(q)\,dq = q\,dp", font_size=34),
                      MathTex(r"\Rightarrow\ g'(p) = q,\qquad f(q) = p\,q - g(p)", font_size=36, color=GOLD),
                      MathTex(r"f \ \overset{\mathcal L}{\longleftrightarrow}\ g, \qquad df = p\,dq,\quad dg = q\,dp", font_size=36, color=TEAL)
                      ).arrange(DOWN, buff=0.4).to_edge(RIGHT, buff=0.5).shift(0.6 * UP)
         self.say("Why is this the right operation? Differentiate g: the p d q terms cancel, and d g is q d p. So the "
-                 "derivative of g gives back q, and applying the transform twice returns f.", Write(inv[0]), Write(inv[1]), run_time=3.5)
+                 "derivative of g gives back q, and applying the transform twice returns f.", Write(inv[0]), Write(inv[1]))
         self.say("Same information, other variable: nothing is lost. Thermodynamics uses the very same trick, from "
                  "internal energy to free energy and enthalpy.", Write(inv[2]))
-        self.play(FadeOut(VGroup(ax, lx, gr, fl, line, gp, inv)), run_time=0.6)
+        self.clear(ax, lx, gr, fl, line, gp, inv)
         fin = VGroup(MathTex(r"H(q,p,t) = \max_{\dot q}\big(p\,\dot q - L(q,\dot q,t)\big)", font_size=44, color=GOLD),
                      Tex(r"Legendre transform of $L$ in the velocity, $q$ and $t$ frozen;\\ requires $\dfrac{\partial^2 L}{\partial\dot q^2} > 0$ (e.g.\ $m > 0$)", font_size=32, color=MUTED)
                      ).arrange(DOWN, buff=0.45)
         self.say("Back to mechanics. The Hamiltonian is the Legendre transform of the Lagrangian in the velocity "
                  "variable, with position and time frozen. It needs L to be convex in q dot, which a positive mass "
-                 "guarantees.", Write(fin), run_time=3)
-        self.play(FadeOut(fin), run_time=0.6)
+                 "guarantees.", Write(fin))
+        self.clear(fin)

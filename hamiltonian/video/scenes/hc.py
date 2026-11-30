@@ -111,9 +111,59 @@ def pendulum_mob(c, R, th, color=GOLD):
                   Dot(bob, radius=0.17, color=color).set_z_index(3))
 
 
-# prononciation (Kokoro / espeak)
+# ---------- voix : noms français en API, rythme plus posé ----------
+import hashlib as _hl  # noqa: E402
+import re as _re  # noqa: E402
 from common import narrative as _nar  # noqa: E402
-_nar.PRONOUNCE.update({r"\bLagrangians\b": "Lagranjians", r"\bLagrangian\b": "Lagranjian",
-                       r"\bLagrange\b": "Lagrahnj", r"\bNoether\b": "Nerter",
-                       r"\bLiouville\b": "Leeoo-veel", r"\bLegendre\b": "Lezhahndr", r"\bcovector": "co-vector",
-                       r"\bCartan\b": "Car tahn", r"\bSchrödinger\b": "Shrohdinger"})
+from manim import FadeOut as _FadeOut, ValueTracker as _VT  # noqa: E402
+
+_nar.PRONOUNCE.update({r"\bLagrangians\b": "Lagranjians", r"\bLagrangian\b": "Lagranjian", r"\bNoether\b": "Nerter",
+                       r"\bcovector": "co-vector", r"\bSchrödinger\b": "Shrohdinger"})
+IPA = {"Poisson": "pwɑːsˈɔ̃", "Legendre": "ləʒˈɑ̃dɹə", "Liouville": "ljuːvˈiːl", "Poincaré": "pwɛ̃kɑːɹˈeɪ",
+       "Darboux": "dɑːɹbˈuː", "Cartan": "kɑːɹtˈɑ̃", "Lagrange": "ləɡɹˈɑ̃ʒ", "Gromov": "ɡɹˈoʊməf"}
+_NAMES = _re.compile(r"\b(" + "|".join(IPA) + r")('s)?\b")
+
+
+def _synth(text):
+    import soundfile as sf
+    words = _nar.spoken(text)
+    key = _hl.sha1(f"ipa2|{_nar.VOICE}|{_nar.SPEED}|{words}".encode()).hexdigest()[:16]
+    path = _nar.CACHE / f"{key}.wav"
+    if not path.exists():
+        _nar.CACHE.mkdir(parents=True, exist_ok=True)
+        k = _nar._engine()
+        parts, last = [], 0
+        for m in _NAMES.finditer(words):
+            if words[last:m.start()].strip():
+                parts.append(k.tokenizer.phonemize(words[last:m.start()], "en-us"))
+            parts.append(IPA[m.group(1)] + ("z" if m.group(2) else ""))
+            last = m.end()
+        if words[last:].strip():
+            parts.append(k.tokenizer.phonemize(words[last:], "en-us"))
+        samples, sr = k.create(" ".join(parts), voice=_nar.VOICE, speed=_nar.SPEED, is_phonemes=True)
+        sf.write(path, samples, sr)
+    info = sf.info(path)
+    return path, info.frames / info.samplerate
+
+
+_nar.synth = _synth
+WRITE = 1.6          # durée standard d'apparition d'un texte / d'une équation
+GAP = 0.55           # silence après chaque phrase
+
+
+class Narrated(_nar.Narrated):
+    def say(self, text, *anims, speech=None, run_time=None, pause=GAP):
+        super().say(text, *anims, speech=speech, run_time=WRITE if run_time is None else run_time, pause=pause)
+
+    def clock(self, rate=1.0):
+        """Temps qui s'écoule tout seul (pendules, points de phase) pendant les phrases et les animations."""
+        s = _VT(0)
+        s.add_updater(lambda m, dt: m.increment_value(rate * dt))
+        self.add(s)
+        return s
+
+    def clear(self, *mobs, hold=1.2):
+        """Transition douce : on laisse lire, on efface, on respire."""
+        self.wait(hold)
+        self.play(*[_FadeOut(m) for m in mobs], run_time=0.9)
+        self.wait(0.4)

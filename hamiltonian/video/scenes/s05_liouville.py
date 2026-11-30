@@ -23,7 +23,7 @@ class Liouville(Narrated):
                 field.add(Arrow(a, b, buff=0, color=BLUE, stroke_width=2.5, max_tip_length_to_length_ratio=0.35))
         self.say("Positions alone live in a space of dimension n. Positions and momenta together form phase space, of "
                  "dimension two n. Hamilton's equations are a vector field on it, and following that field for a time t "
-                 "gives the flow, phi t.", Create(ax), FadeIn(lab), FadeIn(lev), Write(hd), LaggedStart(*[Create(a) for a in field], lag_ratio=0.005), run_time=4)
+                 "gives the flow, phi t.", Create(ax), FadeIn(lab), FadeIn(lev), Write(hd), LaggedStart(*[Create(a) for a in field], lag_ratio=0.005))
         thm = Tex(r"\textbf{Theorem (Liouville).}\\ The Hamiltonian flow preserves volume\\ in phase space.", font_size=34, color=RED)
         thm.next_to(hd, DOWN, buff=0.5).to_edge(RIGHT, buff=0.6)
         self.say("First great theorem, due to Liouville: the flow preserves volume. Take any region of initial "
@@ -49,7 +49,7 @@ class Liouville(Narrated):
                        "so the disk shears and stretches into a long filament. Yet its area, computed numerically "
                        "below, stays exactly one.")
         self.play(s.animate.set_value(24), run_time=max(d, 10), rate_func=linear)
-        self.play(FadeOut(VGroup(bl, al, lev)), run_time=0.5)
+        self.clear(bl, al, lev)
         # chute libre : cisaillement
         ax2, lab2 = phase_axes(xr=(-1, 3), yr=(-3, 3), w=6.0, h=4.4, xl="y", yl="p")
         ax2.move_to(ax); lab2[0].next_to(ax2.x_axis, RIGHT, buff=0.1); lab2[1].next_to(ax2.y_axis, UP, buff=0.1)
@@ -77,9 +77,9 @@ class Liouville(Narrated):
         self.say("Proof, in one degree of freedom. For a short time t, the flow moves each point by t times the field, "
                  "plus order t squared.", Write(pr[0]))
         self.say("Its Jacobian determinant is one, plus t times the difference of the two mixed second derivatives of H, "
-                 "which is zero. Volume does not change to first order.", Write(pr[1]), run_time=3)
+                 "which is zero. Volume does not change to first order.", Write(pr[1]))
         self.say("Said differently, the divergence of the Hamiltonian field vanishes, by symmetry of second "
                  "derivatives.", Write(pr[2]))
         self.say("And since flowing for t plus s is flowing for t then for s, the derivative vanishes at every time: "
                  "the volume is constant. The same computation works in any dimension.", Write(pr[3]))
-        self.play(FadeOut(VGroup(pr, thm)), run_time=0.6)
+        self.clear(pr, thm)

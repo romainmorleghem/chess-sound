@@ -15,8 +15,9 @@ MEDIA = HERE.parents[1] / "media" / "hamiltonian_video"
 SEQUENCE = [
     ("s00_cold_open", "ColdOpen"), ("s01_energy", "Energy"), ("s02_spring", "Spring"), ("s03_hamiltonian", "Hamiltonian"),
     ("s04_legendre", "Legendre"), ("s05_liouville", "Liouville"), ("s06_recurrence", "Recurrence"), ("s07_action", "Action"),
-    ("s08_cotangent", "Cotangent"), ("s09_symplectic", "Symplectic"), ("s10_hamiltonian_systems", "HamiltonianSystems"),
-    ("s11_poisson", "Poisson"), ("s12_canonical", "Canonical"), ("s13_solving", "Solving"), ("s14_outro", "Outro"),
+    ("s08_covectors", "Covectors"), ("s09_forms", "Forms"), ("s10_symplectic", "Symplectic"),
+    ("s11_hamiltonian_systems", "HamiltonianSystems"), ("s12_flow", "Flow"), ("s13_poisson", "Poisson"),
+    ("s14_canonical", "Canonical"), ("s15_solving", "Solving"), ("s16_further", "Further"), ("s17_outro", "Outro"),
 ]
 QUALITY = {"f": "1080p30", "l": "480p15", "m": "720p30", "h": "1080p60", "k": "2160p60"}
 

@@ -26,7 +26,7 @@ class Action(Narrated):
                      MathTex(r"S(\sigma) = \int_{t_1}^{t_2}\big(p\,\dot q - H(q,p,t)\big)\,dt = \int_\sigma", r"p\,dq", r"- H\,dt", font_size=36, color=GOLD)
                      ).arrange(DOWN, buff=0.35, aligned_edge=LEFT).to_corner(UR, buff=0.5).shift(0.4 * DOWN)
         self.say("Part one rested on the principle of stationary action. It has a phase-space version. Now a path is a "
-                 "curve sigma in phase space, where q and p are independent functions of time.", Create(ax), FadeIn(lab), Create(pa), Write(dfn[0]), run_time=3)
+                 "curve sigma in phase space, where q and p are independent functions of time.", Create(ax), FadeIn(lab), Create(pa), Write(dfn[0]))
         self.add(l1, l2, ll)
         self.say("Its action: the integral of p q dot minus H. Only the positions are fixed at the two ends; the momenta "
                  "are free.", Write(dfn[1]), FadeIn(VGroup(l1, l2, ll)))
@@ -39,10 +39,10 @@ class Action(Narrated):
                     ).arrange(DOWN, buff=0.4).next_to(dfn, DOWN, buff=0.5).to_edge(RIGHT, buff=0.4)
         self.say("Vary the path by delta q and delta p. To first order, the action changes by this integral.", Write(pr[0]))
         self.say("Integrate the p delta q dot term by parts. The boundary term vanishes, because delta q is zero at both "
-                 "ends. Notice that nothing was needed on delta p.", Write(pr[1]), run_time=3)
+                 "ends. Notice that nothing was needed on delta p.", Write(pr[1]))
         self.say("Since delta p and delta q are arbitrary, the action is stationary exactly when both brackets vanish: "
                  "Hamilton's equations, again. Phase space has its own variational principle.", Write(pr[2]))
         box = SurroundingRectangle(dfn[1][1], color=RED, buff=0.08)
         self.say("And look at the integrand: p d q. This one-form will turn out to be the seed of all the geometry. "
                  "To understand it, we need to know what kind of object p really is.", Create(box))
-        self.play(FadeOut(VGroup(ax, lab, pa, l1, l2, ll, dfn, pr, box)), run_time=0.6)
+        self.clear(ax, lab, pa, l1, l2, ll, dfn, pr, box)

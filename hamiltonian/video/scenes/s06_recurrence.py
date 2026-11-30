@@ -30,11 +30,11 @@ class Recurrence(Narrated):
             al = VGroup(Tex("area:", font_size=28, color=col), num).arrange(RIGHT, buff=0.15).next_to(ax, DOWN, buff=0.2)
             panels.add(VGroup(ax, lab, lev, tl, always_redraw(blob), al))
         self.say("Liouville's theorem has striking consequences. Compare the pendulum with a pendulum that has friction. "
-                 "Friction is not Hamiltonian.", FadeIn(panels), run_time=1.5)
+                 "Friction is not Hamiltonian.", FadeIn(panels))
         d = self.voice("With friction, every nearby state is sucked into the bottom position, and the area of the blob "
                        "goes to zero. Without friction, the blob swirls forever, with constant area.")
         self.play(s.animate.set_value(16), run_time=max(d, 8), rate_func=linear)
-        self.play(FadeOut(panels), run_time=0.6)
+        self.clear(panels)
         cons = VGroup(Tex(r"(1) \ no asymptotically stable equilibrium: a neighbourhood $U$ would be squeezed onto a point,"
                           r" so $\mathrm{vol}(\varphi_t U)\to 0$", font_size=30),
                       Tex(r"(2) \ no attracting limit cycle either (squeezed onto a curve of zero area)", font_size=30)
@@ -42,12 +42,12 @@ class Recurrence(Narrated):
         for c in cons:
             c.scale_to_fit_width(min(c.width, 12.6))
         self.say("So a Hamiltonian system has no asymptotically stable equilibrium: nearby states would be squeezed onto a "
-                 "point. Nor a stable limit cycle. No attractors at all.", Write(cons), run_time=4)
+                 "point. Nor a stable limit cycle. No attractors at all.", Write(cons))
         thm = Tex(r"\textbf{Theorem (Poincaré recurrence).} If the flow preserves a region $D$ of finite volume, then for every open"
                   r" $U\subset D$, almost every point of $U$ returns to $U$ infinitely often.", font_size=30, color=RED)
         thm.scale_to_fit_width(12.4).next_to(cons, DOWN, buff=0.5)
         self.say("Even stranger, Poincaré recurrence. If the motion stays in a region of finite volume, for instance a "
-                 "bounded energy level, almost every state comes back arbitrarily close to where it started, again and again.", Write(thm), run_time=4)
+                 "bounded energy level, almost every state comes back arbitrarily close to where it started, again and again.", Write(thm))
         self.play(FadeOut(cons), thm.animate.to_edge(UP, buff=0.9), run_time=0.6)
         box = Rectangle(width=6.0, height=3.4, color=FG, stroke_width=2.5).shift(2.6 * LEFT + 1.3 * DOWN)
         bl = Tex("$D$", font_size=32).next_to(box, UL, buff=0.1)
@@ -63,9 +63,10 @@ class Recurrence(Narrated):
                     MathTex(r"\varphi_{j\tau}U\cap\varphi_{k\tau}U \neq \emptyset \ \Rightarrow\ \varphi_{(k-j)\tau}U\cap U\neq\emptyset", font_size=30, color=GOLD)
                     ).arrange(DOWN, buff=0.3, aligned_edge=LEFT).to_edge(RIGHT, buff=0.35).shift(1.0 * DOWN)
         self.say("Why? U and its images after one, two, three units of time all have the same volume, inside a finite "
-                 "volume. They cannot all be disjoint.", Create(box), FadeIn(bl), LaggedStart(*[FadeIn(VGroup(Us[k], labs[k])) for k in range(11)], lag_ratio=0.3), Write(pf[:2]), run_time=5)
+                 "volume. They cannot all be disjoint.", Create(box), FadeIn(bl), LaggedStart(*[FadeIn(VGroup(Us[k], labs[k])) for k in range(11)], lag_ratio=0.3), run_time=4)
+        self.play(Write(pf[:2]), run_time=1.6)
         self.say("So two of them overlap, and flowing back, some image of U meets U itself: some states return. A "
-                 "refinement of this argument gives almost every state, infinitely often.", Indicate(VGroup(Us[0], Us[10]), color=RED), Write(pf[2]), run_time=2.5)
+                 "refinement of this argument gives almost every state, infinitely often.", Indicate(VGroup(Us[0], Us[10]), color=RED), Write(pf[2]))
         self.say("A gas in a box will eventually return close to its initial state. But its phase space has more than ten "
                  "to the twenty three dimensions, and the waiting time dwarfs the age of the universe.")
-        self.play(FadeOut(VGroup(box, bl, Us, labs, pf, thm)), run_time=0.6)
+        self.clear(box, bl, Us, labs, pf, thm)
