@@ -1,9 +1,11 @@
 # YouTube — Deep Math, Part 2
 
 ## Title (recommended first)
-1. 15 Minutes to Understand the Deep Math Behind Hamiltonian Mechanics
+1. 20 Minutes to Understand the Deep Math Behind Hamiltonian Mechanics
 2. Hamiltonian Mechanics, Done Rigorously: Phase Space, Symplectic Geometry & Liouville
 3. The Real Math of Hamiltonian Mechanics
+
+Thumbnail badge: 20 min (DEEP MATH · PART 2).
 
 ## Thumbnail
 `hamiltonian/video/thumbnail.png` (1280×720) — source: `hamiltonian/video/scenes/thumb.py`
@@ -14,7 +16,21 @@ Part 2 of Deep Math. In Part 1, a motion was a path chosen by the action. Here w
 We start from something simple, the energy of a pendulum and of a spring, and see Hamilton's equations appear as "the gradient of the energy, turned by a quarter turn". Then we build everything properly: the Hamiltonian as the Legendre transform of the Lagrangian (with proof), Liouville's theorem (with proof) and its consequences (no attractors, Poincaré recurrence), the phase-space action principle, why momenta are covectors, the cotangent bundle T*M and its tautological 1-form, the symplectic form ω = dp∧dq, Hamiltonian vector fields, the proof that the flow preserves ω (Cartan's formula), Poisson brackets and Noether's theorem in Hamiltonian form, canonical transformations, generating functions and the Hamilton-Jacobi equation, solved on the oscillator and on an asymmetric Kepler problem. Three examples followed all the way: the pendulum, the spring and the falling ball.
 
 Chapters
-CHAPTERS
+0:00 Hamilton's view: phase space flows
+0:44 Energy draws the motion
+2:09 The spring, and the right coordinates
+3:38 From Lagrange to Hamilton
+5:11 The Legendre transform
+6:39 Phase space and Liouville's theorem
+8:13 No attractors, and Poincaré recurrence
+9:34 Stationary action in phase space
+10:40 Momenta are covectors: the cotangent bundle
+12:19 The symplectic form
+13:52 Hamiltonian systems, intrinsically
+15:35 Poisson brackets
+16:59 Canonical transformations and Hamilton-Jacobi
+18:32 Solving by Hamilton-Jacobi
+20:01 Recap
 
 Companion notes (PDF, in French): https://github.com/romainmorleghem/chess-sound/blob/main/hamiltonian/synthese/hamiltonien.pdf
 Animation code (Manim): https://github.com/romainmorleghem/chess-sound/tree/main/hamiltonian/video
