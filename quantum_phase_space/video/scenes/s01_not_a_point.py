@@ -16,7 +16,7 @@ class NotAPoint(Narrated):
         self.say("In the Hamiltonian video, the state of a system was a single point in phase space: a position and a "
                  "momentum, both known exactly.", Create(ax), FadeIn(lab), FadeIn(pt), FadeIn(ptl), Write(cl))
         q = VGroup(Tex(r"quantum: \ a wave function $\psi(x)$", font_size=32),
-                   MathTex(r"|\psi(x)|^2:\ \text{position},\qquad |\tilde\psi(p)|^2:\ \text{momentum}", font_size=32),
+                   VGroup(MathTex(r"|\psi(x)|^2:\ \text{position}", font_size=32), MathTex(r"|\tilde\psi(p)|^2:\ \text{momentum}", font_size=32)).arrange(DOWN, buff=0.2),
                    MathTex(r"\tilde\psi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int\psi(x)\,e^{-ipx/\hbar}\,dx", font_size=32)
                    ).arrange(DOWN, buff=0.3).next_to(cl, DOWN, buff=0.5)
         self.say("In quantum mechanics, the state is a wave function, psi of x.", Write(q[0]))

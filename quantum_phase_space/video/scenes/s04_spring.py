@@ -66,8 +66,8 @@ class Spring(Narrated):
         self.say("No probability can be negative. W is something else.", Write(pr[2]))
         self.clear(pr)
         n = 4
-        a2, l2 = phase_axes(xr=(-4.2, 4.2), yr=(-4.2, 4.2), w=4.8, h=4.8, xl="x", yl="p")
-        a2.shift(3.2 * LEFT + 0.6 * DOWN); l2[0].next_to(a2.x_axis, RIGHT, buff=0.1); l2[1].next_to(a2.y_axis, UP, buff=0.1)
+        a2, l2 = phase_axes(xr=(-4.2, 4.2), yr=(-4.2, 4.2), w=4.4, h=4.4, xl="x", yl="p")
+        a2.shift(4.1 * LEFT + 0.6 * DOWN); l2[0].next_to(a2.x_axis, RIGHT, buff=0.1); l2[1].next_to(a2.y_axis, UP, buff=0.1)
         g2 = np.linspace(-4.2, 4.2, 211); X2, P2 = np.meshgrid(g2, g2)
         im2 = image_on(a2, colorize(fock_wigner(n, X2, P2), 1 / np.pi), (-4.2, 4.2), (-4.2, 4.2))
         rr = np.sqrt(2 * n + 1)
@@ -75,7 +75,8 @@ class Spring(Narrated):
         bs = VGroup(MathTex(r"E_n = \Big(n + \tfrac12\Big)\hbar\omega", font_size=40),
                     MathTex(r"H = \tfrac12\big(p^2 + x^2\big) = E_n", font_size=36, color=GREEN),
                     MathTex(r"\underbrace{x^2 + p^2}_{r^2} = (2n+1)\,\hbar", font_size=38, color=GREEN),
-                    MathTex(r"\oint p\,dq = \pi r^2 = \pi(2n+1)\,\hbar = \Big(n + \tfrac12\Big)\,2\pi\hbar = \Big(n + \tfrac12\Big)h", font_size=34, color=GOLD),
+                    VGroup(MathTex(r"\oint p\,dq = \pi r^2 = \pi(2n+1)\,\hbar", font_size=36, color=GOLD),
+                           MathTex(r"= \Big(n + \tfrac12\Big)\,2\pi\hbar = \Big(n + \tfrac12\Big)h", font_size=36, color=GOLD)).arrange(DOWN, buff=0.2),
                     MathTex(r"\Longleftrightarrow\quad \frac{1}{2\pi}\oint p\,dq = \Big(n + \tfrac12\Big)\hbar", font_size=36, color=GOLD)
                     ).arrange(DOWN, buff=0.32).to_edge(RIGHT, buff=0.3)
         self.say("One last look, at n equals four. The energy of level n is n plus one half, times h bar omega.", Create(a2), FadeIn(l2), FadeIn(im2), Write(bs[0]))

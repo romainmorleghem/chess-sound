@@ -23,7 +23,7 @@ class Free(Narrated):
             tt = t.get_value(); s2 = SG ** 2 * (1 + (tt / SG ** 2) ** 2)        # largeur² de |ψ|² (m = ħ = 1)
             return curve(top, gx, np.exp(-(gx - X0) ** 2 / s2) / np.sqrt(np.pi * s2), GOLD)
         mg = always_redraw(mx)
-        lt = MathTex(r"|\psi(x,t)|^2", font_size=28, color=GOLD).next_to(top, LEFT, buff=0.15)
+        lt = MathTex(r"|\psi(x,t)|^2", font_size=28, color=GOLD).next_to(top, RIGHT, buff=0.15)
         self.say("Let's put W to work, starting with the simplest system of all: a free particle, with no force. A "
                  "Gaussian wave packet, at rest on average.", Create(pax), FadeIn(lab), FadeIn(img), Create(top), FadeIn(mg), FadeIn(lt))
         self.say("Quantum mechanics says the packet spreads out as time goes on. Watch both pictures at once.")
