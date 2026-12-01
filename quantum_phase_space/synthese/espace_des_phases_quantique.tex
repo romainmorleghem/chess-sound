@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{or}{HTML}{C8901A}
+\definecolor{bleu}{HTML}{2F6DB5}
+\definecolor{rouge}{HTML}{C8442A}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{exemple}[definition]{Exemple}
+\newtheorem{remarque}[definition]{Remarque}
+\theoremstyle{plain}
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemme}[definition]{Lemme}
+
+\tcolorboxenvironment{theoreme}{colback=bleu!5,colframe=bleu!60,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt}
+\tcolorboxenvironment{definition}{colback=or!6,colframe=or!70,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ddt}{\frac{\dd}{\dd t}}
+\newcommand{\Cinf}{C^\infty}
+\newcommand{\hb}{\hbar}
+
+\title{\textbf{La mécanique quantique dans l'espace des phases}\\[2mm]\large Fonction de Wigner, équation de Moyal, produit étoile}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+\begin{abstract}
+Cette synthèse accompagne la vidéo \emph{Quantum Mechanics in Phase Space}. Elle prolonge les synthèses sur les
+formalismes lagrangien et hamiltonien : on y représente un état quantique par une fonction $W(x,p)$ sur l'espace des
+phases, on calcule son évolution, on explique quand elle suit le flot classique de Liouville et quand elle s'en écarte,
+et l'on dégage la structure qui éclaire tout : le crochet de Poisson déformé en crochet de Moyal, et le produit étoile.
+Les figures proviennent des simulations numériques de la vidéo. Conventions : une dimension, masse $m$, $\hbar$ explicite.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Un état quantique n'est pas un point}
+%======================================================================
+Classiquement, un état est un point $(x,p)$ ; une incertitude se décrit par une densité $\rho(x,p)\ge0$ transportée
+par le flot hamiltonien (équation de Liouville $\partial_t\rho=\{H,\rho\}$). Quantiquement, l'état est une fonction d'onde
+$\psi(x)$ ; $|\psi(x)|^2$ est la densité des positions et $|\tilde\psi(p)|^2$, avec
+$\tilde\psi(p)=(2\pi\hb)^{-1/2}\int\psi(x)e^{-ipx/\hb}\dd x$, celle des impulsions. Les écarts-types vérifient
+$\Delta x\,\Delta p\ge\hb/2$ (égalité pour une gaussienne). $\hb$ est une action, c'est-à-dire une aire dans le plan
+$(x,p)$ : aucun état ne peut être localisé dans une région d'aire très inférieure à $\hb$.
+
+%======================================================================
+\section{La fonction de Wigner}
+%======================================================================
+\begin{definition}
+Pour $\psi\in L^2(\R)$ normalisée,
+\[
+W(x,p)=\frac1{\pi\hb}\int_\R\psi^*(x+y)\,\psi(x-y)\,e^{2ipy/\hb}\,\dd y .
+\]
+\end{definition}
+
+\begin{proposition}
+(i) $W$ est réelle. (ii) $\int W\,\dd p=|\psi(x)|^2$ et $\int W\,\dd x=|\tilde\psi(p)|^2$ ; en particulier $\iint W=1$.
+(iii) $|W(x,p)|\le1/(\pi\hb)$. (iv) $W(0,0)=\frac1{\pi\hb}\langle\psi|\Pi|\psi\rangle$ où $\Pi\psi(x)=\psi(-x)$ (parité).
+\end{proposition}
+\begin{proof}
+(i) Le changement $y\to-y$ change l'intégrale en son conjugué. (ii) $\int e^{2ipy/\hb}\dd p=\pi\hb\,\delta(y)$ donne la
+première marge ; pour la seconde, on pose $u=x+y$, $v=x-y$ et l'on reconnaît $\tilde\psi^*(p)\tilde\psi(p)$.
+(iii) Cauchy--Schwarz : $|\int\psi^*(x+y)\psi(x-y)e^{2ipy/\hb}\dd y|\le\|\psi\|^2=1$. (iv) Immédiat en $x=p=0$.
+\end{proof}
+Les marges sont de vraies probabilités, mais $W$ peut être négative : c'est une \emph{quasi-probabilité}. Elle n'est
+pas une densité jointe de $x$ et $p$, qui n'existe pas en mécanique quantique.
+
+\begin{exemple}[gaussienne]
+Pour $\psi_0(x)=(\pi\sigma^2)^{-1/4}e^{-x^2/2\sigma^2}$, un calcul gaussien donne
+$W_0(x,p)=\frac1{\pi\hb}\exp\big(-\frac{x^2}{\sigma^2}-\frac{\sigma^2p^2}{\hb^2}\big)$ : une tache de largeurs $\sigma$ et
+$\hb/\sigma$, d'aire de l'ordre de $\hb$. Translatée en $(x_0,p_0)$ (multiplier $\psi_0(x-x_0)$ par $e^{ip_0x/\hb}$),
+elle est centrée en $(x_0,p_0)$.
+\end{exemple}
+
+%======================================================================
+\section{L'équation d'évolution}
+%======================================================================
+\begin{theoreme}[équation de Moyal]
+Si $i\hb\partial_t\psi=-\frac{\hb^2}{2m}\partial_x^2\psi+V\psi$ avec $V$ analytique, alors
+\[
+\pd Wt=-\frac pm\pd Wx+\sum_{k\ge0}\frac{(-1)^k}{(2k+1)!}\Big(\frac\hb2\Big)^{2k}V^{(2k+1)}(x)\,\frac{\partial^{2k+1}W}{\partial p^{2k+1}}
+=-\frac pm\pd Wx+V'\pd Wp-\frac{\hb^2}{24}V'''\frac{\partial^3W}{\partial p^3}+O(\hb^4).
+\]
+\end{theoreme}
+\begin{proof}
+On dérive $\psi^*(x+y)\psi(x-y)$ en temps. Le terme cinétique donne
+$\frac{i\hb}{2m}\big(\psi\,\partial^2\psi^*-\psi^*\partial^2\psi\big)$ évalué aux points $x\pm y$ ; en remarquant que
+$\partial_x\partial_y$ agit sur le produit comme la différence des dérivées secondes, puis en intégrant par parties en $y$
+(le facteur $e^{2ipy/\hb}$ fait apparaître $p$), on obtient exactement $-\frac pm\partial_xW$. Le terme potentiel vaut
+$\frac1{\pi\hb}\int\frac{V(x-y)-V(x+y)}{i\hb}\psi^*(x+y)\psi(x-y)e^{2ipy/\hb}\dd y$ ; on développe
+$V(x-y)-V(x+y)=-2\sum_k\frac{y^{2k+1}}{(2k+1)!}V^{(2k+1)}(x)$ et l'on utilise $y\,e^{2ipy/\hb}=\frac\hb{2i}\partial_pe^{2ipy/\hb}$.
+Le terme $k=0$ donne $V'\partial_pW$, le terme $k=1$ donne $-\frac{\hb^2}{24}V'''\partial_p^3W$.
+\end{proof}
+Les deux premiers termes forment l'équation de Liouville ; les suivants sont les corrections quantiques.
+
+\begin{proposition}
+Si $V$ est un polynôme de degré $\le2$ (particule libre, chute libre, oscillateur harmonique), $W$ est exactement transportée
+par le flot classique : $W(x,p,t)=W\big(\varphi_{-t}(x,p),0\big)$.
+\end{proposition}
+\begin{exemple}
+Particule libre : $W(x,p,t)=W(x-pt/m,p,0)$. L'étalement du paquet d'ondes est le cisaillement de la tache ; la marge en $p$
+est conservée. Oscillateur ($m=\omega=1$) : rotation rigide du plan, les états cohérents tournent sans se déformer.
+\end{exemple}
+
+%======================================================================
+\section{L'oscillateur harmonique}
+%======================================================================
+Avec $m=\omega=\hb=1$, les états propres $\psi_n$ ($E_n=n+\frac12$) ont pour fonctions de Wigner
+\[
+W_n(x,p)=\frac{(-1)^n}{\pi}\,e^{-(x^2+p^2)}\,L_n\big(2(x^2+p^2)\big)
+\]
+($L_n$ polynôme de Laguerre) : des anneaux, invariants par rotation, donc stationnaires. Par la parité,
+$W_n(0,0)=(-1)^n/\pi$ : négatif pour $n$ impair. L'anneau extérieur se place sur l'orbite classique d'énergie $E_n$, de rayon
+$\sqrt{2n+1}$, qui enclôt l'aire $\oint p\,\dd q=\pi(2n+1)=(n+\frac12)h$.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{fig/fock.pdf}
+\caption{$W_0,\dots,W_3$ (rouge $>0$, bleu $<0$).}
+\end{figure}
+
+%======================================================================
+\section{Chat de Schrödinger et décohérence}
+%======================================================================
+Pour $\psi\propto g(x-a)+g(x+a)$, $g(x)=\pi^{-1/4}e^{-x^2/2}$ ($\hb=1$),
+\[
+W=\frac{1}{2\pi(1+e^{-a^2})}\Big[e^{-(x-a)^2-p^2}+e^{-(x+a)^2-p^2}+2e^{-x^2-p^2}\cos(2ap)\Big].
+\]
+Le terme d'interférence, entre les deux taches, oscille en $p$ avec une période $\pi/a=h/(2a)$ (la constante de Planck
+divisée par la séparation). Il disparaît de la marge en $x$ (à $e^{-a^2}$ près) mais crée des franges dans la marge en
+$p$, comme derrière des fentes d'Young. Le couplage à l'environnement l'amortit (décohérence) : il reste un mélange
+statistique de deux taches.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.9\linewidth]{fig/chat.pdf}
+\caption{Chat cohérent ($a=2{,}5$) et le même état après décohérence.}
+\end{figure}
+
+%======================================================================
+\section{Simulations : pendule, renaissances, effet tunnel}
+%======================================================================
+\paragraph{Méthodes.} Schrödinger est résolu par la méthode \emph{split-step} de Fourier (schéma de Strang, pas $\delta t$,
+$e^{-iV\delta t/2\hb}$, puis $e^{-i\hb k^2\delta t/2}$ dans l'espace de Fourier, puis $e^{-iV\delta t/2\hb}$). $W$ est
+calculée sur grille en formant $C_{n,k}=\psi^*_{n+k}\psi_{n-k}$ et en prenant une FFT en $k$ (impulsions
+$p=\pi\hb f/\delta x$), puis interpolée. Les nuages classiques ($3\cdot10^5$ points tirés de la gaussienne initiale)
+sont intégrés par saute-mouton, un schéma symplectique. Tests : normalisation, marges, $W_0$, $W_n$ et le chat exacts à
+$10^{-3}$ près.
+
+\paragraph{Pendule.} $H=p^2/2-\cos\theta$, $\hb=0{,}15$ (environ $16/(2\pi\hb)\approx17$ niveaux sous la séparatrice),
+paquet initial en $\theta=1{,}25$. Tant que la tache reste lisse, quantique et classique coïncident. Quand le flot
+classique l'étire en filament replié, $\partial_p^3W$ devient grand dans les plis et le terme $\frac{\hb^2}{24}V'''\partial_p^3W$,
+avec $V'''=-\sin\theta$, fait naître des franges négatives. Le volume négatif $\iint_{W<0}|W|$ croît avec le temps,
+alors que les marges restent positives.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{fig/pendule.pdf}
+\caption{Pendule : densité classique (en haut) et fonction de Wigner (en bas).}
+\end{figure}
+
+\paragraph{Renaissances fractionnaires.} Pour $H=\hb\omega\hat n+\hb\chi\hat n^2$, dans le repère tournant,
+$\psi(t)=\sum c_ne^{-i\chi n^2t}\psi_n$ est périodique de période $T=2\pi/\chi$. À $t=T/4$, $e^{-i\pi n^2/2}$ vaut $1$ pour
+$n$ pair et $-i$ pour $n$ impair, d'où $\psi=\frac{1-i}2|\alpha\rangle+\frac{1+i}2|-\alpha\rangle$ : deux copies.
+Plus généralement, à $t=T/q$ la phase ne dépend que de $n$ modulo un petit entier et l'état est une somme de quelques
+copies tournées de l'état initial ; à $T/2$, une seule copie, à l'opposé. Classiquement, la tache se dilue en anneau
+sans jamais se reformer.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{fig/kerr.pdf}
+\caption{Oscillateur de Kerr, état cohérent $\alpha=3$ : anneau, puis 4, 3, 2 copies et une seule.}
+\end{figure}
+
+\paragraph{Effet tunnel.} $V=\lambda(x^2-a^2)^2$, $\lambda=0{,}1$, $a=2$, $\hb=1$, énergie moyenne $\approx0{,}92$ sous la
+barrière $1{,}6$. La fonction de Wigner traverse les courbes de niveau classiques et la probabilité de trouver la
+particule à droite dépasse $0{,}9$, alors que seule la queue du nuage classique (les états d'énergie supérieure à la
+barrière) passe.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.5\linewidth]{fig/tunnel.pdf}
+\caption{Probabilité d'être dans le puits de droite.}
+\end{figure}
+
+%======================================================================
+\section{Crochet de Moyal et produit étoile}
+%======================================================================
+\begin{definition}
+Avec $\Lambda=\overleftarrow{\partial_x}\overrightarrow{\partial_p}-\overleftarrow{\partial_p}\overrightarrow{\partial_x}$
+(les flèches indiquent sur quel facteur agit la dérivée),
+\[
+f\star g=f\,e^{\frac{i\hb}2\Lambda}\,g=fg+\frac{i\hb}2\{f,g\}+O(\hb^2),\qquad
+\{\!\{f,g\}\!\}=\frac{f\star g-g\star f}{i\hb}=\frac2\hb\,f\sin\Big(\frac\hb2\Lambda\Big)g=\{f,g\}+O(\hb^2).
+\]
+\end{definition}
+\begin{proposition}
+(i) $\partial_tW=\{\!\{H,W\}\!\}$ ; pour $H=p^2/2m+V$ on retrouve la série du théorème de Moyal.
+(ii) $x\star p-p\star x=i\hb$ : la relation de commutation canonique, écrite avec des fonctions.
+(iii) $\langle\hat A\rangle=\iint A(x,p)\,W(x,p)\,\dd x\,\dd p$ où $A$ est le symbole de Weyl de $\hat A$.
+(iv) Les états stationnaires vérifient $H\star W=E\,W$ ; pour l'oscillateur, les solutions sont les $W_n$.
+(v) Quand $\hb\to0$, $\star$ tend vers le produit ordinaire et $\{\!\{\,,\}\!\}$ vers $\{\,,\}$.
+\end{proposition}
+\begin{proof}[Idée]
+(ii) $x\star p=xp+\frac{i\hb}2$, $p\star x=xp-\frac{i\hb}2$. (i) Développer le sinus avec $\partial_p^jH=0$ pour $j\ge3$ et
+$\partial_x^j\partial_p^kH=0$ pour $j,k\ge1$. (v) Lecture directe des séries.
+\end{proof}
+
+\begin{remarque}[flou d'un pixel]
+Convoluer $W$ par la gaussienne d'un état cohérent (variances $\hb/2$) donne la fonction de Husimi, partout positive.
+Sur le pendule, ce flou d'un « pixel quantique » efface les franges et laisse le filament classique : le monde classique
+est l'ombre floue de l'espace des phases quantique.
+\end{remarque}
+
+\begin{remarque}[expérience]
+En 2008, l'équipe de Serge Haroche (ENS, Paris) a reconstruit la fonction de Wigner de champs de photons piégés dans une
+cavité, avec des régions négatives et des états chats, et observé leur décohérence.
+\end{remarque}
+
+\end{document}
