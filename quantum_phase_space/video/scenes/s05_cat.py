@@ -42,7 +42,7 @@ class Cat(Narrated):
         self.play(a.animate.set_value(4.0), run_time=4, rate_func=smooth)
         self.say("For a real cat, the separation is enormous compared with the quantum pixel, so the fringes are absurdly "
                  "fine, and extremely fragile.")
-        dec = VGroup(Tex(r"\textbf{decoherence}: the environment \\ blurs the fringes", font_size=30, color=RED)).next_to(sp, DOWN, buff=0.6)
+        dec = VGroup(Tex(r"\textbf{decoherence}:\\ the environment\\ blurs the fringes", font_size=30, color=RED)).next_to(sp, DOWN, buff=0.6).to_edge(RIGHT, buff=0.4)
         self.say("Let the particle interact a little with its environment, a few stray photons or air molecules. The "
                  "fringes fade away.", Write(dec))
         self.play(c.animate.set_value(0.0), run_time=5, rate_func=smooth)

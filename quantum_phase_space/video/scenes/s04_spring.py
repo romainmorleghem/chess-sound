@@ -27,8 +27,8 @@ class Spring(Narrated):
             c = A * np.cos(t.get_value())
             return curve(top, g, np.exp(-(g - c) ** 2) / np.sqrt(np.pi), GOLD)
         mg = always_redraw(mx)
-        h = MathTex(r"H = \frac{p^2}{2m} + \frac12 m\omega^2x^2\qquad(\text{units } m = \omega = \hbar = 1)", font_size=30).to_edge(UP, buff=0.9).shift(2.6 * RIGHT)
-        self.say("Next, the spring: the harmonic oscillator, in units where the mass, the frequency and h bar are all one.",
+        h = MathTex(r"H = \frac{p^2}{2m} + \frac12 m\omega^2x^2\qquad(\text{units } m = \omega = 1;\ \text{pictures with } \hbar = 1)", font_size=30).to_edge(UP, buff=0.9).shift(2.6 * RIGHT)
+        self.say("Next, the spring: the harmonic oscillator, in units where the mass and the frequency are one. In the pictures, h bar is one too.",
                  Write(h))
         self.say("Start with the Gaussian spot, pulled away from the centre. This is called a coherent state.",
                  Create(pax), FadeIn(lab), FadeIn(img), Create(orbit))
@@ -73,11 +73,16 @@ class Spring(Narrated):
         rr = np.sqrt(2 * n + 1)
         circ = Circle(radius=rr * a2.x_length / 8.4, color=GREEN, stroke_width=3).move_to(a2.c2p(0, 0))
         bs = VGroup(MathTex(r"E_n = \Big(n + \tfrac12\Big)\hbar\omega", font_size=40),
-                    Tex(r"classical orbit of energy $E_n$: a circle of radius $\sqrt{2n+1}$", font_size=30, color=GREEN),
-                    MathTex(r"\oint p\,dq = \pi(2n+1) = \Big(n + \tfrac12\Big)h", font_size=40, color=GOLD)
-                    ).arrange(DOWN, buff=0.4).to_edge(RIGHT, buff=0.4)
+                    MathTex(r"H = \tfrac12\big(p^2 + x^2\big) = E_n", font_size=36, color=GREEN),
+                    MathTex(r"\underbrace{x^2 + p^2}_{r^2} = (2n+1)\,\hbar", font_size=38, color=GREEN),
+                    MathTex(r"\oint p\,dq = \pi r^2 = \pi(2n+1)\,\hbar = \Big(n + \tfrac12\Big)\,2\pi\hbar = \Big(n + \tfrac12\Big)h", font_size=34, color=GOLD),
+                    MathTex(r"\Longleftrightarrow\quad \frac{1}{2\pi}\oint p\,dq = \Big(n + \tfrac12\Big)\hbar", font_size=36, color=GOLD)
+                    ).arrange(DOWN, buff=0.32).to_edge(RIGHT, buff=0.3)
         self.say("One last look, at n equals four. The energy of level n is n plus one half, times h bar omega.", Create(a2), FadeIn(l2), FadeIn(im2), Write(bs[0]))
-        self.say("Draw the classical orbit with that energy, in green. The outer ring of W sits right on it.", Create(circ), Write(bs[1]))
-        self.say("And the area enclosed by this orbit, the integral of p d q, is n plus one half, times Planck's constant. "
-                 "The energy levels are the orbits enclosing a whole number of quantum pixels, plus a half.", Write(bs[2]))
+        self.say("Draw the classical orbit with that energy, in green. With m and omega equal to one, it is a circle whose "
+                 "radius squared is two n plus one, times h bar. The outer ring of W sits right on it.", Create(circ), Write(bs[1:3]))
+        self.say("The area enclosed by this orbit, the integral of p d q, is pi r squared: n plus one half, times two pi h "
+                 "bar, that is, times Planck's constant h.", Write(bs[3]))
+        self.say("Equivalently, divided by two pi, it is n plus one half, times h bar. The energy levels are the orbits "
+                 "enclosing a whole number of quantum cells, plus a half.", Write(bs[4]))
         self.clear(a2, l2, im2, circ, bs)

@@ -155,6 +155,26 @@ class Narrated(_nar.Narrated):
     def say(self, text, *anims, speech=None, run_time=None, pause=GAP):
         super().say(text, *anims, speech=speech, run_time=WRITE if run_time is None else run_time, pause=pause)
 
+    def play(self, *args, **kwargs):
+        super().play(*args, **kwargs)
+        self._check_frame()
+
+    def _check_frame(self):
+        """Signale (QC_CHECK=1) tout texte, même partiellement, hors du cadre 16:9."""
+        import os
+        if not os.environ.get("QC_CHECK"):
+            return
+        from manim import SingleStringMathTex, Text as _T, config as _c
+        W2, H2 = _c.frame_width / 2 - 0.05, _c.frame_height / 2 - 0.05
+        for m in self.mobjects:
+            for sub in m.get_family():
+                if isinstance(sub, (SingleStringMathTex, _T)) and any(z.get_fill_opacity() > 0.05 for z in sub.family_members_with_points()):
+                    l, r_, b, t = sub.get_left()[0], sub.get_right()[0], sub.get_bottom()[1], sub.get_top()[1]
+                    if l < -W2 or r_ > W2 or b < -H2 or t > H2:
+                        msg = f"{type(self).__name__} t={self.renderer.time:.1f}s: {getattr(sub, 'tex_string', '')[:70]!r} [{l:.2f},{r_:.2f}]x[{b:.2f},{t:.2f}]"
+                        with open("/tmp/claude-0/offscreen.log", "a") as f:
+                            f.write(msg + "\n")
+
     def clock(self, rate=1.0):
         """Temps qui s'écoule tout seul (pendules, points de phase) pendant les phrases et les animations."""
         s = _VT(0)

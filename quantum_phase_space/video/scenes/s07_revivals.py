@@ -13,13 +13,14 @@ class Revivals(Narrated):
         d = qdata.kerr()
         F, W = d["f"], d["W"]; vmax = 0.25
         k = lambda s: int(np.clip(np.searchsorted(F, s), 0, len(F) - 1))
-        intro = VGroup(Tex(r"an oscillator whose frequency depends a little on its energy", font_size=32),
-                       Tex(r"(like the pendulum), \ seen in the frame that turns with it", font_size=30, color=MUTED),
+        intro = VGroup(Tex(r"the \textbf{Kerr oscillator}: a slightly \emph{non-linear} oscillator", font_size=32),
+                       Tex(r"its frequency depends a little on its energy (like the pendulum); \\ seen in the frame that turns with it", font_size=30, color=MUTED),
                        MathTex(r"E_n = \hbar\omega\,n + \hbar\chi\,n^2", font_size=42, color=GOLD)
                        ).arrange(DOWN, buff=0.3).to_edge(UP, buff=0.9)
         self.say("The pendulum's trouble was that its frequency depends on its energy. Let's isolate that effect in the "
-                 "cleanest possible system: an oscillator whose energy levels are slightly unevenly spaced, by a term "
-                 "proportional to n squared. We watch it in a frame that turns with the oscillator.", Write(intro))
+                 "cleanest possible system: the Kerr oscillator, a slightly non-linear oscillator, used in quantum optics. "
+                 "Its energy levels are unevenly spaced, by a term proportional to n squared. We watch it in a frame that "
+                 "turns with the oscillator.", Write(intro))
         self.clear(intro)
         ax, lab = phase_axes(xr=(-6, 6), yr=(-6, 6), w=5.4, h=5.4, xl="x", yl="p")
         ax.shift(3.0 * LEFT + 0.4 * DOWN); lab[0].next_to(ax.x_axis, RIGHT, buff=0.1); lab[1].next_to(ax.y_axis, UP, buff=0.1)
@@ -32,7 +33,7 @@ class Revivals(Narrated):
                          for f, lbl in ((0, "0"), (1 / 8, r"\tfrac T8"), (1 / 6, r"\tfrac T6"), (1 / 4, r"\tfrac T4"), (1 / 2, r"\tfrac T2"))])
         cur = always_redraw(lambda: Triangle(color=GOLD, fill_opacity=1).scale(0.09).rotate(PI).move_to(bar.c2p(s.get_value(), 0.9)))
         leg = sign_legend(bar.get_center() + 1.0 * DOWN)
-        self.say("Start, as always, with a Gaussian spot. Classically, states with more energy turn a bit faster, so the "
+        self.say("Start, as always, with a Gaussian spot in the Kerr oscillator. Classically, states with more energy turn a bit faster, so the "
                  "spot would smear out into a ring, and stay smeared forever.", Create(ax), FadeIn(lab), FadeIn(img), Create(bar), FadeIn(ticks), FadeIn(cur), FadeIn(leg))
         self.play(s.animate.set_value(0.03), run_time=6, rate_func=linear)
         self.say("Quantum mechanically, it starts the same way: the spot spreads around a ring, covered with interference "
