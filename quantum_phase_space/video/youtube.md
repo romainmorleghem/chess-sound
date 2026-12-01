@@ -19,7 +19,7 @@ We start from scratch with simple examples, all computed with our own simulation
 • the spring: coherent states turn rigidly; energy levels are rings, negative at the centre, sitting on the orbits with ∮ p dq = (n + ½) h
 • Schrödinger's cat in phase space: interference fringes, a double slit seen from above, and decoherence
 • the pendulum: a classical cloud of 300,000 states next to the quantum Wigner function; fringes are born in the folds of the flow
-• fractional revivals: a spot that breaks into 4, 3, 2 copies and reassembles
+• fractional revivals in the Kerr oscillator: a spot that breaks into 4, 3, 2 copies and reassembles
 • tunnelling, seen in phase space
 • the equation behind it all: Liouville's equation plus quantum corrections in ħ²
 • the Moyal bracket: the Poisson bracket, deformed by ħ, and the classical limit ħ → 0
@@ -33,14 +33,14 @@ Chapters
 2:37 A picture of a quantum state: the Wigner function
 4:49 The free particle: spreading is a shear
 6:11 The spring: rotating spots and rings
-8:14 Schrödinger's cat in phase space
-9:53 The pendulum: where Liouville breaks
-12:30 Fractional revivals
-14:53 Tunnelling, seen from above
-16:26 The equation behind it all
-18:41 The Moyal bracket
-20:25 Quantum mechanics without operators
-22:32 Recap
+8:32 Schrödinger's cat in phase space
+10:12 The pendulum: where Liouville breaks
+12:49 Fractional revivals
+15:17 Tunnelling, seen from above
+16:50 The equation behind it all
+19:05 The Moyal bracket
+20:49 Quantum mechanics without operators
+22:55 Recap
 
 Companion notes (PDF, in French): https://github.com/romainmorleghem/chess-sound/blob/main/quantum_phase_space/synthese/espace_des_phases_quantique.pdf
 Simulations and animation code (Python, Manim): https://github.com/romainmorleghem/chess-sound/tree/main/quantum_phase_space/video
