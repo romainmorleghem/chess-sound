@@ -786,3 +786,120 @@ def traj_m12(xi, p0, t, n=600, lam=1.0):
     ts = np.linspace(0, t, n)
     s = solve_ivp(f, (0, t), [xi, p0, 0.0, 1.0], t_eval=ts, rtol=1e-10, atol=1e-12)
     return ts, s.y[0], s.y[2]
+
+
+# =====================================================================================  v2 — murs percés
+# z ↔ t (limite paraxiale) : d'un plan à l'autre, K(x', x; Δt) = (2πiħΔt)^{−1/2} e^{i(x'−x)²/(2ħΔt)} (m = 1).
+# Source : gaussienne étroite d'intégrale 1 (≈ point), dont l'évolution libre est analytique.
+# Murs : listes d'intervalles (trous). Amplitude au détecteur = Σ_{séquences de trous} ∫…∫ Π K (quadrature de
+# Gauss–Legendre dans chaque trou) — la somme sur les chemins brisés passant par les trous.
+
+def free_gauss(x, t, hbar, s0):
+    """Source gaussienne (variance s0², ∫ = 1) après un temps libre t : (2π s)^{−1/2} e^{−x²/2s}, s = s0² + iħt."""
+    s = s0 ** 2 + 1j * hbar * t
+    return np.exp(-x ** 2 / (2 * s)) / np.sqrt(2 * np.pi * s)
+
+
+def kfree(xp, x, t, hbar):
+    return np.exp(1j * (xp[:, None] - x[None, :]) ** 2 / (2 * hbar * t)) / np.sqrt(2j * np.pi * hbar * t)
+
+
+def hole_nodes(holes, dens=60, nmin=24):
+    """Nœuds et poids de Gauss–Legendre dans chaque trou. Renvoie (x, w, indice du trou)."""
+    xs, ws, ids = [], [], []
+    for j, (a, b) in enumerate(holes):
+        n = max(nmin, int(np.ceil((b - a) * dens)))
+        u, v = np.polynomial.legendre.leggauss(n)
+        xs.append((a + b) / 2 + (b - a) / 2 * u); ws.append((b - a) / 2 * v); ids.append(np.full(n, j))
+    return np.concatenate(xs), np.concatenate(ws), np.concatenate(ids)
+
+
+def walls_amplitude(walls, dts, X, hbar=0.1, s0=0.1, dens=60, per_sequence=False):
+    """walls : liste de listes de trous [(a, b), …] ; dts : temps source→mur1, mur1→mur2, …, dernier mur→détecteur.
+    Renvoie A(X) (et, si per_sequence, un dict séquence de trous → contribution A_seq(X))."""
+    nodes = [hole_nodes(h, dens) for h in walls]
+    x1, w1, i1 = nodes[0]
+    psi = free_gauss(x1, dts[0], hbar, s0)
+    if not per_sequence:
+        for k in range(1, len(walls)):
+            xk = nodes[k][0]
+            psi = kfree(xk, x1, dts[k], hbar) @ (w1 * psi)
+            x1, w1 = xk, nodes[k][1]
+        return kfree(X, x1, dts[-1], hbar) @ (w1 * psi)
+    # décomposition par séquence de trous (petites configurations)
+    from itertools import product
+    out = {}
+    for seq in product(*[range(len(h)) for h in walls]):
+        x1, w1, i1 = nodes[0]
+        p = free_gauss(x1, dts[0], hbar, s0) * (i1 == seq[0])
+        for k in range(1, len(walls)):
+            xk, wk, ik = nodes[k]
+            p = (kfree(xk, x1, dts[k], hbar) @ (w1 * p)) * (ik == seq[k])
+            x1, w1 = xk, wk
+        out[seq] = kfree(X, x1, dts[-1], hbar) @ (w1 * p)
+    return sum(out.values()), out
+
+
+def walls_wave(walls, dts, X, hbar=0.1, s0=0.1, L=60.0, n=2 ** 15):
+    """Référence : propagation d'onde directe (FFT, exacte pour la particule libre) à travers des masques."""
+    x = np.linspace(-L, L, n, endpoint=False); k = 2 * np.pi * np.fft.fftfreq(n, x[1] - x[0])
+    psi = free_gauss(x, dts[0], hbar, s0)
+    for h, dt in zip(walls, dts[1:]):
+        m = np.zeros(n)
+        for a, b in h:
+            m[(x >= a) & (x <= b)] = 1.0
+        psi = np.fft.ifft(np.exp(-0.5j * hbar * k ** 2 * dt) * np.fft.fft(psi * m))
+    return np.interp(X, x, psi.real) + 1j * np.interp(X, x, psi.imag)
+
+
+def slits(n, width, pitch, center=0.0):
+    """n trous de largeur `width`, espacés de `pitch`, centrés en `center`."""
+    c = center + pitch * (np.arange(n) - (n - 1) / 2)
+    return [(ci - width / 2, ci + width / 2) for ci in c]
+
+
+# ---------------------------------------------------------------- tir parabolique / systèmes quadratiques
+# L = ẋ²/2 − ω²x²/2 − g x. Somme exacte à N tranches (intégrale gaussienne) et propagateur exact.
+
+def quad_K_N(xb, xa, t, N, hbar=1.0, w=0.0, g=0.0):
+    e = t / N; n = N - 1
+    Vd = w ** 2                                           # V'' ; trapèzes : poids 1 aux nœuds intérieurs
+    A = np.diag(np.full(n, 2 / e - e * Vd)) - np.diag(np.full(n - 1, 1 / e), 1) - np.diag(np.full(n - 1, 1 / e), -1)
+    b = np.full(n, -e * g); b[0] -= xa / e; b[-1] -= xb / e
+    Vf = lambda x: 0.5 * w ** 2 * x ** 2 + g * x
+    c = (xa ** 2 + xb ** 2) / (2 * e) - e * (Vf(xa) + Vf(xb)) / 2
+    lam = np.linalg.eigvalsh(A)
+    Sc = c - 0.5 * b @ np.linalg.solve(A, b)
+    lnamp = -N / 2 * np.log(2 * np.pi * hbar * e) + 0.5 * np.sum(np.log(2 * np.pi * hbar / abs(lam)))
+    return np.exp(lnamp + 1j * (-np.pi / 4 * N + np.pi / 4 * np.sign(lam).sum() + Sc / hbar))
+
+
+def gravity_K(xb, xa, t, hbar=1.0, g=1.0):
+    """Propagateur exact dans le champ de pesanteur (V = g x) : libre × e^{(i/ħ)[−g t (x_a + x_b)/2 − g² t³/24]}."""
+    return (np.exp(1j * ((xb - xa) ** 2 / (2 * t) - g * t * (xa + xb) / 2 - g ** 2 * t ** 3 / 24) / hbar)
+            / np.sqrt(2j * np.pi * hbar * t))
+
+
+def parabola(xa, xb, t, ts, g=1.0):
+    """Trajectoire classique de x_a (0) à x_b (t) sous V = g x : x(s) = x_a + v s − g s²/2."""
+    v = (xb - xa) / t + g * t / 2
+    return xa + v * ts - g * ts ** 2 / 2
+
+
+def one_wall_exact(holes, t1, t2, X, hbar=0.1, s0=0.1):
+    """Référence exacte pour un mur : Σ_trous ∫_a^b K(X, x; t2) ψ1(x) dx en forme close (Faddeeva, stable).
+    ∫_a^b e^{αx²+βx} dx = (√π/2c)[e^{αa²+βa} w(ic(a−x0)) − e^{αb²+βb} w(ic(b−x0))], c = √(−α), x0 = −β/2α."""
+    from scipy.special import wofz
+    s1 = s0 ** 2 + 1j * hbar * t1
+    X = np.asarray(X, complex)
+    al = -1 / (2 * s1) + 1j / (2 * hbar * t2)
+    be = -1j * X / (hbar * t2)
+    ga = 1j * X ** 2 / (2 * hbar * t2)
+    c = np.sqrt(-al); x0 = -be / (2 * al)
+    pref = 1 / np.sqrt(2 * np.pi * s1) / np.sqrt(2j * np.pi * hbar * t2)
+    tot = 0
+    for a, b in holes:
+        Ta = np.exp(al * a * a + be * a + ga) * wofz(1j * c * (a - x0))
+        Tb = np.exp(al * b * b + be * b + ga) * wofz(1j * c * (b - x0))
+        tot = tot + np.sqrt(np.pi) / (2 * c) * (Ta - Tb)
+    return pref * tot

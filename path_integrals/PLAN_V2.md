@@ -31,3 +31,16 @@ Validations :
 ## Réutilisable (branche claude/path-integrals)
 `pc.py`, `render.py`, `pisim.py` (tube, Mehler, Trotter exact, VVG, instantons, thimbles), scènes s02/s03/s07
 de la v1 (tube, plusieurs chemins classiques, instantons) : à recycler en partie (tube → s05/s06).
+
+## Étape 1 — simulations validées (`prototypes/p_v2_validate.py`, figure `p_v2_figures.py` → `fig/p_v2.png`)
+Code : `pisim.py`, section « v2 — murs percés » (`walls_amplitude`, `one_wall_exact`, `slits`, `free_gauss`) et
+systèmes quadratiques (`quad_K_N`, `gravity_K`, `parabola`). ħ = 0.1, source gaussienne s0 = 0.1 (∫ = 1).
+(A) somme sur les trous : 1 mur (2, 3, 4, 10 fentes) vs forme close (Faddeeva) : 1e−14 ; 2 et 3 murs : convergence
+    de la quadrature 6e−15 ; Σ des 60 contributions par séquence = total (0.0).
+    NB : la propagation FFT à travers des masques n'est PAS une bonne référence (bords nets → repliement, ~2–4 %).
+(B) 3 murs, trous de pas 0.25 sur [−12, 12], fraction ouverte f → particule libre exacte :
+    f = 0.5 : 0.89 ; 0.9 : 0.29 ; 0.99 : 0.035 ; 1.0 : 0.013 (troncature des murs à ±12) ; suit 1 − f³.
+(C) somme exacte à N tranches vs exact (t = 2, ħ = 0.1) : libre 1e−15 (exacte pour tout N) ; pesanteur g = 9.8 :
+    1.1, 1.2, 7.8e−2, 4.9e−3 pour N = 4, 16, 64, 256 (O(1/N²), erreur = phase globale constante g²tε²/24ħ) ;
+    oscillateur ω = 1 : 5.5e−2, 3.5e−3, 2.2e−4, 1.4e−5.
+Prochaine étape : storyboard v2 détaillé (fable, texte anglais), puis scènes s01–s03 (fentes, murs, plus de murs).
