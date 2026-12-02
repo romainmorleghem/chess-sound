@@ -903,3 +903,73 @@ def one_wall_exact(holes, t1, t2, X, hbar=0.1, s0=0.1):
         Tb = np.exp(al * b * b + be * b + ga) * wofz(1j * c * (b - x0))
         tot = tot + np.sqrt(np.pi) / (2 * c) * (Ta - Tb)
     return pref * tot
+
+
+# =====================================================================================  v2 — les espions
+# Chaque trou (plaque p, trou h) laisse un « témoin » |τ_{p,h}⟩ : trous non surveillés → témoin commun |0⟩ ;
+# trou surveillé → son propre témoin, de recouvrement γ avec les autres (γ = 1 : espion aveugle, 0 : parfait).
+# I(X) = Σ_{s,s'} A_s(X) A_s'(X)* Π_p ⟨τ_{p,s'_p}|τ_{p,s_p}⟩ : on additionne les flèches des trajets indiscernables.
+
+def spy_intensity(walls, zs, z_det, X, spied, gamma, hbar=0.1, s0=0.1):
+    """spied : {plaque p: ensemble des trous surveillés, ou "all"} ; gamma : recouvrement des témoins."""
+    dts = list(np.diff([0] + list(zs) + [z_det]))
+    _, parts = walls_amplitude(walls, dts, X, hbar, s0, dens=40, per_sequence=True)
+    seqs = list(parts.keys()); A = np.array([parts[s] for s in seqs])          # (S, nX)
+    O = np.ones((len(seqs), len(seqs)))
+    for p in range(len(walls)):
+        sp = spied.get(p, set())
+        sp = set(range(len(walls[p]))) if sp == "all" else set(sp)
+        tag = np.array([s[p] if s[p] in sp else -1 for s in seqs])           # −1 : témoin commun
+        O *= np.where(tag[:, None] == tag[None, :], 1.0, gamma)
+    return np.real(np.einsum("ix,ij,jx->x", A, O, np.conj(A))), A, seqs
+
+
+# ---------------------------------------------------------------- espions partout : matrice densité et expériences uniques
+def _free_step(psi_or_rho, k, hbar, dt, rho=False):
+    D = np.exp(-0.5j * hbar * k ** 2 * dt)
+    if not rho:
+        return np.fft.ifft(D * np.fft.fft(psi_or_rho))
+    A = np.fft.ifft(D[:, None] * np.fft.fft(psi_or_rho, axis=0), axis=0)              # U ρ
+    return np.fft.ifft(np.conj(D)[None, :] * np.fft.fft(A, axis=1), axis=1)          # (U ρ) U†
+
+
+def two_soft_slits(x, d=2.4, s0=0.25):
+    psi = np.exp(-(x - d / 2) ** 2 / (2 * s0 ** 2)) + np.exp(-(x + d / 2) ** 2 / (2 * s0 ** 2)) + 0j
+    return psi / np.sqrt(np.sum(abs(psi) ** 2) * (x[1] - x[0]))
+
+
+def watched_density(nplates, delta, T=12.0, nz=241, hbar=0.1, L=16.0, n=1024, d=2.4, s0=0.25):
+    """Densité |ψ|²(z, x) moyenne quand des espions (résolution δ) regardent à nplates plaques régulières.
+    Mesure gaussienne moyennée sur ses résultats : ρ(x, x') ← ρ(x, x') e^{−(x−x')²/(8δ²)}."""
+    x = np.linspace(-L, L, n, endpoint=False); k = 2 * np.pi * np.fft.fftfreq(n, x[1] - x[0])
+    psi = two_soft_slits(x, d, s0); rho = np.outer(psi, np.conj(psi))
+    zs = np.linspace(0, T, nz); zp = list(np.linspace(0, T, nplates + 2)[1:-1]) if nplates else []
+    deph = np.exp(-(x[:, None] - x[None, :]) ** 2 / (8 * delta ** 2)) if nplates else None
+    out = [np.real(np.diag(rho)).copy()]; z = 0.0
+    for zt in zs[1:]:
+        while zp and zp[0] <= zt + 1e-12:
+            rho = _free_step(rho, k, hbar, zp[0] - z, rho=True); z = zp.pop(0); rho = rho * deph
+        rho = _free_step(rho, k, hbar, zt - z, rho=True); z = zt
+        out.append(np.real(np.diag(rho)).copy())
+    return dict(x=x, zs=zs, dens=np.array(out))
+
+
+def watched_run(nplates, delta, seed, T=12.0, nz=241, hbar=0.1, L=16.0, n=1024, d=2.4, s0=0.25):
+    """Une seule expérience : à chaque plaque, l'espion rapporte x_m (tiré selon |ψ|² ⊛ gaussienne de largeur δ)
+    et l'onde est multipliée par e^{−(x−x_m)²/(4δ²)}. Renvoie les densités et les rapports (z_m, x_m)."""
+    rng = np.random.default_rng(seed)
+    x = np.linspace(-L, L, n, endpoint=False); k = 2 * np.pi * np.fft.fftfreq(n, x[1] - x[0]); dx = x[1] - x[0]
+    psi = two_soft_slits(x, d, s0)
+    zs = np.linspace(0, T, nz); zp = list(np.linspace(0, T, nplates + 2)[1:-1])
+    out, rep = [abs(psi) ** 2], []; z = 0.0
+    for zt in zs[1:]:
+        while zp and zp[0] <= zt + 1e-12:
+            psi = _free_step(psi, k, hbar, zp[0] - z); z = zp.pop(0)
+            p = abs(psi) ** 2 * dx
+            x0 = rng.choice(x, p=p / p.sum())
+            xm = x0 + np.sqrt(2) * delta * rng.normal() / np.sqrt(2)                  # résultat bruité (variance δ²)
+            psi = psi * np.exp(-(x - xm) ** 2 / (4 * delta ** 2))
+            psi /= np.sqrt(np.sum(abs(psi) ** 2) * dx); rep.append((z, xm))
+        psi = _free_step(psi, k, hbar, zt - z); z = zt
+        out.append(abs(psi) ** 2)
+    return dict(x=x, zs=zs, dens=np.array(out), reports=np.array(rep))

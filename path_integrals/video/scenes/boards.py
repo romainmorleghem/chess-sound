@@ -72,3 +72,28 @@ def intensity(walls, zs, X, z_det):
 
 
 SEQ_COLORS = [GOLD, TEAL, BLUE, RED, GREEN, PURPLE]
+
+
+def density_image(dens, color=(63, 200, 180), gamma=0.6, pct=99.5):
+    """Image (lignes = x décroissant, colonnes = z) d'une carte de densité dens (nz, nx)."""
+    from manim import ImageMobject
+    from manim.constants import RESAMPLING_ALGORITHMS
+    r = dens.T[::-1]
+    a = np.clip(r / np.percentile(r, pct), 0, 1) ** gamma
+    bg = np.array([14, 17, 22]); c = np.array(color)
+    img = ImageMobject((bg + a[..., None] * (c - bg)).astype(np.uint8))
+    img.set_resampling_algorithm(RESAMPLING_ALGORITHMS["bilinear"])
+    return img
+
+
+def place(img, p0, p1):
+    """Étire l'image sur le rectangle de coins p0 (bas gauche) et p1 (haut droit)."""
+    img.stretch_to_fit_width(p1[0] - p0[0]).stretch_to_fit_height(p1[1] - p0[1]).move_to((p0 + p1) / 2)
+    return img.set_z_index(-1)
+
+
+def eye(at, color=GOLD, s=0.22):
+    """Petit œil (espion)."""
+    from manim import Ellipse, Dot as _D
+    return VGroup(Ellipse(width=2.2 * s, height=1.1 * s, color=color, stroke_width=3),
+                  _D(radius=0.32 * s, color=color)).move_to(at).set_z_index(8)

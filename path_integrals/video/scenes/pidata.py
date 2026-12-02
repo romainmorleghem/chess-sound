@@ -116,3 +116,19 @@ def _packet_map(kind, hbar, T, nt, xlo, xhi, nx):
 
 def packet_map(kind, hbar, T, nt=241, xlo=-3.5, xhi=7.5, nx=300):
     return cached("pmap", _packet_map, kind=kind, hbar=hbar, T=T, nt=nt, xlo=xlo, xhi=xhi, nx=nx)
+
+
+# ---------------------------------------------------------------- v2 — espions partout
+def _watched(nplates, delta, seed):
+    from pisim import watched_density, watched_run
+    r = watched_density(nplates, delta) if seed < 0 else watched_run(nplates, delta, seed)
+    x = r["x"]; m = abs(x) <= 7.0
+    out = dict(x=x[m], zs=r["zs"], dens=r["dens"][:, m].astype(np.float32))
+    if "reports" in r:
+        out["reports"] = r["reports"]
+    return out
+
+
+def watched(nplates, delta, seed=-1):
+    """seed < 0 : moyenne (matrice densité) ; sinon une expérience unique avec les rapports des espions."""
+    return cached("watch", _watched, nplates=nplates, delta=delta, seed=seed)

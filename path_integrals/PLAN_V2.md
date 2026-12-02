@@ -56,3 +56,10 @@ Prochaine étape : s04 tir parabolique (tube recyclé, `gravity_K`, `quad_K_N`),
 Vérifications (pidata.packet_map, split-step exact) : balle ħ = 0.3, ⟨x⟩(t) = parabole à 1e−13 ;
 ressort ħ = 0.2, à ωt = π : ψ = e^{iφ} ψ0(−x), fidélité 1.000000, φ = −90.0° (quart de tour de Maslov).
 Montage complet s00–s06 : media/pi_video/path_integrals_480p15.mp4. Reste : relecture, rendu final `render.py -q f`.
+
+## Étape 4 — balle et ressort retirés ; les espions (s04 2:04, s05 1:36, s06 bilan 0:42), montage 11:13
+Validation (`prototypes/p_spies_validate.py`) : espion à une fente = |A1|²+|A2|²+2γRe(A1A2*) à 1e−15 ; matrice
+densité sans espion vs analytique 5e−5 ; moyenne de K expériences uniques → matrice densité (0.26, 0.18, 0.10 pour
+K = 50, 200, 800) ; visibilité des franges : 0.99 (aucun espion) → 0.57 (3 rangées, δ = 1) → 0.06 (48 rangées,
+δ = 0.5) ; largeur finale 3.2 → 3.7 (coups de pied des mesures). Pas d'effet Zénon pour une particule libre surveillée
+en position (volontairement non mentionné).

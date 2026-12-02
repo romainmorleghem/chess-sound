@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parents[1] / "media" / "pi_video"
 SEQUENCE = [                                   # v2 : « Et s'il n'y avait plus de plaque ? » (PLAN_V2.md)
     ("s00_fable", "Fable"), ("s01_slits", "Slits"), ("s02_plates", "Plates"), ("s03_no_plate", "NoPlate"),
-    ("s06_outro", "Outro"),          # s04_ball, s05_spring retirés du montage (fichiers conservés)
+    ("s04_spies", "Spies"), ("s05_watched", "Watched"), ("s06_outro", "Outro"),   # s04_ball, s05_spring : retirés
 ]
 QUALITY = {"f": "1080p30", "l": "480p15", "m": "720p30", "h": "1080p60", "k": "2160p60"}
 
