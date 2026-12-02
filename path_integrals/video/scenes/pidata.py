@@ -80,3 +80,39 @@ def _instantons(lam, a, beta, M, nsweep, Lseg):
 
 def instantons(lam=0.2, a=1.8, beta=80.0, M=800, nsweep=150000, Lseg=40):
     return cached("inst", _instantons, lam=lam, a=a, beta=beta, M=M, nsweep=nsweep, Lseg=Lseg)
+
+
+# ---------------------------------------------------------------- v2 — paquets d'ondes (split-step, exact)
+def _packet_map(kind, hbar, T, nt, xlo, xhi, nx):
+    from pisim import _split_step
+    L = 20.0; n = 2048
+    x = np.linspace(-L, L, n, endpoint=False)
+    if kind == "ball":                                     # V = g x, paquet lancé vers le haut (p0 = gT/2)
+        g, s = 9.8, 0.4
+        V = g * x
+        psi = (np.pi * s * s) ** -0.25 * np.exp(-x ** 2 / (2 * s * s) + 1j * (g * T / 2) * x / hbar)
+    else:                                                  # ressort ω = 1, forme asymétrique à deux bosses
+        V = 0.5 * x ** 2
+        psi = np.exp(-(x - 1.8) ** 2 / (2 * 0.25 ** 2)) + 0.6 * np.exp(-(x - 0.9) ** 2 / (2 * 0.25 ** 2)) + 0j
+        psi /= np.sqrt(np.sum(abs(psi) ** 2) * (x[1] - x[0]))
+    psi0 = psi.copy()
+    ts = np.linspace(0, T, nt); xs = np.linspace(xlo, xhi, nx)
+    rho = np.empty((nt, nx)); mean = np.empty(nt)
+    states = {}
+    for k in range(nt):
+        if k:
+            psi = _split_step(psi, x, V, hbar, ts[k] - ts[k - 1], 2e-4)
+        d = abs(psi) ** 2
+        rho[k] = np.interp(xs, x, d); mean[k] = np.sum(x * d) / np.sum(d)
+        states[k] = psi
+    out = dict(ts=ts, xs=xs, rho=rho, mean=mean)
+    if kind == "spring":
+        kpi = int(np.argmin(abs(ts - np.pi)))
+        mir = np.interp(-x, x, psi0.real) + 1j * np.interp(-x, x, psi0.imag)
+        ov = np.sum(np.conj(mir) * states[kpi]) * (x[1] - x[0])
+        out.update(phase_pi=np.angle(ov), fid_pi=abs(ov), t_pi=ts[kpi])
+    return out
+
+
+def packet_map(kind, hbar, T, nt=241, xlo=-3.5, xhi=7.5, nx=300):
+    return cached("pmap", _packet_map, kind=kind, hbar=hbar, T=T, nt=nt, xlo=xlo, xhi=xhi, nx=nx)

@@ -8,4 +8,6 @@ K = (2πiħΔz)^{-1/2} e^{i(Δx)²/(2ħΔz)} (m = 1, ħ = 0.1). Finite-width hol
 | s01 | Two slits redone honestly: one arrow per route, phase (Δx)²/2ħΔz, add arrows, |sum|²; sweep the screen; finite slits = bundles of routes; 3, 4, 10 slits | routes + arrows + pattern built point by point |
 | s02 | More plates: 3×4 = 12, then 3×4×5 = 60 routes; the particle goes anywhere but through holes; chain of 60 arrows sweeping the screen | routes through hole centres, arrow chain, pattern |
 | s03 | No plate at all: walls more and more open → free particle (89 %, 29 %, 3.5 %); more and more plates → zigzags → continuous paths; Σ(Δx)²/2ħΔt = (1/ħ)∫½v²dt = S/ħ: Feynman's rule appears | pattern → dashed exact free curve; refining zigzag; derivation |
-| s04+ | (next) action and gravity (projectile, tube), harmonic oscillator (exact, mirror image at t = π/ω), summary | |
+| s04 | Throwing a ball: S = ∫(½mv² − mgx)dt, actions of 4 paths, Cornu spiral + tube (width independent of g), ħ slider, real ball 5e−17 m, quantum cloud centre = parabola, exact K | tube recycled, split-step |
+| s05 | Spring: Mehler, refocusing fan, lopsided cloud mirrored at ωt = π, −90.0° | split-step |
+| s06 | Summary table, beyond quadratic, back to the fable | |

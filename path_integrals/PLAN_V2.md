@@ -51,3 +51,8 @@ Voix : narratrice af_heart, professeur bm_george, Feynman am_michael (`Narrated.
 s00 fable 1:27 · s01 fentes 2:0x · s02 plaques · s03 plus de plaque (→ S/ħ, règle de Feynman).
 Prochaine étape : s04 tir parabolique (tube recyclé, `gravity_K`, `quad_K_N`), s05 oscillateur (Mehler, image inversée
 à t = π/ω, Maslov), s06 bilan.
+
+## Étape 3 — s04 balle (1:55), s05 ressort (1:21), s06 bilan (0:50) rendus (480p, QC_CHECK propre)
+Vérifications (pidata.packet_map, split-step exact) : balle ħ = 0.3, ⟨x⟩(t) = parabole à 1e−13 ;
+ressort ħ = 0.2, à ωt = π : ψ = e^{iφ} ψ0(−x), fidélité 1.000000, φ = −90.0° (quart de tour de Maslov).
+Montage complet s00–s06 : media/pi_video/path_integrals_480p15.mp4. Reste : relecture, rendu final `render.py -q f`.
