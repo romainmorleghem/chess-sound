@@ -352,3 +352,148 @@ def metropolis_phase(model, T, nsamp=4000, step=0.3, seed=0, burn=500):
             ph.append(fx / abs(fx))
     ph = np.array(ph)
     return ph.mean(), acc / nsamp
+
+
+# ---------------------------------------------------------------- 4b bis : PIMC à tranches (pour l'animation)
+# X (M, N, d) : perle m de la particule i au temps imaginaire mτ, τ = β/M. Lien (M−1, i) → (0, P[i]).
+# Liens exacts de Mehler sur τ : aucun biais de Trotter. Mouvements : bain thermique perle par perle (déplacements
+# ~ √τ, image continue), et échange i ↔ j des ℓ derniers liens avec ponts harmoniques exacts régénérés.
+
+@njit(cache=True)
+def _bridge_fill(X, chain_m, chain_i, xa, xb, tau, L, d):
+    """Remplit les L−1 perles (chain_m[k], chain_i[k]), k = 0..L−2, par un pont harmonique de xa à xb en Lτ."""
+    prev = xa.copy()
+    for k in range(L - 1):
+        T2 = (L - 1 - k) * tau
+        ups = 1 / np.tanh(tau) + 1 / np.tanh(T2)
+        for q in range(d):
+            mean = (prev[q] / np.sinh(tau) + xb[q] / np.sinh(T2)) / ups
+            X[chain_m[k], chain_i[k], q] = mean + np.random.randn() / np.sqrt(ups)
+            prev[q] = X[chain_m[k], chain_i[k], q]
+
+
+@njit(cache=True)
+def _sliced_sweeps(X, P, Pinv, beta, nsweep, nswap, ell, seed, cyc_hist, x2_acc, nseg, ntrans, bead_frac):
+    np.random.seed(seed)
+    M, N, d = X.shape
+    tau = beta / M
+    ch, sh = np.cosh(tau), np.sinh(tau)
+    sig = np.sqrt(sh / (2 * ch))
+    shl = np.sinh(ell * tau)
+    cm = np.empty(ell, np.int64); ci = np.empty(ell, np.int64)
+    acc = 0
+    for s in range(nsweep):
+        for _ in range(int(bead_frac * M * N)):                    # bain thermique d'une perle
+            m = np.random.randint(M); i = np.random.randint(N)
+            if m > 0:
+                a = X[m - 1, i]
+            else:
+                a = X[M - 1, Pinv[i]]
+            if m < M - 1:
+                b = X[m + 1, i]
+            else:
+                b = X[0, P[i]]
+            for q in range(d):
+                X[m, i, q] = (a[q] + b[q]) / (2 * ch) + sig * np.random.randn()
+        for _ in range(nseg):                                     # segment de ℓ liens d'une particule, régénéré
+            i = np.random.randint(N); s0 = np.random.randint(M - ell + 1)
+            if s0 + ell <= M - 1:
+                for k in range(ell - 1):
+                    cm[k] = s0 + 1 + k; ci[k] = i
+                _bridge_fill(X, cm, ci, X[s0, i].copy(), X[s0 + ell, i].copy(), tau, ell, d)
+        for _ in range(ntrans):                                   # translation rigide d'un cycle
+            i0 = np.random.randint(N)
+            dlt = np.random.randn(d) * 0.5 * np.sqrt(np.tanh(beta / 2) ** -1 / M + 0.01)
+            dl = 0.0; k = i0
+            while True:
+                for m in range(M):
+                    if m < M - 1:
+                        b = X[m + 1, k]
+                    else:
+                        b = X[0, P[k]]
+                    for q in range(d):
+                        dl -= (ch - 1) / sh * ((X[m, k, q] + b[q]) * dlt[q] + dlt[q] ** 2)
+                k = P[k]
+                if k == i0:
+                    break
+            if dl >= 0 or np.random.rand() < np.exp(dl):
+                k = i0
+                while True:
+                    for m in range(M):
+                        for q in range(d):
+                            X[m, k, q] += dlt[q]
+                    k = P[k]
+                    if k == i0:
+                        break
+        for _ in range(nswap):                                    # échange des ℓ derniers liens de i et j
+            i = np.random.randint(N); j = np.random.randint(N)
+            if i == j:
+                continue
+            s0 = M - ell
+            pi, pj = P[i], P[j]
+            dl = 0.0
+            for q in range(d):
+                dl += X[s0, i, q] * X[0, pj, q] + X[s0, j, q] * X[0, pi, q] - X[s0, i, q] * X[0, pi, q] - X[s0, j, q] * X[0, pj, q]
+            dl /= shl
+            if dl >= 0 or np.random.rand() < np.exp(dl):
+                P[i], P[j] = pj, pi
+                Pinv[pj], Pinv[pi] = i, j
+                for k in range(ell - 1):
+                    cm[k] = s0 + 1 + k
+                for who in (i, j):
+                    for k in range(ell - 1):
+                        ci[k] = who
+                    _bridge_fill(X, cm, ci, X[s0, who].copy(), X[0, P[who]].copy(), tau, ell, d)
+                acc += 1
+        if cyc_hist.shape[0] > 1:
+            seen = np.zeros(N, np.bool_)
+            for i in range(N):
+                if not seen[i]:
+                    L = 0; k = i
+                    while not seen[k]:
+                        seen[k] = True; k = P[k]; L += 1
+                    cyc_hist[L] += L
+            s2 = 0.0
+            for m in range(M):
+                for i in range(N):
+                    for q in range(d):
+                        s2 += X[m, i, q] ** 2
+            x2_acc[0] += s2 / M
+    return acc
+
+
+def sliced_init(N, M, beta, d, seed=0):
+    """Particules indépendantes (P = identité), chaque boucle tirée exactement (pont fermé de Mehler)."""
+    rng = np.random.default_rng(seed)
+    X = np.empty((M, N, d))
+    for i in range(N):
+        x0 = rng.normal(size=d) / np.sqrt(2 * np.tanh(beta / 2))
+        X[:, i] = harmonic_bridge(x0, x0, beta, M, rng)[:-1]
+    return X, np.arange(N), np.arange(N)
+
+
+def sliced_pimc(N, beta, d=2, M=32, ell=8, nsweep=40000, ntherm=4000, seed=1):
+    """Mesures du PIMC à tranches (validation) : histogramme des cycles, ⟨Σx²⟩ ± erreur (20 blocs)."""
+    X, P, Pinv = sliced_init(N, M, beta, d, seed)
+    _sliced_sweeps(X, P, Pinv, beta, ntherm, N, ell, seed, np.zeros(N + 1), np.zeros(2), N, N, 1.0)
+    nb = 20; per = nsweep // nb
+    H = np.zeros((nb, N + 1)); X2 = np.zeros(nb)
+    for b in range(nb):
+        h = np.zeros(N + 1); a2 = np.zeros(2)
+        _sliced_sweeps(X, P, Pinv, beta, per, N, ell, seed + 1 + b, h, a2, N, N, 1.0)
+        H[b] = h / (per * N); X2[b] = a2[0] / per
+    return dict(pi=H.mean(0)[1:], pi_err=H.std(0)[1:] / np.sqrt(nb), x2=X2.mean(), x2_err=X2.std() / np.sqrt(nb))
+
+
+def sliced_anneal(N, d, M, betas, sweeps_per_frame=1, nswap=None, ell=8, seed=0, ntherm=3000, bead_frac=1.0, ntrans=None, nseg=None):
+    ntrans = N if ntrans is None else ntrans; nseg = N if nseg is None else nseg
+    """Film : une configuration par valeur de β (rampe de refroidissement). Renvoie X (F, M, N, d), P (F, N)."""
+    nswap = N if nswap is None else nswap
+    X, P, Pinv = sliced_init(N, M, betas[0], d, seed)
+    dummy_h, dummy_a = np.zeros(1), np.zeros(2)
+    _sliced_sweeps(X, P, Pinv, betas[0], ntherm, nswap, ell, seed, dummy_h, dummy_a, N, N, 1.0)
+    Xs, Ps = [], []
+    for f, b in enumerate(betas):
+        _sliced_sweeps(X, P, Pinv, b, sweeps_per_frame, nswap, ell, seed + 1 + f, dummy_h, dummy_a, nseg, ntrans, bead_frac)
+        Xs.append(X.astype(np.float32).copy()); Ps.append(P.copy())
+    return dict(X=np.array(Xs), P=np.array(Ps), beta=np.asarray(betas))

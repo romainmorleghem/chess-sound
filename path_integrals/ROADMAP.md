@@ -33,6 +33,16 @@ Sous T_c, la distribution des longueurs de cycle devient plate (π_k ≈ cste ju
 0.09 → 0.86 (N = 2) et 0.006 → 0.83 (N = 3) pour un temps de flot 0 → 0.2. Le tapis oscillant devient une bosse.
 Réserve : la phase moyenne par Metropolis pour N = 4–6 est indicative (3000 tirages, mélange non vérifié).
 
+## Scène s08 (bosons) — brouillon rendu (480p, 2 min 48, QC_CHECK propre)
+`cd path_integrals/video && QC_CHECK=1 python3 render.py --only s08` (≈ 2 min 30 ; données en cache ≈ 30 s la 1re fois).
+- Film : PIMC à tranches (`sliced_*` dans pisim), N = 16, 2D, M = 32 perles, liens de Mehler exacts ; mouvements :
+  bain thermique par perle, segments régénérés (ponts harmoniques), translation de cycle, échanges sur ℓ = 8 liens.
+  Validé contre la récurrence (N = 16, 2D) : E/N à 1σ, χ²/ddl cycles 0.4–1.7. Refroidissement 2 → 0.25 Tc,
+  240 états d'équilibre (30 balayages complets entre deux), interpolés dans la scène.
+- Introduction à T fixe : agitation locale (P fixé) jouée à l'envers → raccord exact avec la 1re image du film.
+- Histogrammes : Krauth, 2·10⁵ balayages, T/Tc = 1.2, 0.6, 0.3, + courbes exactes.
+- Reste : relecture du texte, rythme ; vérifier la lisibilité des petites boucles en 1080p.
+
 ## Environnement (session neuve)
 ```bash
 apt-get install -y libcairo2-dev libpango1.0-dev pkg-config texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm cm-super
