@@ -60,6 +60,13 @@ Erreur ∝ ħ ; sans la phase de Maslov, tout est faux. Près des plis (caustiqu
 Formule de l'instanton ΔE = ħω (2/√(πg)) e^{−S0/ħ} (1 − 71g/12) / exact : 1.148 (S0 = 2.8), 1.063 (4.9), 1.017 (7.8),
 1.006 (11.7), 1.003 (16.6). Pour la scène : barrière plus profonde (a = 1.8, S0 ≈ 4.9, β ≈ 120) → sauts nets.
 
+## Scènes rendues (480p, QC_CHECK propre) : s02 tube 3:05, s03 Van Vleck–Gutzwiller 2:43, s07 instantons 3:00
+`cd path_integrals/video && QC_CHECK=1 python3 render.py --only s02 s03 s07`
+- s03 : la courbe « exacte » et la somme VVG sont toutes deux calculées pour une source étroite σ = 0.4ħ = 0.02
+  (cohérent des deux côtés ; non dit dans le commentaire).
+- s07 : barrière a = 1.8 (S0 = 4.9), β = 80, M = 800, 1.5·10⁵ balayages : ΔE PIMC 0.073 ± 0.003, exact 0.0768
+  (1.3σ), instanton (avec 1 − 71g/12) 0.082.
+
 ## Scène s08 (bosons) — ABANDONNÉE à la demande (code conservé, hors render.py). Ancien brouillon (480p, 2 min 48, QC_CHECK propre)
 `cd path_integrals/video && QC_CHECK=1 python3 render.py --only s08` (≈ 2 min 30 ; données en cache ≈ 30 s la 1re fois).
 - Film : PIMC à tranches (`sliced_*` dans pisim), N = 16, 2D, M = 32 perles, liens de Mehler exacts ; mouvements :

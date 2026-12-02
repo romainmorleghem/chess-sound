@@ -50,3 +50,33 @@ def _bosons_hot(nframes, f0, **film):
 
 def bosons_hot(f0, nframes=600):
     return cached("bhot", _bosons_hot, nframes=nframes, f0=f0)
+
+
+# ---------------------------------------------------------------- 2 — Van Vleck–Gutzwiller
+def _vvg(t):
+    from pisim import vvg_point
+    r = vvg_point(t); r2 = vvg_point(t, maslov=False)
+    keep = (r["p0"] > -4.5) & (r["p0"] < 6.5)
+    return dict(X=r["X"], kex=r["kex"], ksc=r["ksc"], ksc0=r2["ksc"], p0=r["p0"][keep][::5], xf=r["xf"][keep][::5],
+                p0all=r["p0"], xfall=r["xf"], S=r["S"], m12=r["m12"], nu=r["nu"])
+
+
+def vvg(t=2.5):
+    return cached("vvg", _vvg, t=t)
+
+
+# ---------------------------------------------------------------- 4a — instantons
+def _instantons(lam, a, beta, M, nsweep, Lseg):
+    from pisim import dw_pimc, dw_exact, fit_gap, dw_instanton
+    r = dw_pimc(lam, a, beta, M, nsweep=nsweep, nsnap=20, seed=3, Lseg=Lseg)
+    ex = dw_exact(lam, a, beta, r["tau"])
+    fits = [fit_gap(r["tau"], Cb, beta, 2.0, 20.0) for Cb in r["Cblocks"]]
+    dEi, S0, w = dw_instanton(lam, a)
+    g = 1 / (4 * w * a * a)
+    return dict(tau=r["tau"], C=r["C"], Cerr=r["Cerr"], Cex=ex["C"], E=ex["E"], snaps=r["snaps"],
+                fit=fit_gap(r["tau"], r["C"], beta, 2.0, 20.0), fit_err=np.std(fits) / np.sqrt(len(fits)),
+                inst=dEi * (1 - 71 * g / 12), S0=S0, w=w)
+
+
+def instantons(lam=0.2, a=1.8, beta=80.0, M=800, nsweep=150000, Lseg=40):
+    return cached("inst", _instantons, lam=lam, a=a, beta=beta, M=M, nsweep=nsweep, Lseg=Lseg)

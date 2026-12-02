@@ -657,8 +657,9 @@ def dw_exact(lam, a, beta, taus, n=1600, L=5.0, nlev=12):
     E, U = eigh_tridiagonal(1 / h ** 2 + lam * (x ** 2 - a ** 2) ** 2, np.full(n - 1, -0.5 / h ** 2), select="i",
                             select_range=(0, nlev - 1))
     xm = U.T @ (x[:, None] * U)
-    w = np.exp(-beta * (E - E[0])); Z = w.sum()
-    C = np.array([np.sum(w[:, None] * xm ** 2 * np.exp(-(E[None, :] - E[:, None]) * t)) / Z for t in taus])
+    e = E - E[0]; Z = np.exp(-beta * e).sum()
+    # e^{−βE_m} e^{−(E_n − E_m)τ} = e^{−(β−τ) e_m − τ e_n} : aucun débordement
+    C = np.array([np.sum(xm ** 2 * np.exp(-(beta - t) * e[:, None] - t * e[None, :])) / Z for t in taus])
     return dict(E=E, x01=xm[0, 1], C=C)
 
 
@@ -770,3 +771,18 @@ def fold_positions(xf, p0, w, wmin=0.01):
     """Positions des caustiques (plis) : extrema de x_f(p_0) portés par une trajectoire de poids > wmin."""
     d = np.diff(xf); j = np.nonzero(d[:-1] * d[1:] < 0)[0] + 1
     return xf[j][w[j] > wmin]
+
+
+def ho_action(X, t):
+    """Action discrète (trapèzes) de l'oscillateur pour des chemins X (..., N+1) sur [0, t]."""
+    e = t / (X.shape[-1] - 1)
+    return np.sum(np.diff(X, axis=-1) ** 2, -1) / (2 * e) - e * np.sum((X[..., 1:] ** 2 + X[..., :-1] ** 2) / 4, -1)
+
+
+def traj_m12(xi, p0, t, n=600, lam=1.0):
+    """Trajectoire et m12 = ∂x/∂p0 le long du temps (pour les points focaux). → ts, x (n,), m12 (n,)."""
+    from scipy.integrate import solve_ivp
+    f = lambda _, y: [y[1], -(y[0] + lam * y[0] ** 3), y[3], -(1 + 3 * lam * y[0] ** 2) * y[2]]
+    ts = np.linspace(0, t, n)
+    s = solve_ivp(f, (0, t), [xi, p0, 0.0, 1.0], t_eval=ts, rtol=1e-10, atol=1e-12)
+    return ts, s.y[0], s.y[2]
