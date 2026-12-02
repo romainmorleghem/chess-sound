@@ -497,3 +497,276 @@ def sliced_anneal(N, d, M, betas, sweeps_per_frame=1, nswap=None, ell=8, seed=0,
         _sliced_sweeps(X, P, Pinv, b, sweeps_per_frame, nswap, ell, seed + 1 + f, dummy_h, dummy_a, nseg, ntrans, bead_frac)
         Xs.append(X.astype(np.float32).copy()); Ps.append(P.copy())
     return dict(X=np.array(Xs), P=np.array(Ps), beta=np.asarray(betas))
+
+
+# =====================================================================================  1 — le tube de Feynman
+# Oscillateur harmonique (m = ω = 1), ħ libre. Intégrale de chemins à N tranches, évaluée EXACTEMENT (intégrale
+# gaussienne en dimension N − 1) : K_N = (2πiħε)^{−N/2} ∫ d^{N−1}y e^{iS_N/ħ}, S_N = ½yᵀAy + bᵀy + c.
+# Chaque valeur propre λ de A apporte (2πiħ/λ)^{1/2} : les valeurs propres négatives (points conjugués) donnent la
+# phase de Maslov e^{−iπ/2} chacune — c'est le théorème de Morse.
+
+def mehler_K(xb, xa, t, hbar=1.0):
+    """Propagateur exact de l'oscillateur, toute durée t ∉ πℤ (indice de Maslov ν = ⌊t/π⌋)."""
+    s, c = np.sin(t), np.cos(t)
+    nu = int(np.floor(t / np.pi))
+    return (np.exp(-1j * np.pi / 4 - 1j * np.pi * nu / 2) / np.sqrt(2 * np.pi * hbar * abs(s))
+            * np.exp(1j * ((xa ** 2 + xb ** 2) * c - 2 * xa * xb) / (2 * hbar * s)))
+
+
+def trotter_K(xb, xa, t, N, hbar=1.0):
+    """Somme sur les chemins à N tranches (pas symétrique), exacte. Renvoie K_N et le nombre de λ < 0."""
+    e = t / N
+    n = N - 1
+    A = np.diag(np.full(n, 2 / e - e)) - np.diag(np.full(n - 1, 1 / e), 1) - np.diag(np.full(n - 1, 1 / e), -1)
+    b = np.zeros(n); b[0] = -xa / e; b[-1] = -xb / e
+    c = (xa ** 2 + xb ** 2) / (2 * e) - e * (xa ** 2 + xb ** 2) / 4
+    lam = np.linalg.eigvalsh(A)
+    Sc = c - 0.5 * b @ np.linalg.solve(A, b)
+    lnamp = -N / 2 * np.log(2 * np.pi * hbar * e) + 0.5 * np.sum(np.log(2 * np.pi * hbar / abs(lam)))
+    ph = -np.pi / 4 * N + np.pi / 4 * np.sign(lam).sum() + Sc / hbar
+    return np.exp(lnamp + 1j * ph), int((lam < 0).sum())
+
+
+def classical_path_ho(xa, xb, t, ts):
+    """Chemin classique de l'oscillateur de xa (0) à xb (t), aux temps ts."""
+    return (xa * np.sin(t - ts) + xb * np.sin(ts)) / np.sin(t)
+
+
+def tube_halfwidth(t, ts, hbar):
+    """Première zone de Fresnel : S(x_a→x→x_b) − S_cl = πħ  ⇔  |x − x_cl(t_k)| = √(2πħ sin t_k sin(t−t_k)/sin t)."""
+    return np.sqrt(2 * np.pi * hbar * np.sin(ts) * np.sin(t - ts) / np.sin(t))
+
+
+def tube_paths(xa, xb, t, N, hbar, n, amp, seed=0):
+    """n chemins à N tranches : chemin classique + perturbation lisse aléatoire (modes sinus) d'amplitude ~ amp.
+    Renvoie ts, chemins (n, N+1), ΔS/ħ (phase relative au chemin classique)."""
+    rng = np.random.default_rng(seed)
+    ts = np.linspace(0, t, N + 1); e = t / N
+    xc = classical_path_ho(xa, xb, t, ts)
+    modes = np.array([np.sin(np.pi * j * ts / t) for j in range(1, 6)])         # (5, N+1)
+    co = rng.normal(size=(n, 5)) * amp / np.arange(1, 6) * rng.uniform(0, 1, (n, 1))   # amplitudes de 0 à amp
+    X = xc + co @ modes
+    S = lambda P: np.sum(np.diff(P, axis=-1) ** 2, -1) / (2 * e) - e * np.sum((P[..., 1:] ** 2 + P[..., :-1] ** 2) / 4, -1)
+    return ts, X, (S(X) - S(xc)) / hbar
+
+
+# =====================================================================================  2 — Van Vleck–Gutzwiller
+# V = x²/2 + λx⁴/4. Méthode du tir : depuis x_i, on lance toutes les impulsions p_0 ; les racines de x(t; p_0) = x_f
+# sont les chemins classiques. K_sc = Σ (2πiħ|m12|)^{−1/2} e^{iS/ħ − iπν/2}, m12 = ∂x(t)/∂p_0, ν = nombre de zéros
+# de m12 sur ]0, t[ (points focaux = indice de Morse).
+
+@njit(cache=True)
+def _shoot(xi, p0, t, nstep, lam):
+    ni, npp = len(xi), len(p0)
+    xf = np.empty((ni, npp)); pf = np.empty((ni, npp)); S = np.empty((ni, npp)); m12 = np.empty((ni, npp))
+    nu = np.zeros((ni, npp), np.int64)
+    dt = t / nstep
+    for a in range(ni):
+        for b in range(npp):
+            x, p, q, r, s = xi[a], p0[b], 0.0, 1.0, 0.0          # (q, r) = (∂x/∂p0, ∂p/∂p0)
+            L0 = 0.5 * p * p - (0.5 * x * x + 0.25 * lam * x ** 4)
+            sgn = 1.0; k = 0
+            for it in range(nstep):                              # Verlet sur (x, p) et sur le linéarisé (q, r)
+                f = -(x + lam * x ** 3); g = -(1 + 3 * lam * x * x) * q
+                p += 0.5 * dt * f; r += 0.5 * dt * g
+                x += dt * p; q += dt * r
+                f = -(x + lam * x ** 3); g = -(1 + 3 * lam * x * x) * q
+                p += 0.5 * dt * f; r += 0.5 * dt * g
+                L1 = 0.5 * p * p - (0.5 * x * x + 0.25 * lam * x ** 4)
+                s += 0.5 * dt * (L0 + L1); L0 = L1
+                if it == 0:
+                    sgn = 1.0 if q > 0 else -1.0
+                elif q * sgn < 0 and it < nstep - 1:
+                    k += 1; sgn = -sgn
+            xf[a, b], pf[a, b], S[a, b], m12[a, b], nu[a, b] = x, p, s, q, k
+    return xf, pf, S, m12, nu
+
+
+@njit(cache=True)
+def _vv_sum(X, xf, pf, S, m12, nu, W, hbar, maslov, qmin):
+    """ψ_sc(X) = Σ_i Σ_racines W (2πiħ|m12|)^{−1/2} e^{iS/ħ − iπν/2} ; W (ni, npp) poids par trajectoire.
+    qmin[c] reçoit le plus petit |m12| parmi les racines (distance à une caustique)."""
+    ni, npp = xf.shape
+    out = np.zeros(len(X), np.complex128)
+    pref = 1 / np.sqrt(2j * np.pi * hbar)
+    for a in range(ni):
+        for b in range(npp - 1):
+            x1, x2 = xf[a, b], xf[a, b + 1]
+            lo, hi = min(x1, x2), max(x1, x2)
+            for c in range(len(X)):
+                if X[c] < lo or X[c] >= hi:
+                    continue
+                f = (X[c] - x1) / (x2 - x1)
+                pfi = (1 - f) * pf[a, b] + f * pf[a, b + 1]
+                s = S[a, b] + 0.5 * (pf[a, b] + pfi) * (X[c] - x1)
+                q = abs((1 - f) * m12[a, b] + f * m12[a, b + 1])
+                k = nu[a, b] if f < 0.5 else nu[a, b + 1]
+                ph = s / hbar - (np.pi / 2 * k if maslov else 0.0)
+                out[c] += ((1 - f) * W[a, b] + f * W[a, b + 1]) * pref / np.sqrt(q) * np.exp(1j * ph)
+                qmin[c] = min(qmin[c], q)
+    return out
+
+
+def vvg_packet(t, hbar=0.05, lam=1.0, x0=1.5, sig=0.25, Pmax=4.0, ni=301, npp=4001, nX=400, Xr=3.0, nstep=None, maslov=True):
+    """Paquet gaussien propagé par Van Vleck–Gutzwiller (quadrature sur x_i) et par split-step (exact)."""
+    xi = np.linspace(x0 - 5 * sig, x0 + 5 * sig, ni); dxi = xi[1] - xi[0]
+    psi0 = (np.pi * sig ** 2) ** -0.25 * np.exp(-(xi - x0) ** 2 / (2 * sig ** 2))
+    p0 = np.linspace(-Pmax, Pmax, npp)
+    nstep = nstep or int(t / 2e-3)
+    xf, pf, S, m12, nu = _shoot(xi, p0, t, nstep, lam)
+    X = np.linspace(-Xr, Xr, nX)
+    psc = _vv_sum(X, xf, pf, S, m12, nu, np.repeat((psi0 * dxi)[:, None], npp, 1), hbar, maslov, np.full(nX, 1e9))
+    # référence
+    L = 8.0; n = 4096
+    x = np.linspace(-L, L, n, endpoint=False); k = 2 * np.pi * np.fft.fftfreq(n, x[1] - x[0])
+    psi = (np.pi * sig ** 2) ** -0.25 * np.exp(-(x - x0) ** 2 / (2 * sig ** 2)) + 0j
+    V = 0.5 * x ** 2 + 0.25 * lam * x ** 4
+    dt = 1e-3; ns = int(round(t / dt)); dt = t / ns
+    half = np.exp(-0.5j * V * dt / hbar); kin = np.exp(-0.5j * hbar * k ** 2 * dt)
+    for _ in range(ns):
+        psi = half * np.fft.ifft(kin * np.fft.fft(half * psi))
+    pex = np.interp(X, x, psi.real) + 1j * np.interp(X, x, psi.imag)
+    j0 = np.argmin(abs(xi - x0))
+    return dict(X=X, psc=psc, pex=pex, xf0=xf[j0], p0=p0, nu0=nu[j0], S0=S[j0], m120=m12[j0])
+
+
+def count_paths(xf_row, X):
+    """Nombre de chemins classiques de x_i vers X (racines en p_0)."""
+    return int(np.sum((xf_row[:-1] - X) * (xf_row[1:] - X) < 0))
+
+
+def classical_traj(xi, p0, t, n=600, lam=1.0):
+    """Trajectoire (pour le dessin) : temps (n,), x (n, len(p0))."""
+    from scipy.integrate import solve_ivp
+    p0 = np.atleast_1d(p0); m = len(p0)
+    f = lambda _, y: np.concatenate([y[m:], -(y[:m] + lam * y[:m] ** 3)])
+    ts = np.linspace(0, t, n)
+    s = solve_ivp(f, (0, t), np.concatenate([np.full(m, xi), p0]), t_eval=ts, rtol=1e-9, atol=1e-11)
+    return ts, s.y[:m].T
+
+
+# =====================================================================================  4a — instantons
+# Double puits V = λ(x² − a²)², ħ = m = 1. PIMC (action primitive, τ = β/M), mouvements : bissection de segments
+# (pont brownien libre + Metropolis sur V), perle seule, renversement global x → −x (symétrie exacte).
+# ΔE = E1 − E0 par la décroissance de C(τ) = ⟨x(0)x(τ)⟩ ≈ |x01|² ch(ΔE(τ − β/2)) / ch(ΔEβ/2).
+
+def dw_exact(lam, a, beta, taus, n=1600, L=5.0, nlev=12):
+    """Diagonalisation (différences finies) : niveaux, et C(τ) exact à la température 1/β."""
+    from scipy.linalg import eigh_tridiagonal
+    x = np.linspace(-L, L, n); h = x[1] - x[0]
+    E, U = eigh_tridiagonal(1 / h ** 2 + lam * (x ** 2 - a ** 2) ** 2, np.full(n - 1, -0.5 / h ** 2), select="i",
+                            select_range=(0, nlev - 1))
+    xm = U.T @ (x[:, None] * U)
+    w = np.exp(-beta * (E - E[0])); Z = w.sum()
+    C = np.array([np.sum(w[:, None] * xm ** 2 * np.exp(-(E[None, :] - E[:, None]) * t)) / Z for t in taus])
+    return dict(E=E, x01=xm[0, 1], C=C)
+
+
+def dw_instanton(lam, a):
+    """Formule de l'instanton (gaz dilué) : ΔE = ħω (2/√(πg)) e^{−S0/ħ}, g = ħ/(4ωa²), S0 = (4/3)√(2λ) a³."""
+    w = np.sqrt(8 * lam) * a; S0 = 4 / 3 * np.sqrt(2 * lam) * a ** 3; g = 1 / (4 * w * a * a)
+    return 2 * w / np.sqrt(np.pi * g) * np.exp(-S0), S0, w
+
+
+@njit(cache=True)
+def _dw_sweeps(x, lam, a, tau, nsweep, Lseg, seed, Cacc, nC):
+    np.random.seed(seed)
+    M = len(x)
+    V = lambda y: lam * (y * y - a * a) ** 2
+    acc = 0
+    for s in range(nsweep):
+        for _ in range(M // Lseg * 2):                           # bissection : segment de Lseg liens
+            k0 = np.random.randint(M)
+            new = np.empty(Lseg - 1)
+            prev = x[k0]; xe = x[(k0 + Lseg) % M]
+            for j in range(Lseg - 1):
+                rem = (Lseg - j) * tau
+                mean = prev + (xe - prev) * tau / rem
+                var = tau * (rem - tau) / rem
+                new[j] = mean + np.sqrt(var) * np.random.randn()
+                prev = new[j]
+            dV = 0.0
+            for j in range(Lseg - 1):
+                dV += V(new[j]) - V(x[(k0 + 1 + j) % M])
+            if dV <= 0 or np.random.rand() < np.exp(-tau * dV):
+                for j in range(Lseg - 1):
+                    x[(k0 + 1 + j) % M] = new[j]
+                acc += 1
+        for _ in range(M):                                       # perle seule
+            k = np.random.randint(M)
+            xo = x[k]; xn = xo + 0.5 * np.sqrt(tau) * np.random.randn()
+            a1, b1 = x[(k - 1) % M], x[(k + 1) % M]
+            dS = ((xn - a1) ** 2 + (b1 - xn) ** 2 - (xo - a1) ** 2 - (b1 - xo) ** 2) / (2 * tau) + tau * (V(xn) - V(xo))
+            if dS <= 0 or np.random.rand() < np.exp(-dS):
+                x[k] = xn
+        if np.random.rand() < 0.5:
+            for k in range(M):
+                x[k] = -x[k]
+        for d in range(nC):                                      # C(Δ) moyenné sur les origines
+            c = 0.0
+            for k in range(M):
+                c += x[k] * x[(k + d) % M]
+            Cacc[d] += c / M
+    return acc
+
+
+def dw_pimc(lam, a, beta, M, nsweep=40000, ntherm=4000, Lseg=16, seed=0, nsnap=0):
+    tau = beta / M
+    rng = np.random.default_rng(seed)
+    x = a * np.sign(rng.normal()) + 0.1 * rng.normal(size=M)
+    nC = M // 2 + 1
+    _dw_sweeps(x, lam, a, tau, ntherm, Lseg, seed, np.zeros(nC), nC)
+    nb = 20; per = nsweep // nb
+    C = np.zeros((nb, nC)); snaps = []
+    for b in range(nb):
+        acc = np.zeros(nC)
+        _dw_sweeps(x, lam, a, tau, per, Lseg, seed + 1 + b, acc, nC)
+        C[b] = acc / per
+        if nsnap and b % max(1, nb // nsnap) == 0:
+            snaps.append(x.copy())
+    return dict(tau=np.arange(nC) * tau, C=C.mean(0), Cerr=C.std(0) / np.sqrt(nb), Cblocks=C, snaps=np.array(snaps))
+
+
+def fit_gap(tau, C, beta, lo, hi):
+    """Ajuste C(τ) = A ch(ΔE(τ − β/2)) sur [lo, hi] : renvoie ΔE (moindres carrés sur ln C, cherche ΔE)."""
+    from scipy.optimize import minimize_scalar
+    m = (tau >= lo) & (tau <= hi) & (C > 0)
+    t, lc = tau[m], np.log(C[m])
+
+    def resid(D):
+        f = np.log(np.cosh(D * (t - beta / 2)))
+        A = np.mean(lc - f)
+        return np.sum((lc - f - A) ** 2)
+    return minimize_scalar(resid, bounds=(1e-3, 5), method="bounded").x
+
+
+def _split_step(psi, x, V, hbar, t, dt):
+    k = 2 * np.pi * np.fft.fftfreq(len(x), x[1] - x[0])
+    ns = int(np.ceil(t / dt)); dt = t / ns
+    half = np.exp(-0.5j * V * dt / hbar); kin = np.exp(-0.5j * hbar * k ** 2 * dt)
+    for _ in range(ns):
+        psi = half * np.fft.ifft(kin * np.fft.fft(half * psi))
+    return psi
+
+
+def vvg_point(t, hbar=0.05, lam=1.0, x0=1.5, sig=0.02, Pmax=11.0, npp=30001, nX=600, Xr=2.2, maslov=True, dt=1e-4):
+    """Propagateur point à point K(X, x0; t) : Van Vleck–Gutzwiller (toutes les racines, poids e^{−(p0σ/ħ)²/2}
+    = effet d'une source gaussienne de largeur σ) vs split-step depuis cette source (∫ = 1)."""
+    p0 = np.linspace(-Pmax, Pmax, npp)
+    xf, pf, S, m12, nu = _shoot(np.array([x0]), p0, t, int(t / 2e-4), lam)
+    X = np.linspace(-Xr, Xr, nX)
+    qmin = np.full(nX, 1e9)
+    W = np.exp(-(p0 * sig / hbar) ** 2 / 2)[None, :]
+    ksc = _vv_sum(X, xf, pf, S, m12, nu, W, hbar, maslov, qmin)
+    L = 6.0; n = 2 ** 14
+    x = np.linspace(-L, L, n, endpoint=False)
+    g = np.exp(-(x - x0) ** 2 / (2 * sig ** 2)) / np.sqrt(2 * np.pi * sig ** 2) + 0j
+    psi = _split_step(g, x, 0.5 * x ** 2 + 0.25 * lam * x ** 4, hbar, t, dt)
+    kex = np.interp(X, x, psi.real) + 1j * np.interp(X, x, psi.imag)
+    return dict(X=X, ksc=ksc, kex=kex, qmin=qmin, xf=xf[0], p0=p0, nu=nu[0], m12=m12[0], S=S[0])
+
+
+def fold_positions(xf, p0, w, wmin=0.01):
+    """Positions des caustiques (plis) : extrema de x_f(p_0) portés par une trajectoire de poids > wmin."""
+    d = np.diff(xf); j = np.nonzero(d[:-1] * d[1:] < 0)[0] + 1
+    return xf[j][w[j] > wmin]

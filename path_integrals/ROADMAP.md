@@ -33,7 +33,34 @@ Sous T_c, la distribution des longueurs de cycle devient plate (π_k ≈ cste ju
 0.09 → 0.86 (N = 2) et 0.006 → 0.83 (N = 3) pour un temps de flot 0 → 0.2. Le tapis oscillant devient une bosse.
 Réserve : la phase moyenne par Metropolis pour N = 4–6 est indicative (3000 tirages, mélange non vérifié).
 
-## Scène s08 (bosons) — brouillon rendu (480p, 2 min 48, QC_CHECK propre)
+## Simulations 1, 2, 4a — validées (`prototypes/p124_validate.py`, figure `p124_figures.py` → `fig/p124.png`)
+### 1 — tube (oscillateur, x_a = −1, x_b = 0.5, ħ = 0.1)
+Somme sur les chemins à N tranches calculée exactement (intégrale gaussienne en dimension N − 1) vs Mehler :
+| t | ν | N = 8 | 32 | 128 | 512 | λ<0 |
+|---|---|---|---|---|---|---|
+| 1.0 | 0 | 2.8e-2 | 1.7e-3 | 1.1e-4 | 6.8e-6 | 0 |
+| 2.5 | 0 | 6.4e-2 | 4.0e-3 | 2.5e-4 | 1.6e-5 | 0 |
+| 4.0 | 1 | 1.8e-1 | 1.1e-2 | 7.1e-4 | 4.5e-5 | 1 |
+| 7.0 | 2 | 8.2e-1 | 4.0e-1 | 2.6e-2 | 1.6e-3 | 2 |
+Erreur ∝ 1/N² ; nombre de valeurs propres négatives de la seconde variation = indice de Maslov (théorème de Morse).
+Tube = 1re zone de Fresnel, demi-largeur √(2πħ sin t_k sin(t−t_k)/sin t) ∝ √ħ.
+### 2 — Van Vleck–Gutzwiller (V = x²/2 + x⁴/4, x0 = 1.5, point à point, source σ = 0.4ħ)
+Tir (Verlet + équation linéarisée, ν = zéros de m12 = ∂x/∂p0) vs split-step. Erreur L2 sur les X éclairés à plus de 0.25
+de tout pli ; contrôle harmonique λ = 0 : 0.002.
+| t | ħ | chemins x0→0.3 | ν max | err VVG | sans Maslov |
+|---|---|---|---|---|---|
+| 1.0 | 0.05 | 2 | 1 | 0.009 | 0.141 |
+| 2.5 | 0.05 / 0.025 / 0.0125 | 3 | 3 | 0.019 / 0.009 / 0.005 | ≈ 1.5 |
+| 5.0 | 0.05 / 0.025 | 5 | 6 | 0.158 / 0.079 | ≈ 1.6 |
+Erreur ∝ ħ ; sans la phase de Maslov, tout est faux. Près des plis (caustiques), la formule primitive diverge
+(pic) et rate la queue d'Airy du côté ombre — à montrer tel quel dans la vidéo.
+Écueil rencontré : un paquet gaussien intégré sur x_i ne marche pas (le bord net des caustiques tue les compensations).
+### 4a — instantons (λ = 0.2, a = 1.5, β = 40, M = 400)
+ΔE exact 0.2925, PIMC (ajustement ch sur ⟨x(0)x(τ)⟩, τ ∈ [2, 8]) 0.2921 ± 0.0093 ; C(τ) PIMC vs exact max |z| = 0.8.
+Formule de l'instanton ΔE = ħω (2/√(πg)) e^{−S0/ħ} (1 − 71g/12) / exact : 1.148 (S0 = 2.8), 1.063 (4.9), 1.017 (7.8),
+1.006 (11.7), 1.003 (16.6). Pour la scène : barrière plus profonde (a = 1.8, S0 ≈ 4.9, β ≈ 120) → sauts nets.
+
+## Scène s08 (bosons) — ABANDONNÉE à la demande (code conservé, hors render.py). Ancien brouillon (480p, 2 min 48, QC_CHECK propre)
 `cd path_integrals/video && QC_CHECK=1 python3 render.py --only s08` (≈ 2 min 30 ; données en cache ≈ 30 s la 1re fois).
 - Film : PIMC à tranches (`sliced_*` dans pisim), N = 16, 2D, M = 32 perles, liens de Mehler exacts ; mouvements :
   bain thermique par perle, segments régénérés (ponts harmoniques), translation de cycle, échanges sur ℓ = 8 liens.
