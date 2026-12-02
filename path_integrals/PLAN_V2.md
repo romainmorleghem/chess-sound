@@ -44,3 +44,10 @@ systèmes quadratiques (`quad_K_N`, `gravity_K`, `parabola`). ħ = 0.1, source g
     1.1, 1.2, 7.8e−2, 4.9e−3 pour N = 4, 16, 64, 256 (O(1/N²), erreur = phase globale constante g²tε²/24ħ) ;
     oscillateur ω = 1 : 5.5e−2, 3.5e−3, 2.2e−4, 1.4e−5.
 Prochaine étape : storyboard v2 détaillé (fable, texte anglais), puis scènes s01–s03 (fentes, murs, plus de murs).
+
+## Étape 2 — storyboard et scènes s00–s03 rendus (480p, QC_CHECK propre)
+`video/storyboard_v2.md`, `video/scenes/boards.py` (tableau, plaques, trajets, flèches), `render.py` = séquence v2.
+Voix : narratrice af_heart, professeur bm_george, Feynman am_michael (`Narrated.say_as`).
+s00 fable 1:27 · s01 fentes 2:0x · s02 plaques · s03 plus de plaque (→ S/ħ, règle de Feynman).
+Prochaine étape : s04 tir parabolique (tube recyclé, `gravity_K`, `quad_K_N`), s05 oscillateur (Mehler, image inversée
+à t = π/ω, Maslov), s06 bilan.

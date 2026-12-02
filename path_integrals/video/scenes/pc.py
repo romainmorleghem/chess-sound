@@ -86,6 +86,15 @@ class Narrated(_nar.Narrated):
                         with open("/tmp/claude-0/offscreen.log", "a") as f:
                             f.write(msg + "\n")
 
+    def say_as(self, voice, text, *anims, **kw):
+        """Réplique d'un personnage (autre voix Kokoro)."""
+        old = _nar.VOICE
+        _nar.VOICE = voice
+        try:
+            self.say(text, *anims, **kw)
+        finally:
+            _nar.VOICE = old
+
     def clock(self, rate=1.0):
         """Temps qui s'écoule tout seul pendant les phrases et les animations."""
         s = _VT(0)

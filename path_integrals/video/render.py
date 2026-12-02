@@ -12,10 +12,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parents[1] / "media" / "pi_video"
-SEQUENCE = [
-    ("s00_cold_open", "ColdOpen"), ("s01_histories", "Histories"), ("s02_tube", "Tube"), ("s03_gutzwiller", "Gutzwiller"),
-    ("s04_aharonov_bohm", "AharonovBohm"), ("s05_checkerboard", "Checkerboard"), ("s06_imaginary", "Imaginary"),
-    ("s07_instantons", "Instantons"), ("s09_thimbles", "Thimbles"), ("s10_outro", "Outro"),
+SEQUENCE = [                                   # v2 : « Et s'il n'y avait plus de plaque ? » (PLAN_V2.md)
+    ("s00_fable", "Fable"), ("s01_slits", "Slits"), ("s02_plates", "Plates"), ("s03_no_plate", "NoPlate"),
 ]
 QUALITY = {"f": "1080p30", "l": "480p15", "m": "720p30", "h": "1080p60", "k": "2160p60"}
 
