@@ -96,7 +96,7 @@ class Fourier(Narrated):
         c1 = eq(r"\tilde f(k) = \int \dd^4x\; \ee^{\ii k\cdot x} f(x)", size=F_EQ + 4)
         c2 = eq(r"f(x) = \int \frac{\dd^4k}{(2\pi)^4}\; \ee^{-\ii k\cdot x}\, \tilde f(k)", size=F_EQ + 4)
         C = VGroup(c1, c2).arrange(DOWN, buff=0.5).move_to([0, 1.2, 0])
-        self.say("In four dimensions, the book's convention reads like this. Going to k, integrate over all of "
+        self.say("In four dimensions, our convention reads like this. Going to k, integrate over all of "
                  "spacetime with the phase e to the i k dot x.", Write(c1))
         self.say("Coming back, integrate over all four-momenta, with the opposite phase, and a factor two pi for each "
                  "of the four integrals.", Write(c2))

@@ -4,6 +4,15 @@ Série de vidéos pédagogiques, une par chapitre de *Quantum Field Theory for t
 OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style sombre commun au repo (`video/common`).
 **On avance un épisode à la fois : l'épisode suivant ne démarre qu'après validation du précédent.**
 
+## Règles (retours de l'auteur, à respecter dans chaque épisode)
+- **Aucune référence au livre** dans la vidéo (ni titre, ni auteurs, ni « chapitre N », ni « la convention du livre »).
+- **Pas de plan de la série ni d'annonce de l'épisode suivant** ; la fin d'un épisode = bilan de l'épisode seulement.
+- **À l'oral, jamais « super mu / sub nu »** ni lecture d'indices : dire « avec un indice grec », « indice en bas »,
+  « sous forme compacte », etc.
+- **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
+  envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
+  Dirac, d'Alembertian, eta déjà corrigés).
+
 ## Structure
 - `video/common/qc.py` : socle (préambule LaTeX `amsmath,bm,mathtools` + `\vb \dd \ee \ii`, palette à sens fixe,
   `eq()` équation centrée, `aligned()` lignes alignées sur « = » et bloc centré, `keybox()`, `swap()`,
@@ -13,16 +22,17 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - `video/epNN/episode.py` (TITLE, SEQUENCE), `video/epNN/scenes/` ; `prototypes/epNN_validate.py` (tout chiffre affiché).
 - Rendu : `cd qft/video && python3 render.py 00` (480p) · `-q f` (1080p30) · `--only s03` · `--frames s03`.
 
-## Épisode 00 — « Overture » (brouillon 480p, 13 min 12, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 00 — « Overture » (brouillon 480p v2, 12 min 12, QC propre) — EN ATTENTE DE RETOURS
+v2 : retrait des références au livre et de la carte de la série (s00, s06), narration sans « super/sub », IPA.
 | Séq | Contenu | Démo exacte |
 |---|---|---|
-| s00 | champ 1D, ride qui voyage, deux rides identiques, quanta E = nħω, énoncé central, un champ par particule, la série | paquets de Klein–Gordon (somme de modes, v = ⟨k/ω⟩ = 0.96) |
+| s00 | champ 1D, ride qui voyage, deux rides identiques, quanta E = nħω, énoncé central, un champ par particule, programme de l'épisode | paquets de Klein–Gordon (somme de modes, v = ⟨k/ω⟩ = 0.96) |
 | s01 | champ = règle événement → valeur ; sonde sur carte de couleur ; scalaire / vecteur / complexe ; Faraday, Maxwell | onde libre sans masse ; lignes du dipôle intégrées (RK2) |
 | s02 | Minkowski, c = 1, Lorentz, événements sur leurs hyperboles (lecture t̄, x̄, t̄²−x̄² en direct), Λ, rapidité, 0.6 ⊕ 0.7 = 0.9155 | boosts exacts |
 | s03 | x^μ, a·b, métrique, convention d'Einstein, abaisser un indice, couche de masse (boost le long de l'hyperbole), ∂_μ, ∂² | |
 | s04 | onde plane (phaseurs), k^μ = p^μ, bosse construite onde par onde, Δx·Δk = 1/2 en direct, conventions 2π, delta | sommes partielles, largeurs calculées |
 | s05 | Maxwell SI → HL → c = 1, Coulomb, α = 1/137.036 (CODATA), ħc = 197.3 MeV·fm, λ_C(e) = 386 fm | scipy.constants |
-| s06 | bilan, carte des 11 parties / 51 chapitres, prochain : 1 · Lagrangians | |
+| s06 | bilan de l'épisode | |
 Validation : `python3 qft/prototypes/ep00_validate.py` → TOUT OK (Λᵀ g Λ = g, invariance, rapidités, couche de masse,
 Fourier aller-retour et Δx·Δk, vitesse du paquet, α, ħc).
 

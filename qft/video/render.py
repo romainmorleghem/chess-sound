@@ -50,6 +50,8 @@ def main():
         if a.frames is not None and any(f.startswith(o) for o in a.frames):
             fr = media / "frames" / f
             fr.mkdir(parents=True, exist_ok=True)
+            for old in fr.glob("*.png"):
+                old.unlink()
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-vf", "fps=1/4",
                             str(fr / "%03d.png")], check=True)
     lst = media / f"qft_ep{a.ep}_{folder}.txt"

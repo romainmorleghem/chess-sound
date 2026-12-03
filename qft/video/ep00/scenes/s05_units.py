@@ -55,7 +55,7 @@ class Units(Narrated):
                  Write(a1), run_time=2.5)
         self.say("In our units it reads simply e squared over four pi. The electron's charge is a small number, about "
                  "zero point three, and that smallness is why the theory of light and electrons can be done step by "
-                 "step, as we will see.", FadeIn(a2), FadeIn(a3))
+                 "step.", FadeIn(a2), FadeIn(a3))
         self.play(Create(keybox(a2)), run_time=0.6)
         q = label(r"charges: $q = Q\,|e|$, \quad electron: $Q = -1$", size=F_TXT, color=MUTED).move_to([0, -2.4, 0])
         self.say("Charges are counted in units of the electron's charge. The electron itself has Q equals minus one.",

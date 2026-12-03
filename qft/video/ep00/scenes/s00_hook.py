@@ -59,7 +59,7 @@ class Hook(Narrated):
         big = card(r"Every particle is a quantum ripple", r"of a field that fills all of space and time.",
                    size=44).move_to(0.4 * UP)
         box = keybox(big, buff=0.4)
-        self.say("And that is the central idea of this whole series. Every particle is a quantum ripple of a field "
+        self.say("That is the central idea of quantum field theory. Every particle is a quantum ripple of a field "
                  "that fills all of space and time.", Write(big), Create(box), run_time=3.0)
         self.clear(big, box, hold=0.6)
 
@@ -82,22 +82,14 @@ class Hook(Narrated):
         self.clear(rows, live, hold=0.3)
         self.remove(live)
 
-        # ---------- la série
-        book = card(r"\textit{Quantum Field Theory for the Gifted Amateur}", r"T. Lancaster \& S. J. Blundell",
-                    size=36).move_to(1.6 * UP)
-        book[1].set_color(MUTED).scale(0.8)
-        plan = Tex(r"one episode per chapter: $0, 1, 2, \dots, 50$", font_size=F_TXT).next_to(book, DOWN, buff=0.7)
-        self.say("This series follows the textbook Quantum Field Theory for the Gifted Amateur, by Tom Lancaster and "
-                 "Stephen Blundell, one episode for each of its fifty-one chapters.", FadeIn(book, shift=0.2 * DOWN),
-                 FadeIn(plan), run_time=2.0)
+        # ---------- le programme de l'épisode
         items = VGroup(*[Tex(s, font_size=F_TXT, color=c) for s, c in [
             (r"what a field is", GOLD), (r"spacetime and Lorentz transformations", TEAL),
             (r"upstairs and downstairs indices", BLUE), (r"Fourier transforms", PURPLE),
-            (r"natural units, $\hbar = c = 1$", GREEN)]]).arrange(DOWN, buff=0.22).next_to(plan, DOWN, buff=0.6)
-        self.say("Today is chapter zero, the overture. Before the music starts, we tune the instruments: what a field "
-                 "is, how space and time fit together, a little index gymnastics, the Fourier transform, and the units "
-                 "we will use for the rest of the series.",
+            (r"natural units, $\hbar = c = 1$", GREEN)]]).arrange(DOWN, buff=0.3).move_to(ORIGIN)
+        self.say("That is the story ahead. Before the music starts, we tune the instruments: what a field is, how space and time fit "
+                 "together, a little index gymnastics, the Fourier transform, and a convenient choice of units.",
                  LaggedStart(*[FadeIn(i, shift=0.15 * RIGHT) for i in items], lag_ratio=0.35), run_time=4.0)
-        self.clear(book, plan, items, hold=0.5)
+        self.clear(items, hold=0.5)
         self.chapter("0 · Overture")
         self.wait(0.6)

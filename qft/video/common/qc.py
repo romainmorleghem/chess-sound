@@ -51,11 +51,15 @@ TEAL = ManimColor("#3FC8B4")      # deuxième champ / deuxième observateur
 F_EQ, F_BIG, F_SMALL, F_TXT, F_NOTE = 44, 58, 34, 32, 24
 
 # ---------- voix ----------
-_nar.PRONOUNCE.update({r"\bħ\b": "h-bar", r"\bhbar\b": "h-bar", r"\bQFT\b": "Q F T", r"\bQED\b": "Q E D",
-                       r"\bd'Alembertian\b": "dalam-bairtian", r"\bLancaster\b": "Lancaster",
-                       r"\bMinkowski\b": "Min-kof-ski", r"\bFeynman\b": "Fine-man"})
+_nar.PRONOUNCE.update({r"\bħ\b": "h-bar", r"\bhbar\b": "h-bar", r"\bQFT\b": "Q F T", r"\bQED\b": "Q E D"})
+# Prononciation imposée (IPA) des termes que l'espeak de Kokoro lit mal. Vérifier CHAQUE nouveau terme technique avec
+#   python3 qft/prototypes/pronounce_check.py NN      (affiche l'IPA de tous les termes de l'épisode)
 IPA = {"Schrödinger": "ʃɹˈoʊdɪŋɚ", "Heaviside": "hˈɛvisaɪd", "Faraday": "fˈæɹədeɪ", "Fourier": "fˈʊɹieɪ",
-       "Blundell": "blˈʌndəl", "Lorentz": "lˈɔːɹɛnts", "Noether": "nˈɜːtɚ", "Dirac": "dɪɹˈæk"}
+       "Lorentz": "lˈɔːɹɛnts", "Noether": "nˈɜːɾɚ", "Dirac": "dɪɹˈæk", "Feynman": "fˈaɪnmən",
+       "Minkowski": "mɪŋkˈɔfski", "d'Alembertian": "dˌælɑːmbˈɛɹʃən",
+       "Lagrangian": "ləɡɹˈɑːndʒiən", "Lagrangians": "ləɡɹˈɑːndʒiənz",            # g doux (dʒ), pas « gue »
+       "femtometre": "fˈɛmtoʊmˌiːɾɚ", "femtometres": "fˈɛmtoʊmˌiːɾɚz",
+       "Klein": "klˈaɪn", "eta": "ˈeɪɾə", "Eta": "ˈeɪɾə"}
 _NAMES = _re.compile(r"\b(" + "|".join(IPA) + r")('s)?\b")
 
 
