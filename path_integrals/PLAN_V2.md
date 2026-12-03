@@ -63,3 +63,8 @@ densité sans espion vs analytique 5e−5 ; moyenne de K expériences uniques �
 K = 50, 200, 800) ; visibilité des franges : 0.99 (aucun espion) → 0.57 (3 rangées, δ = 1) → 0.06 (48 rangées,
 δ = 0.5) ; largeur finale 3.60 → 5.98 (CORRIGÉ : l'ancien 3.2 → 3.7 était mesuré sur la carte coupée à |x| ≤ 7 ; la grille ±16 repliait aussi ~2.5 % de ⟨x²⟩). Vérifié exactement (`prototypes/p_kick_validate.py`, grille ±40) par ⟨x²⟩(T) = ⟨x²⟩_libre + Σ_j ħ²(T − z_j)²/(4δ²) : chaque mesure gaussienne ajoute ħ²/(4δ²) à ⟨p²⟩. Données de scène recalculées sur ±40, nombres affichés lus dans les données. Pas d'effet Zénon pour une particule libre surveillée
 en position (volontairement non mentionné).
+
+## Vidéo finale
+**[`video/no_plate_1080p30.mp4`](video/no_plate_1080p30.mp4)** — 11 min 19, 1080p30, voix anglaise (narratrice af_heart,
+professeur bm_george, Feynman am_michael). Séquence : s00 fable, s01 fentes, s02 plaques, s03 plus de plaque,
+s04 espions, s05 espions partout, s06 bilan. Rendu : `cd path_integrals/video && python3 render.py -q f`.
