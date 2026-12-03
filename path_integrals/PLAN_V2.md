@@ -65,6 +65,6 @@ K = 50, 200, 800) ; visibilité des franges : 0.99 (aucun espion) → 0.57 (3 ra
 en position (volontairement non mentionné).
 
 ## Vidéo finale
-**[`video/no_plate_1080p30.mp4`](video/no_plate_1080p30.mp4)** — 11 min 19, 1080p30, voix anglaise (narratrice af_heart,
+**[`video/no_plate_1080p30.mp4`](video/no_plate_1080p30.mp4)** — 11 min 22, 1080p30, voix anglaise (narratrice af_heart,
 professeur bm_george, Feynman am_michael). Séquence : s00 fable, s01 fentes, s02 plaques, s03 plus de plaque,
 s04 espions, s05 espions partout, s06 bilan. Rendu : `cd path_integrals/video && python3 render.py -q f`.

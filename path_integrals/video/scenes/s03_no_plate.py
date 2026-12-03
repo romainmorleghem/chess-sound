@@ -55,7 +55,7 @@ class NoPlate(Narrated):
             self.wait(0.4)
             W, P, info = Wn, Pn, inf
         self.say("As the holes widen, the fringes melt, and the pattern climbs onto the free particle. With ninety-nine "
-                 "percent of each plate open, the difference is down to three percent, and it vanishes when the plates "
+                 "percent of each plate open, the difference is down to three and a half percent, and it vanishes when the plates "
                  "are gone.")
         self.say("So a free particle, with nothing in its way, is indeed summing over every way through every plate "
                  "that is not there.")
@@ -112,6 +112,6 @@ class NoPlate(Narrated):
         tease = Tex(r"with a force: $S = \int \big(\tfrac12 m v^2 - V\big)\,dt$", font_size=30, color=MUTED)
         tease.move_to(3.8 * RIGHT + 1.6 * UP)
         self.play(FadeOut(VGroup(e1, e2, e3, e4)), run_time=0.8)
-        self.say("For a free particle, the action is just the kinetic energy added up along the path. With a force, it "
-                 "gets one more term. Time to throw a ball.", FadeIn(tease))
+        self.say("For a free particle, the action is just the kinetic energy added up along the path; with a force, it "
+                 "simply gets one more term. But the student was not done asking questions.", FadeIn(tease))
         self.clear(src, scr, cur_path, paths, rule, frame, tease)
