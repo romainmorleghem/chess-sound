@@ -23,7 +23,7 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - `video/epNN/episode.py` (TITLE, SEQUENCE), `video/epNN/scenes/` ; `prototypes/epNN_validate.py` (tout chiffre affiché).
 - Rendu : `cd qft/video && python3 render.py 00` (480p) · `-q f` (1080p30) · `--only s03` · `--frames s03`.
 
-## Épisode 00 — « Overture » (brouillon 480p v2, 12 min 12, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 00 — « Overture » — VALIDÉ (1080p30, 12 min 12 : `qft/video/ep00/qft_ep00_1080p30.mp4`)
 v3 : plus de « bookkeeping », indices lus « x mu » (sans super/sub), « eh mu ». v2 : retrait des références au livre et de la carte de la série (s00, s06), narration sans « super/sub », IPA.
 | Séq | Contenu | Démo exacte |
 |---|---|---|
