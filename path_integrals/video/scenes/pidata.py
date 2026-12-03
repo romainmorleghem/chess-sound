@@ -121,9 +121,13 @@ def packet_map(kind, hbar, T, nt=241, xlo=-3.5, xhi=7.5, nx=300):
 # ---------------------------------------------------------------- v2 — espions partout
 def _watched(nplates, delta, seed):
     from pisim import watched_density, watched_run
-    r = watched_density(nplates, delta) if seed < 0 else watched_run(nplates, delta, seed)
-    x = r["x"]; m = abs(x) <= 7.0
-    out = dict(x=x[m], zs=r["zs"], dens=r["dens"][:, m].astype(np.float32))
+    # grande grille (±40) : aucun repliement par le bord, même avec 48 rangées d'espions (p_kick_validate.py)
+    r = watched_density(nplates, delta, L=40.0, n=2048) if seed < 0 else watched_run(nplates, delta, seed, L=40.0, n=2048)
+    x = r["x"]; full = r["dens"][-1]
+    stats = dict(x2=np.sum(x ** 2 * full) / np.sum(full))
+    cm = abs(x) < 3; I = full[cm]; stats["vis"] = (I.max() - I.min()) / (I.max() + I.min())
+    m = abs(x) <= 9.0
+    out = dict(x=x[m], zs=r["zs"], dens=r["dens"][:, m].astype(np.float32), **stats)
     if "reports" in r:
         out["reports"] = r["reports"]
     return out
@@ -131,4 +135,4 @@ def _watched(nplates, delta, seed):
 
 def watched(nplates, delta, seed=-1):
     """seed < 0 : moyenne (matrice densité) ; sinon une expérience unique avec les rapports des espions."""
-    return cached("watch", _watched, nplates=nplates, delta=delta, seed=seed)
+    return cached("watch2", _watched, nplates=nplates, delta=delta, seed=seed)

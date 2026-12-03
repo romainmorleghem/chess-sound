@@ -61,5 +61,5 @@ Montage complet s00–s06 : media/pi_video/path_integrals_480p15.mp4. Reste : re
 Validation (`prototypes/p_spies_validate.py`) : espion à une fente = |A1|²+|A2|²+2γRe(A1A2*) à 1e−15 ; matrice
 densité sans espion vs analytique 5e−5 ; moyenne de K expériences uniques → matrice densité (0.26, 0.18, 0.10 pour
 K = 50, 200, 800) ; visibilité des franges : 0.99 (aucun espion) → 0.57 (3 rangées, δ = 1) → 0.06 (48 rangées,
-δ = 0.5) ; largeur finale 3.2 → 3.7 (coups de pied des mesures). Pas d'effet Zénon pour une particule libre surveillée
+δ = 0.5) ; largeur finale 3.60 → 5.98 (CORRIGÉ : l'ancien 3.2 → 3.7 était mesuré sur la carte coupée à |x| ≤ 7 ; la grille ±16 repliait aussi ~2.5 % de ⟨x²⟩). Vérifié exactement (`prototypes/p_kick_validate.py`, grille ±40) par ⟨x²⟩(T) = ⟨x²⟩_libre + Σ_j ħ²(T − z_j)²/(4δ²) : chaque mesure gaussienne ajoute ħ²/(4δ²) à ⟨p²⟩. Données de scène recalculées sur ±40, nombres affichés lus dans les données. Pas d'effet Zénon pour une particule libre surveillée
 en position (volontairement non mentionné).
