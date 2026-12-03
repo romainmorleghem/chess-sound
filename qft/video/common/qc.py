@@ -126,24 +126,30 @@ class Narrated(_nar.Narrated):
         from manim import SingleStringMathTex, Text as _T
         W2, H2 = _cfg.frame_width / 2 - 0.08, _cfg.frame_height / 2 - 0.08
         boxes = []
-        for i, m in enumerate(self.mobjects):
-            for sub in m.get_family():
-                if not isinstance(sub, (SingleStringMathTex, _T)):
-                    continue
-                pts = [z for z in sub.family_members_with_points() if z.get_fill_opacity() > 0.3]
-                if not pts:
-                    continue
-                l, r_, b, t = sub.get_left()[0], sub.get_right()[0], sub.get_bottom()[1], sub.get_top()[1]
-                name = getattr(sub, "tex_string", getattr(sub, "text", ""))[:50]
-                if l < -W2 or r_ > W2 or b < -H2 or t > H2:
-                    self._log(f"HORS CADRE {name!r} [{l:.2f},{r_:.2f}]x[{b:.2f},{t:.2f}]")
-                boxes.append((i, l, r_, b, t, name))
+
+        def leaves(m, out):
+            """Textes « extérieurs » : on ne descend pas dans les morceaux d'un même Tex/MathTex."""
+            if isinstance(m, (SingleStringMathTex, _T)):
+                out.append(m)
+                return
+            for c in m.submobjects:
+                leaves(c, out)
+        found = []
+        for m in self.mobjects:
+            leaves(m, found)
+        for sub in found:
+            pts = [z for z in sub.family_members_with_points() if z.get_fill_opacity() > 0.3]
+            if not pts:
+                continue
+            l, r_, b, t = sub.get_left()[0], sub.get_right()[0], sub.get_bottom()[1], sub.get_top()[1]
+            name = getattr(sub, "tex_string", getattr(sub, "text", ""))[:50]
+            if l < -W2 or r_ > W2 or b < -H2 or t > H2:
+                self._log(f"HORS CADRE {name!r} [{l:.2f},{r_:.2f}]x[{b:.2f},{t:.2f}]")
+            boxes.append((l, r_, b, t, name))
         for a in range(len(boxes)):
             for c in range(a + 1, len(boxes)):
-                i, l1, r1, b1, t1, n1 = boxes[a]
-                j, l2, r2, b2, t2, n2 = boxes[c]
-                if i == j:
-                    continue
+                l1, r1, b1, t1, n1 = boxes[a]
+                l2, r2, b2, t2, n2 = boxes[c]
                 ox, oy = min(r1, r2) - max(l1, l2), min(t1, t2) - max(b1, b2)
                 if ox > 0.04 and oy > 0.04:
                     self._log(f"CHEVAUCHEMENT {n1!r} / {n2!r} ({ox:.2f}x{oy:.2f})")

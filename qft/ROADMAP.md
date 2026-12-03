@@ -17,7 +17,7 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 ## Structure
 - `video/common/qc.py` : socle (préambule LaTeX `amsmath,bm,mathtools` + `\vb \dd \ee \ii`, palette à sens fixe,
   `eq()` équation centrée, `aligned()` lignes alignées sur « = » et bloc centré, `keybox()`, `swap()`,
-  `Narrated.during()` ; `QC_CHECK=1` → `/tmp/claude-0/qft_qc.log` : textes hors cadre **et chevauchements**).
+  `Narrated.during()` ; `QC_CHECK=1` → `/tmp/claude-0/qft_qc.log` : textes hors cadre **et chevauchements**, y compris à l'intérieur d'un même groupe).
 - Palette : φ/résultats à retenir = or, temps/énergie = rouge, espace/impulsion = bleu, invariants = vert,
   phase/complexe = violet, 2e champ/observateur = sarcelle.
 - `video/epNN/episode.py` (TITLE, SEQUENCE), `video/epNN/scenes/` ; `prototypes/epNN_validate.py` (tout chiffre affiché).
@@ -37,13 +37,15 @@ v3 : plus de « bookkeeping », indices lus « x mu » (sans super/sub), « eh m
 Validation : `python3 qft/prototypes/ep00_validate.py` → TOUT OK (Λᵀ g Λ = g, invariance, rapidités, couche de masse,
 Fourier aller-retour et Δx·Δk, vitesse du paquet, α, ħc).
 
-## Épisode 01 — « Lagrangians » (brouillon 480p, 11 min 36, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 01 — « Lagrangians » (brouillon 480p v2, 13 min 06, QC propre) — EN ATTENTE DE RETOURS
+v2 : la partie ressort devient s03b (oscillation masse + x(t) reliés, pourquoi x = 0 est le seul vrai trajet, S(ε) construit point par point avec barres K, P, S).
 | Séq | Contenu | Démo exacte |
 |---|---|---|
 | s00 | Fermat : air → verre (n = 1.5), curseur sur le point de passage, T(x) tracé, minimum → n1 sin θ1 = n2 sin θ2 = 0.806 ; « pourquoi la lumière serait-elle pressée ? » | T(x) analytique, zéro de T'(x) |
 | s01 | Newton pas à pas vs trajet entier ; T̄, V̄ ; déformation x_vrai + εη (chute libre m = 1, g = 2, τ = 2) : même pente 2g/π = 1.273 | moyennes intégrées |
 | s02 | fonction / fonctionnelle (F[x²] = 1/3) ; dérivée fonctionnelle *mesurée* (bosse d'aire 1, largeur 0.004) → 2f(x) | 31 mesures numériques |
-| s03 | δT̄/δx, δV̄/δx, Newton ⇒ δ(T̄ − V̄) = 0 ; L = T − V, S = ∫L dt, δS = 0 ; 8 trajets aléatoires : S > S_vrai ; ressort τ = 4 : col (courbures −0.383 et +1.467) | actions intégrées |
+| s03 | δT̄/δx, δV̄/δx, Newton ⇒ δ(T̄ − V̄) = 0 ; L = T − V, S = ∫L dt, δS = 0 ; 8 trajets aléatoires : S > S_vrai | actions intégrées |
+| s03b | masse au bout d'un ressort (V = ½x²) : oscillation et x(t) reliés ; du centre au centre en τ = 4 → x = 0 ; trajets d'essai ε sin(πt/τ) et ε sin(2πt/τ), barres K = ∫½ẋ², P = ∫½x², S = K − P, courbe S(ε) tracée point par point (−0.383 ε², +1.467 ε²) : un col | K, P exacts (π²/16, π²/4, 1) |
 | s04 | chapelet de 14 perles qui descend l'action (flot de gradient exact) → parabole ; dérivation d'Euler–Lagrange ; retour de Newton | |
 | s05 | perles → corde, ℒ = ρ/2 ψ̇² − 𝒯/2 ψ'², équation d'onde, 𝒯 et 4𝒯 (vitesse ×2) ; S = ∫d⁴x ℒ, E–L covariant, ℒ = ½(∂φ)² − ½m²φ² → (∂² + m²)φ = 0 | paquet exact |
 | s06 | e^{iS/ħ} : flèches bout à bout (spirale de Cornu, S(ε) = S0 + π²ε²/4τ), ħ 0.15 → 0.02 ; lumière : phase stationnaire = Fermat ; bilan | |

@@ -78,6 +78,15 @@ for tt, sign in ((2.0, +1), (4.0, -1)):
     exact = tt / 4 * ((np.pi / tt) ** 2 - 1)
     check(f"s03  ressort ω=1, τ={tt:g} : courbure de S(ε) = (τ/4)((π/τ)² − 1) = {exact:+.4f}", abs(curv - exact), 1e-6)
 
+# ---------- s03b ressort : parties cinétique K = ∫½ẋ² et potentielle P = ∫½x² des trajets d'essai (ε = 1)
+tg = np.linspace(0, 4.0, 40001)
+for n, Kex, Pex in ((1, np.pi ** 2 / 16, 1.0), (2, np.pi ** 2 / 4, 1.0)):
+    et = np.sin(n * np.pi * tg / 4.0)
+    K = trap(0.5 * np.gradient(et, tg) ** 2, tg); P = trap(0.5 * et ** 2, tg)
+    check(f"s03b ressort, sin({n}πt/τ) : K = {Kex:.4f}, P = {Pex:.4f}", max(abs(K - Kex), abs(P - Pex)), 1e-6)
+z = [t for t in (np.pi, 2 * np.pi) if t < 6.6]
+check("s03b sin t s'annule en π, 2π mais pas en τ = 4 (|sin 4| > 0.7)", 0.0 if abs(np.sin(4.0)) > 0.7 else 1.0, 0.5)
+
 # ---------- s04 Euler–Lagrange discret : ∂S/∂x_i = 0 (système linéaire) → parabole
 N = 200
 dt = tau / N
