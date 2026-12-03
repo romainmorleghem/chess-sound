@@ -59,7 +59,9 @@ IPA = {"Schrödinger": "ʃɹˈoʊdɪŋɚ", "Heaviside": "hˈɛvisaɪd", "Faraday
        "Minkowski": "mɪŋkˈɔfski", "d'Alembertian": "dˌælɑːmbˈɛɹʃən",
        "Lagrangian": "ləɡɹˈɑːndʒiən", "Lagrangians": "ləɡɹˈɑːndʒiənz",            # g doux (dʒ), pas « gue »
        "femtometre": "fˈɛmtoʊmˌiːɾɚ", "femtometres": "fˈɛmtoʊmˌiːɾɚz",
-       "Klein": "klˈaɪn", "eta": "ˈeɪɾə", "Eta": "ˈeɪɾə"}
+       "Klein": "klˈaɪn", "eta": "ˈeɪɾə", "Eta": "ˈeɪɾə",
+       "Euler-Lagrange": "ˈɔɪlɚ ləɡɹˈɑːndʒ", "Lagrange": "ləɡɹˈɑːndʒ", "Fermat": "fɛɹmˈɑː",
+       "Klein-Gordon": "klˈaɪn ɡˈɔːɹdən", "Pierre": "pjˈɛɹ"}
 _NAMES = _re.compile(r"\b(" + "|".join(IPA) + r")('s)?\b")
 
 
