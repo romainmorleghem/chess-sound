@@ -60,8 +60,8 @@ class Field(Narrated):
         m1 = eq(r"\phi : (t, x, y, z) \longmapsto \phi(t, x, y, z)", size=36).move_to([3.6, 0.0, 0])
         m2 = eq(r"\phi(x^\mu), \qquad x^\mu = (t, \vb{x})", size=F_EQ, substrings_to_isolate=["x^\\mu"]).move_to([3.6, -1.3, 0])
         m2.set_color_by_tex("x^\\mu", TEAL)
-        self.during("Four numbers in, one number out. We bundle the four numbers into a single symbol, x with a Greek "
-                    "index, and simply write phi of x.", Write(m1), FadeIn(m2, shift=0.2 * UP), T.animate.set_value(9.0),
+        self.during("Four numbers in, one number out. We bundle the four numbers into a single symbol, x mu, and "
+                    "write the field as phi of x mu.", Write(m1), FadeIn(m2, shift=0.2 * UP), T.animate.set_value(9.0),
                     rate_func=linear)
         self.clear(img, frame, probe, read, m1, m2, hold=0.4)
         img.clear_updaters(); val.clear_updaters()

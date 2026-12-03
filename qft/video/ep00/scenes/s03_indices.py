@@ -27,7 +27,7 @@ class Indices(Narrated):
         rng = VGroup(label(r"Greek index $\mu = 0, 1, 2, 3$", size=F_TXT),
                      label(r"Latin index $i = 1, 2, 3$ (space only)", size=F_TXT, color=MUTED)).arrange(DOWN, buff=0.2)
         rng.next_to(x4, DOWN, buff=0.5)
-        self.say("An event has four coordinates. We bundle them into a four-vector, x, with a Greek index "
+        self.say("An event has four coordinates. We bundle them into a four-vector, x mu, with a Greek index "
                  "running from zero to three. Component zero is time, in red. Components one to three are space, in "
                  "blue.", Write(x4), FadeIn(rng), run_time=2.5)
         self.clear(rng, hold=0.2)
@@ -46,7 +46,7 @@ class Indices(Narrated):
         g = eq(r"g_{\mu\nu} = \begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&-1&0\\0&0&0&-1\end{pmatrix}", size=36)
         g.move_to([3.6, -0.6, 0])
         g[0][7].set_color(RED)
-        self.say("To keep track of those signs, we use a table of numbers called the metric, g: plus one for "
+        self.say("To keep track of those signs, we use a table of numbers called the metric, g mu nu: plus one for "
                  "time, minus one for each direction of space.", FadeIn(g))
         self.say("The dot product is a double sum over both indices, weighted by the metric.", Write(full))
         short = eq([r"a\cdot b", "=", r"g_{\mu\nu}", r"a^\mu", r"b^\nu"], size=F_EQ + 4).move_to(full)
@@ -64,7 +64,7 @@ class Indices(Narrated):
                  "three space components.", FadeIn(up), run_time=1.0)
         self.play(TransformMatchingTex(up.copy(), lo), run_time=1.8)
         dd = eq([r"a\cdot b", "=", r"a_\mu b^\mu"], size=F_EQ + 8, at=-1.6)
-        self.say("And the dot product becomes as short as it can be: one index down, one index up, summed.", Write(dd))
+        self.say("And the dot product becomes as short as it can be: eh mu, b mu, one index down, one index up, summed.", Write(dd))
         self.play(Create(keybox(dd)), run_time=0.7)
         self.clear(x4, up, lo, dd, *[m for m in self.mobjects if m.__class__.__name__ == "SurroundingRectangle"], hold=0.6)
 
@@ -106,7 +106,7 @@ class Indices(Narrated):
                       size=F_EQ + 4, at=1.6))
         dm[5].set_color(RED)
         note = caption(r"the derivative comes with its index naturally downstairs", size=F_TXT).next_to(dm, DOWN, buff=0.35)
-        self.say("Derivatives get the same treatment. Differentiating with respect to the coordinates gives an "
+        self.say("Derivatives get the same treatment. Differentiating with respect to x mu gives d mu, an "
                  "object with its index naturally downstairs.", Write(dm), FadeIn(note))
         box2 = eq([r"\partial^2", "=", r"\partial^\mu\partial_\mu", "=", r"\partial_t^2", "-", r"\nabla^2"], size=F_EQ + 8,
                   at=-0.9)

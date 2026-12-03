@@ -5,13 +5,14 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 **On avance un épisode à la fois : l'épisode suivant ne démarre qu'après validation du précédent.**
 
 ## Règles (retours de l'auteur, à respecter dans chaque épisode)
-- **Aucune référence au livre** dans la vidéo (ni titre, ni auteurs, ni « chapitre N », ni « la convention du livre »).
+- **Aucune référence au livre** dans la vidéo (ni titre, ni auteurs, ni « chapitre N », ni même le mot « book », y compris dans « bookkeeping »).
 - **Pas de plan de la série ni d'annonce de l'épisode suivant** ; la fin d'un épisode = bilan de l'épisode seulement.
-- **À l'oral, jamais « super mu / sub nu »** ni lecture d'indices : dire « avec un indice grec », « indice en bas »,
+- **À l'oral, jamais « super » ni « sub »** : dire « x mu », « g mu nu », « d mu » ; on peut aussi dire « indice en bas »,
   « sous forme compacte », etc.
 - **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
   envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
-  Dirac, d'Alembertian, eta déjà corrigés).
+  Dirac, d'Alembertian, eta déjà corrigés). La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
+- Indices à l'oral : « x mu », « g mu nu », « x bar mu » sont corrects ; jamais « super » / « sub ».
 
 ## Structure
 - `video/common/qc.py` : socle (préambule LaTeX `amsmath,bm,mathtools` + `\vb \dd \ee \ii`, palette à sens fixe,
@@ -23,7 +24,7 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - Rendu : `cd qft/video && python3 render.py 00` (480p) · `-q f` (1080p30) · `--only s03` · `--frames s03`.
 
 ## Épisode 00 — « Overture » (brouillon 480p v2, 12 min 12, QC propre) — EN ATTENTE DE RETOURS
-v2 : retrait des références au livre et de la carte de la série (s00, s06), narration sans « super/sub », IPA.
+v3 : plus de « bookkeeping », indices lus « x mu » (sans super/sub), « eh mu ». v2 : retrait des références au livre et de la carte de la série (s00, s06), narration sans « super/sub », IPA.
 | Séq | Contenu | Démo exacte |
 |---|---|---|
 | s00 | champ 1D, ride qui voyage, deux rides identiques, quanta E = nħω, énoncé central, un champ par particule, programme de l'épisode | paquets de Klein–Gordon (somme de modes, v = ⟨k/ω⟩ = 0.96) |

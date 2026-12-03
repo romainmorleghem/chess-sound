@@ -83,7 +83,7 @@ class Spacetime(Narrated):
                  r"\begin{pmatrix}t\\ x\\ y\\ z\end{pmatrix}", size=30).move_to([RX, 1.6, 0])
         short = eq(r"\bar x^{\mu} = \Lambda^{\mu}{}_{\nu}\, x^{\nu}", size=F_EQ + 4).move_to([RX, -0.3, 0])
         self.say("The same rule, written as a matrix acting on the column of four coordinates.", Write(mat), run_time=2.2)
-        self.say("Or, in compact form, with the indices doing the bookkeeping. Lambda is the Lorentz matrix.",
+        self.say("Or, in compact form: x bar mu equals Lambda mu nu times x nu. Lambda is the Lorentz matrix.",
                  FadeIn(short, shift=0.2 * UP))
         self.clear(mat, short, hold=0.3)
 
