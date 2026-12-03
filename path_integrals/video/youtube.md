@@ -1,11 +1,11 @@
 # YouTube — No Plate at All
 
-## Title (recommended first)
-1. Keep Drilling Holes Until the Wall Disappears
-2. The Student Who Drilled Too Many Holes
-3. Spy on an Electron and It Takes a Path
+## Title (chosen)
+A Little Story About the Feynman Path Integral
 
-(The thumbnail already says "Infinitely many slits = no wall?": the title should complement it, not repeat it.)
+(Spelling: Feynman, one n. The thumbnail says "Infinitely many slits = no wall?", which complements the title.)
+Earlier options: Keep Drilling Holes Until the Wall Disappears · The Student Who Drilled Too Many Holes ·
+Spy on an Electron and It Takes a Path
 
 ## Thumbnail
 `path_integrals/video/thumbnail.png` (1280×720) — source: `path_integrals/video/scenes/thumb.py`
