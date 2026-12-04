@@ -11,7 +11,8 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
   « sous forme compacte », etc.
 - **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
   envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
-  Dirac, d'Alembertian, eta, Fermat (fɛɹmˈɑː), Lagrange, Euler-Lagrange, Klein-Gordon, Pierre déjà corrigés). La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
+  Dirac, d'Alembertian, eta, Fermat (fɛɹmˈɑː), Lagrange, Euler-Lagrange, Klein-Gordon, Pierre, phonon(s),
+  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint déjà corrigés). Opérateur « a » : dire « eh », « eh dagger ». La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
 - Indices à l'oral : « x mu », « g mu nu », « x bar mu » sont corrects ; jamais « super » / « sub ».
 
 ## Structure
@@ -37,7 +38,7 @@ v3 : plus de « bookkeeping », indices lus « x mu » (sans super/sub), « eh m
 Validation : `python3 qft/prototypes/ep00_validate.py` → TOUT OK (Λᵀ g Λ = g, invariance, rapidités, couche de masse,
 Fourier aller-retour et Δx·Δk, vitesse du paquet, α, ħc).
 
-## Épisode 01 — « Lagrangians » (brouillon 480p v2, 13 min 06, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 01 — « Lagrangians » — VALIDÉ (1080p30, 13 min 06 : `qft/video/ep01/qft_ep01_1080p30.mp4`)
 v2 : la partie ressort devient s03b (oscillation masse + x(t) reliés, pourquoi x = 0 est le seul vrai trajet, S(ε) construit point par point avec barres K, P, S).
 | Séq | Contenu | Démo exacte |
 |---|---|---|
@@ -50,6 +51,18 @@ v2 : la partie ressort devient s03b (oscillation masse + x(t) reliés, pourquoi 
 | s05 | perles → corde, ℒ = ρ/2 ψ̇² − 𝒯/2 ψ'², équation d'onde, 𝒯 et 4𝒯 (vitesse ×2) ; S = ∫d⁴x ℒ, E–L covariant, ℒ = ½(∂φ)² − ½m²φ² → (∂² + m²)φ = 0 | paquet exact |
 | s06 | e^{iS/ħ} : flèches bout à bout (spirale de Cornu, S(ε) = S0 + π²ε²/4τ), ħ 0.15 → 0.02 ; lumière : phase stationnaire = Fermat ; bilan | |
 Validation : `python3 qft/prototypes/ep01_validate.py` → TOUT OK.
+
+## Épisode 02 — « The harmonic oscillator » (brouillon 480p, 9 min 24, QC propre) — EN ATTENTE DE RETOURS
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | première quantification (particules → ondes), deuxième (ondes → particules : photons, phonons) ; la masse au bout d'un ressort | |
+| s01 | Schrödinger, puits parabolique, niveaux (n + ½)ħω avec ψ_n exactes, espacement ħω, énergie de point zéro ; (ψ0 + ψ1)/√2 ballotte, <x> = cos ωt/√2 | ψ_n (récurrence de Hermite), H en différences finies |
+| s02 | factoriser H, [x, p] = iħ, a et a†, [a, a†] = 1, H = ħω(a†a + ½) ; a† appliqué pour de vrai : a†ψ0 = ψ1, a†ψ1 = √2ψ2 ; aψ0 = 0 (les deux morceaux s'annulent) | opérateurs numériques |
+| s03 | n̂ = a†a, n ≥ 0, montée √(n+1), descente √n, bille sur l'échelle, a|0⟩ = 0, |n⟩ = (a†)ⁿ/√n! |0⟩ ; création / annihilation | |
+| s04 | 4 oscillateurs indépendants (ω différents, amplitude ∝ √(n + ½)), [a_k, a_q†] = δ_kq, H = Σ ħω_k(…), ket |1,1,3,2⟩, nombres d'occupation | |
+| s05 | chaîne de 12 atomes (anneau) : mouvement désordonné, modes propres, dispersion ω_k = 2√(K/m)|sin(ka/2)|, amplitudes de modes indépendantes, H = Σ ħω_k(a_k†a_k + ½), phonons | modes = intégration directe (4.5e-7) |
+| s06 | image oscillateur ⇔ image particules ; bilan | |
+Validation : `python3 qft/prototypes/ep02_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
