@@ -49,7 +49,7 @@ class Formula(Narrated):
         self.play(rec.animate.move_to(2.8 * UP), run_time=0.8)
 
         # ---- règles
-        r1 = MathTex(r"\gamma_1^2 = \gamma_2^2 = \mathbb 1", font_size=FS, color=GOLD)
+        r1 = MathTex(r"\gamma_1^2 = \gamma_2^2 = \mathbf 1", font_size=FS, color=GOLD)
         r2 = MathTex(r"\gamma_1\gamma_2 = \begin{pmatrix}0&1\\-1&0\end{pmatrix} = -\,\gamma_2\gamma_1", font_size=FS, color=GOLD)
         rules = VGroup(r1, r2).arrange(DOWN, buff=0.4).move_to(1.2 * UP)
         self.say("What is special about these two matrices? Two things. Each one squares to the identity.", Write(r1))
@@ -61,7 +61,7 @@ class Formula(Narrated):
         self.say("Combine the matrices with the components of a vector, and square.", Write(p[0]))
         self.say("The squares give x one squared plus x two squared, because each gamma squares to one.", Write(p[1]))
         self.say("And the cross terms cancel exactly, because the matrices anticommute.", Write(p[2]))
-        res = MathTex(r"(x_1\gamma_1 + x_2\gamma_2)^2 = (x_1^2 + x_2^2)\,\mathbb 1", font_size=46, color=VEC).move_to(2.1 * DOWN)
+        res = MathTex(r"(x_1\gamma_1 + x_2\gamma_2)^2 = (x_1^2 + x_2^2)\,\mathbf 1", font_size=46, color=VEC).move_to(2.1 * DOWN)
         rr = SurroundingRectangle(res, color=VEC, buff=0.18)
         self.say("What is left is Pythagoras: the length of the vector, squared.", Write(res), Create(rr))
         cap = Tex(r"$x_1\gamma_1 + x_2\gamma_2$ is a square root of $x_1^2 + x_2^2$", font_size=34, color=MUTED).move_to(3.1 * DOWN)
@@ -69,7 +69,7 @@ class Formula(Narrated):
                  "Clifford's rules are exactly what makes this work.", FadeIn(cap))
         self.clear(rec, rules, p, res, rr, cap, hold=0.6)
         recipe = VGroup(Tex(r"The recipe, in any dimension $n$", font_size=42, color=FG),
-                        Tex(r"1. find $n$ matrices with $\gamma_\mu^2 = \mathbb 1$ and $\gamma_\mu\gamma_\nu = -\gamma_\nu\gamma_\mu$",
+                        Tex(r"1. find $n$ matrices with $\gamma_\mu^2 = \mathbf 1$ and $\gamma_\mu\gamma_\nu = -\gamma_\nu\gamma_\mu$",
                             font_size=36, color=GOLD),
                         Tex(r"2. a spinor $\psi$ is a column the matrices act on", font_size=36, color=SPIN),
                         Tex(r"3. its vector is $x_\mu = \psi^\dagger\gamma_\mu\psi$", font_size=36, color=VEC)

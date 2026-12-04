@@ -60,7 +60,7 @@ class Clifford(Narrated):
 
         # ---- dimension 2^n
         top = Tex(r"a basis of $\mathrm{Cl}_{3,0}$: each generator is in, or out", font_size=34).move_to(2.6 * UP)
-        rows = VGroup(MathTex(r"\mathbb 1", font_size=40),
+        rows = VGroup(MathTex(r"\mathbf 1", font_size=40),
                       MathTex(r"e_1,\quad e_2,\quad e_3", font_size=40),
                       MathTex(r"e_1e_2,\quad e_1e_3,\quad e_2e_3", font_size=40),
                       MathTex(r"e_1e_2e_3", font_size=40)).arrange(DOWN, buff=0.35).move_to(0.3 * UP)

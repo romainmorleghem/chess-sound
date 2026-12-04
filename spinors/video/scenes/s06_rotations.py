@@ -6,6 +6,15 @@ from manim import (FadeIn, FadeOut, Write, Create, SurroundingRectangle, ValueTr
                    DecimalMatrix, Matrix, DecimalNumber, Indicate)
 
 
+def brackets(g, color, pad=0.18, hook=0.15):
+    """Crochets [ ] autour d'un groupe."""
+    from manim import VMobject as _V
+    l, r, b, t = g.get_left()[0] - pad, g.get_right()[0] + pad, g.get_bottom()[1] - pad, g.get_top()[1] + pad
+    L = _V(stroke_color=color, stroke_width=3).set_points_as_corners([[l + hook, t, 0], [l, t, 0], [l, b, 0], [l + hook, b, 0]])
+    R = _V(stroke_color=color, stroke_width=3).set_points_as_corners([[r - hook, t, 0], [r, t, 0], [r, b, 0], [r - hook, b, 0]])
+    return VGroup(L, R)
+
+
 class Rotations(Narrated):
     def construct(self):
         self.chapter("6 · How spinors turn")
@@ -51,28 +60,28 @@ class Rotations(Narrated):
             e.add_updater(lambda m, fn=fn: m.set_value(fn(th.get_value()) + 0.0))
         lv = MathTex(r"R^{\text{vec}}(\theta) =", font_size=36, color=VEC)
         gv = VGroup(lv, M).arrange(RIGHT, buff=0.25).move_to(3.4 * LEFT + 0.6 * DOWN)
-        S = Matrix([["a", "0"], ["0", "b"]], h_buff=1.5, v_buff=1.35, element_to_mobject_config=dict(font_size=30))
-        S.get_brackets().set_color(SPIN)
-        S.get_entries()[1].set_color(MUTED); S.get_entries()[2].set_color(MUTED)
+        da = Dial(ORIGIN, R=0.45, color=SPIN)
+        db = Dial(1.35 * RIGHT + 1.25 * DOWN, R=0.45, color=SPIN)
+        z1 = MathTex("0", font_size=30, color=MUTED).move_to(1.35 * RIGHT)
+        z2 = MathTex("0", font_size=30, color=MUTED).move_to(1.25 * DOWN)
+        core = VGroup(da, db, z1, z2)
+        br = brackets(core, SPIN)
         ls = MathTex(r"R^{\text{spin}}(\theta) =", font_size=36, color=SPIN)
-        gs = VGroup(ls, S).arrange(RIGHT, buff=0.25).move_to(3.3 * RIGHT + 0.6 * DOWN)
-        da = Dial(S.get_entries()[0].get_center(), R=0.5, color=SPIN)
-        db = Dial(S.get_entries()[3].get_center(), R=0.5, color=SPIN)
-        S.get_entries()[0].set_opacity(0); S.get_entries()[3].set_opacity(0)
+        gs = VGroup(ls, VGroup(br, core)).arrange(RIGHT, buff=0.3).move_to(3.3 * RIGHT + 0.6 * DOWN)
         da.add_updater(lambda m: m.set(np.exp(-0.5j * th.get_value())))
         db.add_updater(lambda m: m.set(np.exp(0.5j * th.get_value())))
-        ph = VGroup(MathTex(r"e^{-i\theta/2}", font_size=26, color=SPIN).next_to(S, DOWN, buff=0.25).align_to(da, LEFT),
-                    MathTex(r"e^{+i\theta/2}", font_size=26, color=SPIN).next_to(S, DOWN, buff=0.25).align_to(db, RIGHT))
+        ph = VGroup(MathTex(r"e^{-i\theta/2}", font_size=26, color=SPIN).next_to(da, LEFT, buff=0.12).shift(0.45 * UP),
+                    MathTex(r"e^{+i\theta/2}", font_size=26, color=SPIN).next_to(br, RIGHT, buff=0.12).align_to(db, DOWN))
         ang = always_redraw(lambda: MathTex(rf"\theta = {np.degrees(th.get_value()):.0f}^\circ", font_size=40
                                             ).move_to(2.6 * DOWN))
         self.say("On the left, the rotation matrix for vectors: cosines and sines. On the right, the one for spinors: "
-                 "two phases, drawn as dials.", FadeIn(gv), FadeIn(gs), FadeIn(da), FadeIn(db), FadeIn(ph), FadeIn(ang),
+                 "two phases, drawn as dials.", FadeIn(gv), FadeIn(gs), FadeIn(ph), FadeIn(ang),
                  run_time=2.0)
         d = self.voice("Let theta grow. The vector matrix goes through its cosines and sines; the spinor phases turn at "
                        "half the speed.")
         self.play(th.animate.set_value(2 * np.pi), run_time=d + 2.5, rate_func=linear)
-        res = VGroup(MathTex(r"R^{\text{vec}}(2\pi) = \mathbb 1", font_size=38, color=VEC),
-                     MathTex(r"R^{\text{spin}}(2\pi) = -\mathbb 1", font_size=38, color=SPIN)).arrange(RIGHT, buff=1.5
+        res = VGroup(MathTex(r"R^{\text{vec}}(2\pi) = \mathbf 1", font_size=38, color=VEC),
+                     MathTex(r"R^{\text{spin}}(2\pi) = -\mathbf 1", font_size=38, color=SPIN)).arrange(RIGHT, buff=1.5
                                                                                                          ).move_to(3.35 * DOWN)
         self.say("Three hundred and sixty degrees. The vector matrix is the identity. The spinor matrix is minus the "
                  "identity.", FadeIn(res))
@@ -82,10 +91,10 @@ class Rotations(Narrated):
             m.clear_updaters()
         self.remove(ang)
         self.play(FadeOut(VGroup(e1, e2)), run_time=0.6)
-        why = MathTex(r"-\tfrac14[\gamma_1, \gamma_2] = -\tfrac12\,\gamma_1\gamma_2", r"\qquad", r"(\gamma_1\gamma_2)^2 = -\mathbb 1",
+        why = MathTex(r"-\tfrac14[\gamma_1, \gamma_2] = -\tfrac12\,\gamma_1\gamma_2", r"\qquad", r"(\gamma_1\gamma_2)^2 = -\mathbf 1",
                       font_size=38, color=GOLD).move_to(2.7 * UP)
         self.say("Where does the half come from? From the quarter. The commutator of gamma one and gamma two is twice "
                  "their product, and that product squares to minus one: it behaves like i. So the spin generator is half "
                  "of an i, and the spinor turns at half the angle.", Write(why), run_time=2.5)
-        self.clear(gv, gs, da, db, ph, res, why, self.chapter_tag, hold=0.4)
+        self.clear(gv, gs, ph, res, why, self.chapter_tag, hold=0.4)
         self.chapter_tag = None

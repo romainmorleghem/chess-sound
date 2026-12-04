@@ -40,21 +40,21 @@ class Bott(Narrated):
         self.say("And look at dimension eight. Both columns give sixteen by sixteen real matrices: the same as dimension "
                  "zero, just bigger.", Create(top), Create(bot))
         bott = MathTex(r"\mathrm{Cl}_{p+8,\,q} \simeq \mathrm{Cl}_{p,q}\otimes M_{16}(\mathbb R)", font_size=36, color=GOLD
-                       ).move_to(3.6 * RIGHT + 0.6 * DOWN)
+                       ).move_to(3.6 * RIGHT + 1.6 * DOWN)
         self.say("From there, everything repeats with period eight. This is Bott periodicity, one of the deepest "
                  "patterns in mathematics, hiding in a table of matrices.", FadeIn(bott))
         self.play(FadeOut(rules), run_time=0.5)
 
         # horloge de Bott
-        Cc, Rc = 3.6 * RIGHT + 1.6 * UP, 1.25
+        Cc, Rc = 3.6 * RIGHT + 1.45 * UP, 1.45
         ring = Circle(radius=Rc, color=MUTED, stroke_width=2).move_to(Cc)
         hours = VGroup()
         for k in range(8):
             a = np.pi / 2 - 2 * np.pi * k / 8
             p = Cc + Rc * np.array([np.cos(a), np.sin(a), 0])
             hours.add(VGroup(Dot(p, radius=0.05, color=MUTED),
-                             MathTex(FIELD[k], font_size=26, color=SPIN).move_to(Cc + (Rc + 0.38) * np.array([np.cos(a), np.sin(a), 0]))))
-        clab = Tex(r"$(p - q) \bmod 8$", font_size=24, color=MUTED).move_to(Cc)
+                             MathTex(FIELD[k], font_size=32, color=SPIN).move_to(Cc + (Rc + 0.38) * np.array([np.cos(a), np.sin(a), 0]))))
+        clab = Tex(r"$(p - q) \bmod 8$", font_size=28, color=MUTED).move_to(Cc)
         self.say("The kind of numbers involved, real, complex or quaternion, depends only on p minus q, modulo eight. "
                  "A clock with eight hours.", Create(ring), FadeIn(hours, lag_ratio=0.2), FadeIn(clab), run_time=2.5)
         self.clear(hdr, table, top, bot, bott, ring, hours, clab, hold=0.6)

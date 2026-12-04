@@ -62,6 +62,7 @@ class Plane(Narrated):
 
         th = ValueTracker(0.35)
         r0 = 1.0
+        self.play(v.animate.become(arrow(O, P(np.cos(0.35), np.sin(0.35)), VEC)), run_time=1.0)
         v.add_updater(lambda m: m.become(arrow(O, P(*(r0 * np.array([np.cos(th.get_value()), np.sin(th.get_value())]))), VEC)))
         psi = always_redraw(lambda: arrow(O, P(np.cos(th.get_value() / 2), np.sin(th.get_value() / 2)), SPIN))
         self.play(FadeIn(psi), run_time=0.8)

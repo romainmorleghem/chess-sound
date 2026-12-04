@@ -37,11 +37,11 @@ class Space(Narrated):
         self.say("In space there are three directions, so we need three matrices that square to one and all "
                  "anticommute.", FadeIn(t1))
         c3 = MathTex(r"\gamma_1\gamma_2 = \begin{pmatrix}0&1\\-1&0\end{pmatrix}", r"\quad\text{anticommutes with both, but}\quad",
-                     r"(\gamma_1\gamma_2)^2 = -\mathbb 1", font_size=36).move_to(1.3 * UP)
+                     r"(\gamma_1\gamma_2)^2 = -\mathbf 1", font_size=36).move_to(1.3 * UP)
         c3[2].set_color(RED)
         self.say("With real two by two matrices, there is an obvious candidate for the third one: the product gamma one "
                  "gamma two. It does anticommute with both. But its square is minus one, not one.", FadeIn(c3), run_time=2.5)
-        fix = Tex(r"multiply by $i$: \ $(i\,\gamma_1\gamma_2)^2 = +\mathbb 1$", font_size=36, color=GREEN).move_to(0.2 * UP)
+        fix = Tex(r"multiply by $i$: \ $(i\,\gamma_1\gamma_2)^2 = +\mathbf 1$", font_size=36, color=GREEN).move_to(0.2 * UP)
         self.say("A square of minus one? Multiply by i. We need complex numbers.", FadeIn(fix))
         pauli = MathTex(r"\sigma_1 = \begin{pmatrix}0&1\\1&0\end{pmatrix}", r"\quad",
                         r"\sigma_2 = \begin{pmatrix}0&-i\\i&0\end{pmatrix}", r"\quad",
@@ -85,12 +85,13 @@ class Space(Narrated):
         d1 = Dial(2.0 * RIGHT + 0.3 * UP, R=1.15, color=SPIN, label=r"\psi_1")
         d2 = Dial(5.0 * RIGHT + 0.3 * UP, R=1.15, color=SPIN, label=r"\psi_2")
         c0, s0 = np.cos(beta / 2), np.sin(beta / 2)
-        d1.set(c0 + 0j).add_updater(lambda m: m.set(c0 * np.exp(-0.5j * th.get_value())))
-        d2.set(s0 + 0j).add_updater(lambda m: m.set(s0 * np.exp(0.5j * th.get_value())))
+        d1.set(c0 + 0j)
+        d2.set(s0 + 0j)
         self.say("Let us draw it. On the left, the vector, in three dimensions. On the right, the spinor: two complex "
                  "numbers, so two little dials.", Create(sph), FadeIn(eq), Create(zax), FadeIn(zl), Create(xa),
                  FadeIn(d1), FadeIn(d2), run_time=2.5)
-        self.add(d1, d2)
+        d1.add_updater(lambda m: m.set(c0 * np.exp(-0.5j * th.get_value())))
+        d2.add_updater(lambda m: m.set(s0 * np.exp(0.5j * th.get_value())))
         rot = MathTex(r"\psi_1 \to e^{-i\theta/2}\psi_1", r"\qquad", r"\psi_2 \to e^{+i\theta/2}\psi_2", font_size=34,
                       color=SPIN).move_to(3.5 * RIGHT + 2.5 * UP)
         self.say("Turn the first dial backwards by half an angle theta, and the second one forwards by the same amount.",

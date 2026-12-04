@@ -159,9 +159,9 @@ class Dial(VGroup):
             self.add(self.lab)
 
     def tip(self, z):
-        return self.c + self.R * np.array([z.real, z.imag, 0.0])
+        return self.ring.get_center() + self.R * np.array([z.real, z.imag, 0.0])
 
     def set(self, z):
-        new = arrow(self.c, self.tip(z), self.col)
+        new = arrow(self.ring.get_center(), self.tip(z), self.col)
         self.hand.become(new)
         return self
