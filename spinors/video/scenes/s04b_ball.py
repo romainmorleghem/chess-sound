@@ -5,7 +5,7 @@ Deux tours = 1er tour (vert) + 2e tour (or), chacun avec son saut. On incline l'
 inversée : il défait alors le 2e (aller-retour). On raccourcit l'aller-retour : sous le demi-tour, les deux sauts
 disparaissent ENSEMBLE, la boucle se réduit au centre. Leçon : les sauts vont par paires → un tour reste coincé.
 Géométrie : ballgeo.py ; vérifications (déformations, relevé spinoriel ±1, parité des sauts) : validate.py §s04b."""
-from sc import (Narrated3D, np, VGroup, Tex, MathTex, FG, MUTED, VEC, SPIN, RED, GREEN, GOLD, TEAL, UP, DOWN, LEFT,
+from sc import (Narrated3D, np, VGroup, Tex, MathTex, FG, MUTED, VEC, SPIN, RED, GREEN, GOLD, TEAL, BLUE, UP, DOWN, LEFT,
                 RIGHT, ORIGIN, VMobject, ManimColor)
 from manim import FadeIn, FadeOut, Create, ValueTracker, always_redraw, linear, smooth, Sphere, Dot3D, Cube, DEGREES
 import ballgeo as bg
