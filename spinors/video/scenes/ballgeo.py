@@ -16,7 +16,7 @@ from scipy.spatial.transform import Rotation
 
 PI = np.pi
 Z = np.array([0.0, 0.0, 1.0])
-AL = 0.7                                         # azimut du méridien le long duquel on incline l'axe
+AL = 0.14                                        # azimut du méridien d'inclinaison (dans le plan de l'écran, caméra θ = −82°)
 
 
 def surf_dir(theta, az):
