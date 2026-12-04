@@ -1,13 +1,13 @@
 # YouTube — The Square Root of a Vector
 
-## Title (proposals, recommended first)
+## Title (chosen: 1)
 1. Can You Take the Square Root of a Vector?
 2. Is It Possible to Take the Square Root of a Vector?
 3. The Square Root of a Vector: what spinors really are
 4. You Can Take the Square Root of a Vector, but Never the Cube Root
 5. Turn It Once, It Comes Back Negative: the Square Root of a Vector
 
-(The thumbnail shows √(a 3D vector) = ???, nothing else, and the words "Square root of a vector", which fits with every title.)
+(The thumbnail shows √(a 3D vector) = ??? and the words "Can You Take the Square Root of a Vector?".)
 
 ## Thumbnail
 `spinors/video/thumbnail.png` (1280×720). Source: `spinors/video/scenes/thumb.py`

@@ -1,5 +1,5 @@
 """Miniature YouTube 1280×720 : cd spinors/video/scenes && manim -s -r 1280,720 thumb.py Thumbnail
-Épurée : √( vecteur 3D ) = ???, et « SQUARE ROOT OF A VECTOR » en bas."""
+Épurée : √( vecteur 3D ) = ???, et « Can You Take the Square Root of a Vector? » en bas."""
 from sc import np, VGroup, MathTex, FG, MUTED, VEC, UP, DOWN, LEFT, RIGHT
 from manim import ThreeDScene, Text, BOLD, Arrow3D, DEGREES
 
@@ -15,7 +15,7 @@ def screen(p):
 class Thumbnail(ThreeDScene):
     def construct(self):
         self.set_camera_orientation(phi=PHI, theta=THETA)
-        rad = MathTex(r"\sqrt{\rule{0pt}{1.55em}\hspace{2.3em}}", color=FG).scale(3.55).move_to(2.25 * LEFT + 0.7 * UP)
+        rad = MathTex(r"\sqrt{\rule{0pt}{1.55em}\hspace{2.3em}}", color=FG).scale(3.55).move_to(2.25 * LEFT + 1.35 * UP)
         inside = rad.get_center() + (0.16 * rad.width - 0.14) * RIGHT + 0.01 * DOWN     # centre de l'intérieur du radical
 
         # le vecteur seul : mis à l'échelle, sa boîte à l'écran centrée sur `inside`
@@ -29,6 +29,7 @@ class Thumbnail(ThreeDScene):
         self.add(v)
 
         eq = MathTex(r"=\;???", color=FG).scale(3.6).next_to(rad, RIGHT, buff=0.6).shift(0.25 * DOWN)
-        t = Text("SQUARE ROOT OF A VECTOR", font="DejaVu Sans", weight=BOLD, font_size=80, color=VEC)
-        t.scale_to_fit_width(12.0).move_to(2.85 * DOWN)
+        t = VGroup(*[Text(line, font="DejaVu Sans", weight=BOLD, font_size=80, color=VEC)
+                     for line in ("Can You Take the", "Square Root of a Vector?")]).arrange(DOWN, buff=0.28)
+        t.scale_to_fit_width(10.6).move_to(2.4 * DOWN)
         self.add_fixed_in_frame_mobjects(rad, eq, t)
