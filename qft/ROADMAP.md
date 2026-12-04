@@ -52,15 +52,16 @@ v2 : la partie ressort devient s03b (oscillation masse + x(t) reliés, pourquoi 
 | s06 | e^{iS/ħ} : flèches bout à bout (spirale de Cornu, S(ε) = S0 + π²ε²/4τ), ħ 0.15 → 0.02 ; lumière : phase stationnaire = Fermat ; bilan | |
 Validation : `python3 qft/prototypes/ep01_validate.py` → TOUT OK.
 
-## Épisode 02 — « The harmonic oscillator » (brouillon 480p, 9 min 24, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 02 — « The harmonic oscillator » (brouillon 480p v2, 7 min 42, QC propre) — EN ATTENTE DE RETOURS
+v2 : séquence phonons (s05) retirée à la demande (code conservé hors SEQUENCE) ; plus aucune mention des phonons.
 | Séq | Contenu | Démo exacte |
 |---|---|---|
-| s00 | première quantification (particules → ondes), deuxième (ondes → particules : photons, phonons) ; la masse au bout d'un ressort | |
+| s00 | première quantification (particules → ondes), deuxième (ondes → particules : photons) ; la masse au bout d'un ressort | |
 | s01 | Schrödinger, puits parabolique, niveaux (n + ½)ħω avec ψ_n exactes, espacement ħω, énergie de point zéro ; (ψ0 + ψ1)/√2 ballotte, <x> = cos ωt/√2 | ψ_n (récurrence de Hermite), H en différences finies |
 | s02 | factoriser H, [x, p] = iħ, a et a†, [a, a†] = 1, H = ħω(a†a + ½) ; a† appliqué pour de vrai : a†ψ0 = ψ1, a†ψ1 = √2ψ2 ; aψ0 = 0 (les deux morceaux s'annulent) | opérateurs numériques |
 | s03 | n̂ = a†a, n ≥ 0, montée √(n+1), descente √n, bille sur l'échelle, a|0⟩ = 0, |n⟩ = (a†)ⁿ/√n! |0⟩ ; création / annihilation | |
 | s04 | 4 oscillateurs indépendants (ω différents, amplitude ∝ √(n + ½)), [a_k, a_q†] = δ_kq, H = Σ ħω_k(…), ket |1,1,3,2⟩, nombres d'occupation | |
-| s05 | chaîne de 12 atomes (anneau) : mouvement désordonné, modes propres, dispersion ω_k = 2√(K/m)|sin(ka/2)|, amplitudes de modes indépendantes, H = Σ ħω_k(a_k†a_k + ½), phonons | modes = intégration directe (4.5e-7) |
+| ~~s05~~ (retirée) | chaîne de 12 atomes (anneau) : mouvement désordonné, modes propres, dispersion ω_k = 2√(K/m)|sin(ka/2)|, amplitudes de modes indépendantes, H = Σ ħω_k(a_k†a_k + ½), phonons | modes = intégration directe (4.5e-7) |
 | s06 | image oscillateur ⇔ image particules ; bilan | |
 Validation : `python3 qft/prototypes/ep02_validate.py` → TOUT OK.
 

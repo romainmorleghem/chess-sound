@@ -42,9 +42,8 @@ class Hook(Narrated):
         lumps = VGroup(*[Rectangle(width=0.55, height=0.32, stroke_width=0, fill_color=GOLD, fill_opacity=0.85)
                          .move_to([R - 1.8 + 0.72 * i, -1.0, 0]) for i in range(6)])
         e2 = eq(r"E = n\,\hbar\omega", size=36).move_to([R, -1.75, 0])
-        self.say("It also taught us the reverse. Things we thought were waves, like light, or the vibrations of a "
-                 "crystal, come in lumps that behave like particles: photons, and phonons. That is second "
-                 "quantization.", FadeIn(boxes[1]), FadeIn(t2), Create(wave),
+        self.say("It also taught us the reverse. Things we thought were waves, like light, come in lumps that "
+                 "behave like particles: photons. That is second quantization.", FadeIn(boxes[1]), FadeIn(t2), Create(wave),
                  LaggedStart(*[FadeIn(l, shift=0.2 * DOWN) for l in lumps], lag_ratio=0.15), FadeIn(e2), run_time=3.0)
         self.add(T)
         self.say("Quantum field theory is where the two ideas meet: behind both waves and particles there is a single "
