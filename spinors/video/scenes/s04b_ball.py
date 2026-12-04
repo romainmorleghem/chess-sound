@@ -38,7 +38,7 @@ def dot(p, color, r=0.1):
 
 def cube(rotvec):
     c = Cube(side_length=1.35, fill_opacity=0.95, stroke_width=1, stroke_color=ManimColor("#0E1116"))
-    cols = [GOLD, RED, TEAL, ManimColor("#8E2F1A"), ManimColor("#1F6E63"), ManimColor("#8A6418")]   # +z +x +y −x −y −z
+    cols = [GOLD, RED, TEAL, ManimColor("#3F7FC8"), ManimColor("#6CCB8B"), ManimColor("#C792EA")]   # +z +x +y −x −y −z
     for f, col in zip(c, cols):
         f.set_fill(col, 0.95)
     c.apply_matrix(bg.matrix(rotvec))
@@ -59,7 +59,7 @@ def loop_mob(fn, tmax=1.0, color=lambda t: VEC, offs=lambda t: np.zeros(3), n=22
                 g.add(curve([P[k] + offs(ts[k]) for k in idx], cols[idx[0]]))
             for k in (idx[0], idx[-1]):
                 if np.linalg.norm(P[k]) > PI - 0.06:
-                    g.add(dot(P[k] / np.linalg.norm(P[k]) * PI, cols[k], 0.12))
+                    g.add(dot(P[k] / np.linalg.norm(P[k]) * PI + offs(ts[k]), cols[k], 0.12))
             run = [i]
         else:
             run.append(i)
@@ -187,7 +187,7 @@ class Ball(Narrated3D):
         d = self.voice("It is still two full turns: first one about a tilted axis, then one about the vertical axis. The "
                        "green part of the loop simply swings over.")
         self.play(s.animate(rate_func=smooth).set_value(0.5), tau.animate(rate_func=linear).set_value(3.0),
-                  run_time=max(d + 1.0, 11.0))
+                  run_time=max(d + 1.0, 12.0))
         d = self.voice("Keep tilting, all the way, until the axis of the first turn points straight down.")
         self.play(s.animate(rate_func=smooth).set_value(1.0), tau.animate(rate_func=linear).set_value(5.0),
                   run_time=max(d + 1.0, 9.0))
@@ -204,22 +204,32 @@ class Ball(Narrated3D):
         l3 = always_redraw(lambda: loop_mob(lambda t: bg.back_forth(A.get_value(), t), 1.0, col2, off2))
         self.add(l3)
         self.play(FadeOut(t1), run_time=0.4)
-        t3 = self.txt(r"go back a little less\dots", -2.3)
-        d = self.voice("And a movement that goes and comes back can simply be made smaller: turn back a little less, and "
-                       "come back a little less.")
-        self.play(FadeIn(t3), A.animate(rate_func=linear).set_value(1.25 * PI), tau.animate(rate_func=linear).set_value(8.0),
+        turn = always_redraw(lambda: dot(bg.ball(bg.back_forth(A.get_value(), 0.5)), BLUE, 0.1))
+        self.add(turn)
+        t3 = self.txt(r"turning point (blue): move it up", -2.3)
+        d = self.voice("Follow the white point. Down in green, out through the bottom, back in at the top, down to the "
+                       "blue point. There it turns around, and comes back up in gold: out through the top, back in at the "
+                       "bottom, and home.")
+        self.play(FadeIn(turn), FadeIn(t3), tau.animate(rate_func=linear).set_value(9.0), run_time=max(d + 0.5, 12.0))
+        d = self.voice("A movement that goes and comes back can simply be made smaller. Move the turning point up: turn "
+                       "back a little less, and come back a little less.")
+        self.play(A.animate(rate_func=smooth).set_value(1.08 * PI), tau.animate(rate_func=linear).set_value(11.0),
                   run_time=max(d + 0.5, 8.0))
-        d = self.voice("Watch the jumps. As soon as we no longer reach a half turn, there is nothing to jump over: the "
-                       "green jump and the gold jump vanish together.")
-        self.play(A.animate(rate_func=linear).set_value(0.75 * PI), tau.animate(rate_func=linear).set_value(10.0),
-                  run_time=max(d + 0.5, 7.0))
-        d = self.voice("The rest is easy: the loop shrinks to the centre, and the cube stays still. Two turns have been "
-                       "undone.")
-        self.play(A.animate(rate_func=smooth).set_value(0.0), tau.animate(rate_func=linear).set_value(12.0),
-                  run_time=max(d + 0.5, 6.0))
+        t4 = self.txt(r"out and straight back in: the two jumps cancel", -2.85, VEC, 28)
+        self.play(FadeOut(t2), run_time=0.3)
+        d = self.voice("Now the turning point is right at the top. Look at the jumps: the point goes out through the "
+                       "bottom and comes in at the top, in green, turns around at once, and jumps straight back to the "
+                       "bottom, in gold. A jump, then the same jump backwards: they cancel each other.")
+        self.play(FadeIn(t4), A.animate(rate_func=smooth).set_value(1.0 * PI), tau.animate(rate_func=linear).set_value(13.0),
+                  run_time=max(d + 0.5, 9.0))
+        d = self.voice("So both jumps disappear together, as a pair. What is left never reaches the surface: it shrinks to "
+                       "the centre, and the cube stays still. Two turns have been undone.")
+        self.play(A.animate(rate_func=smooth).set_value(0.0), tau.animate(rate_func=linear).set_value(16.0),
+                  run_time=max(d + 0.5, 8.0))
+        self.remove(turn)
         tau.clear_updaters()
         self.rv = np.zeros(3)
-        self.play(FadeOut(VGroup(l3, lab, t2, t3)), run_time=0.6)
+        self.play(FadeOut(VGroup(l3, lab, t3, t4)), run_time=0.6)
         self.remove(l3, tau)
 
         # ---- la leçon : les sauts vont par paires
