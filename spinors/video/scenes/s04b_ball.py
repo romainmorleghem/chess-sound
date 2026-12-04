@@ -1,49 +1,38 @@
-"""s04b · Pourquoi seulement la racine carrée (2/2), en 3D : la boule des rotations (axe × angle, rayon π), points opposés
-du bord identifiés ; un cube coloré montre la rotation correspondant au point courant. Boucle « 1 tour » (diamètre avec un
-saut) : la paire de sauts erre sur la sphère, toujours opposée, jamais réunie. Boucle « 2 tours » : la paire verte glisse
-le long d'un méridien jusqu'à la paire dorée, les sauts s'annulent, la boucle se rétracte. validate.py §s04."""
-from scipy.spatial.transform import Rotation as _Rot
-from sc import (Narrated3D, np, VGroup, Tex, MathTex, FG, MUTED, VEC, SPIN, RED, GREEN, GOLD, TEAL, BLUE, UP, DOWN,
-                LEFT, RIGHT, ORIGIN, VMobject, ManimColor)
-from manim import (FadeIn, FadeOut, Create, ValueTracker, always_redraw, linear, smooth, Sphere, Dot3D, Cube,
-                   DEGREES, Flash)
+"""s04b · Pourquoi seulement la racine carrée (2/2), en 3D. La boule des rotations (axe × angle, rayon π, points opposés
+du bord recollés) ; un curseur blanc dans la boule et, à droite, le cube qui subit CETTE rotation, en continu.
+Un tour : la boucle a un saut ; on la déforme (la paire de sauts erre), elle ne se défait jamais.
+Deux tours = 1er tour (vert) + 2e tour (or), chacun avec son saut. On incline l'axe du 1er tour jusqu'à la verticale
+inversée : il défait alors le 2e (aller-retour). On raccourcit l'aller-retour : sous le demi-tour, les deux sauts
+disparaissent ENSEMBLE, la boucle se réduit au centre. Leçon : les sauts vont par paires → un tour reste coincé.
+Géométrie : ballgeo.py ; vérifications (déformations, relevé spinoriel ±1, parité des sauts) : validate.py §s04b."""
+from sc import (Narrated3D, np, VGroup, Tex, MathTex, FG, MUTED, VEC, SPIN, RED, GREEN, GOLD, TEAL, UP, DOWN, LEFT,
+                RIGHT, ORIGIN, VMobject, ManimColor)
+from manim import FadeIn, FadeOut, Create, ValueTracker, always_redraw, linear, smooth, Sphere, Dot3D, Cube, DEGREES
+import ballgeo as bg
 
 PI = np.pi
 C = np.array([-2.6, 0.0, 0.0])          # centre de la boule (coordonnées de la scène)
-RB = 2.35                                 # rayon à l'écran
+RB = 2.35
 K = RB / PI
 Q = np.array([3.7, 0.0, 1.0])            # position du cube
-ZH = np.array([0.0, 0.0, 1.0])
+NM = np.array([-np.sin(bg.AL), np.cos(bg.AL), 0.0])     # normale au méridien d'inclinaison (sert à écarter vert / or)
+DELTA = 0.13
+TX = 3.7                                   # colonne des textes (à droite, sous le cube)
 
 
 def to(p):
     return C + K * np.asarray(p, float)
 
 
-def surf(theta, az):
-    """Point de la sphère de rayon π (angle polaire theta, azimut az), en coordonnées de la boule."""
-    return PI * np.array([np.sin(theta) * np.cos(az), np.sin(theta) * np.sin(az), np.cos(theta)])
-
-
-def bez(a, b, bend, n=50):
-    """Arc quadratique de a à b (coordonnées de la boule), renflé de bend × |b − a|."""
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    ctrl = (a + b) / 2 + np.asarray(bend, float) * np.linalg.norm(b - a)
-    t = np.linspace(0, 1, n)[:, None]
-    return (1 - t) ** 2 * a + 2 * t * (1 - t) * ctrl + t ** 2 * b
-
-
 def curve(pts, color, width=6, opacity=1.0):
     pts = np.array([to(p) for p in pts])
     m = VMobject(stroke_color=color, stroke_width=width, stroke_opacity=opacity)
-    if np.ptp(pts, axis=0).max() < 1e-3:
-        m.set_points_as_corners([pts[0], pts[0] + 1e-4 * RIGHT]).set_stroke(opacity=0)
-    else:
-        m.set_points_smoothly(pts)
-    return m
+    if len(pts) < 2 or np.ptp(pts, axis=0).max() < 1e-3:
+        return m.set_points_as_corners([pts[0], pts[0] + 1e-4 * RIGHT]).set_stroke(opacity=0)
+    return m.set_points_smoothly(pts)
 
 
-def dot(p, color, r=0.09):
+def dot(p, color, r=0.1):
     return Dot3D(to(p), radius=r, color=color, resolution=(8, 8))
 
 
@@ -52,202 +41,200 @@ def cube(rotvec):
     cols = [GOLD, RED, TEAL, ManimColor("#8E2F1A"), ManimColor("#1F6E63"), ManimColor("#8A6418")]   # +z +x +y −x −y −z
     for f, col in zip(c, cols):
         f.set_fill(col, 0.95)
-    c.apply_matrix(_Rot.from_rotvec(np.asarray(rotvec, float)).as_matrix())
+    c.apply_matrix(bg.matrix(rotvec))
     return c.shift(Q)
 
 
-def wrap_z(a):
-    """Rotation d'angle a autour de z → point de la boule (angle ramené dans (−π, π])."""
-    w = (a + PI) % (2 * PI) - PI
-    if abs(w + PI) < 1e-9:
-        w = PI
-    return w * ZH
+def loop_mob(fn, tmax=1.0, color=lambda t: VEC, offs=lambda t: np.zeros(3), n=220):
+    """Boucle τ ∈ [0, tmax] dessinée dans la boule : coupée à chaque saut (bord) et à chaque changement de couleur ;
+    un point de la couleur du morceau marque chaque passage par la surface."""
+    ts = np.linspace(0, tmax, n) + 1e-7
+    P = np.array([bg.ball(fn(t)) for t in ts])
+    cols = [color(t) for t in ts]
+    g, run = VGroup(), [0]
+    for i in range(1, n + 1):
+        if i == n or np.linalg.norm(P[i] - P[i - 1]) > 1.0 or cols[i] != cols[i - 1]:
+            idx = run
+            if len(idx) >= 2:
+                g.add(curve([P[k] + offs(ts[k]) for k in idx], cols[idx[0]]))
+            for k in (idx[0], idx[-1]):
+                if np.linalg.norm(P[k]) > PI - 0.06:
+                    g.add(dot(P[k] / np.linalg.norm(P[k]) * PI, cols[k], 0.12))
+            run = [i]
+        else:
+            run.append(i)
+    return g
 
 
 class Ball(Narrated3D):
+    def txt(self, s, y, color=FG, fs=30):
+        return self.flat(Tex(s, font_size=fs, color=color).move_to(TX * RIGHT + y * UP))
+
     def construct(self):
         self.set_camera_orientation(phi=72 * DEGREES, theta=-108 * DEGREES)
         self.chapter("4 · Why only two?", animate=False)
         self.add_fixed_in_frame_mobjects(self.chapter_tag)
 
-        # ---- la boule, le cube
+        # ---- la boule, le curseur, le cube : le cube montre TOUJOURS la rotation du curseur
         ball = Sphere(center=C, radius=RB, resolution=(18, 36), fill_opacity=0.07, stroke_width=0,
                       checkerboard_colors=False, fill_color=MUTED)
-        rings = VGroup(curve([surf(PI / 2, a) for a in np.linspace(0, 2 * PI, 90)], MUTED, 1.5, 0.55),
-                       *[curve([surf(t, az) for t in np.linspace(0, 2 * PI, 90)], MUTED, 1.0, 0.3)
+        rings = VGroup(curve([PI * bg.surf_dir(PI / 2, a) for a in np.linspace(0, 2 * PI, 90)], MUTED, 1.5, 0.55),
+                       *[curve([PI * bg.surf_dir(t, az) for t in np.linspace(0, 2 * PI, 90)], MUTED, 1.0, 0.3)
                          for az in (0, PI / 3, 2 * PI / 3)])
-        ctr = dot(np.zeros(3), FG, 0.07)
         cap = self.flat(Tex(r"rotations of space: a ball of radius $\pi$", font_size=34).move_to(2.6 * LEFT + 2.85 * UP))
-        cur = ValueTracker(0.0)                 # paramètre générique ; la rotation affichée est lue dans self.rv
         self.rv = np.zeros(3)
+        cursor = always_redraw(lambda: dot(bg.ball(self.rv), FG, 0.11))
         box = always_redraw(lambda: cube(self.rv))
-        boxcap = self.flat(Tex(r"the rotation itself", font_size=28, color=MUTED).move_to(3.7 * RIGHT + 0.85 * DOWN))
+        boxcap = self.flat(Tex(r"the rotation of the white point", font_size=26, color=MUTED).move_to(TX * RIGHT + 0.45 * DOWN))
         self.say("In space, a rotation has an axis and an angle. Here is a way to draw all of them at once.",
-                 FadeIn(ball), Create(rings), FadeIn(ctr), FadeIn(cap), run_time=2.0)
+                 FadeIn(ball), Create(rings), FadeIn(cap), run_time=2.0)
         self.move_camera(theta=-82 * DEGREES, run_time=2.5)
-        self.say("On the right, a coloured cube, so that we can see each rotation in action.", FadeIn(box), FadeIn(boxcap))
+        self.say("Every point of this ball will be a rotation. The white point is the one we are looking at, and the "
+                 "cube on the right always shows that rotation, applied to the cube.", FadeIn(cursor), FadeIn(box),
+                 FadeIn(boxcap), run_time=2.0)
 
-        # exemple : axe + angle
+        # exemple : axe + angle, aller et retour (le cube suit en continu)
         n = np.array([np.cos(0.6) * np.sin(0.9), np.sin(0.6) * np.sin(0.9), np.cos(0.9)])
         amt = ValueTracker(0.0)
-        arr = always_redraw(lambda: VGroup(curve([np.zeros(3), amt.get_value() * n], TEAL, 6),
-                                           dot(amt.get_value() * n, TEAL, 0.1)))
-        self.add(arr)
-
-        def follow(p):
-            self.rv = np.asarray(p, float)
-
-        amt.add_updater(lambda m: follow(m.get_value() * n))
-        self.add(amt)
-        d = self.voice("Start from the centre, which is no rotation at all. Walk along the axis, a distance equal to "
-                       "the angle. As the point moves out, the cube turns about that axis.")
+        amt.add_updater(lambda m: setattr(self, "rv", m.get_value() * n))
+        axis = always_redraw(lambda: curve([np.zeros(3), amt.get_value() * n], TEAL, 5))
+        self.add(amt, axis)
+        d = self.voice("The centre is no rotation at all. Now walk away from it along some direction: that direction "
+                       "is the axis, and the distance walked is the angle. The cube turns about that axis.")
         self.play(amt.animate.set_value(0.6 * PI), run_time=d + 0.3, rate_func=smooth)
-        self.say("Angles go up to half a turn, so every rotation of space is a point in a ball of radius pi.")
-        d = self.voice("But look at the surface. Push the point all the way out: a half turn about this axis.")
+        self.say("Angles go up to half a turn, so every rotation of space is somewhere in a ball of radius pi.")
+        d = self.voice("Now push all the way to the surface: a half turn about this axis.")
         self.play(amt.animate.set_value(PI), run_time=d + 0.3, rate_func=smooth)
         anti = dot(-PI * n, RED, 0.12)
         here = dot(PI * n, RED, 0.12)
         self.add(here)
-        self.say("A half turn about the opposite axis gives exactly the same cube. So these two opposite points are "
-                 "the same rotation.", FadeIn(anti))
+        self.say("But a half turn about the opposite axis gives exactly the same cube. So the opposite point of the "
+                 "surface is the very same rotation: these two red points are one and the same.", FadeIn(anti))
+        self.play(FadeOut(VGroup(here, anti)), run_time=0.5)
+        self.play(amt.animate.set_value(0.0), run_time=1.5, rate_func=smooth)
         amt.clear_updaters()
-        self.play(FadeOut(VGroup(arr, here, anti)), run_time=0.6)
-        self.remove(arr)
+        self.remove(axis, amt)
         pairs = VGroup()
         for th_, az in ((0.0, 0.0), (1.1, 0.4), (1.9, 2.3), (0.7, 4.0), (1.5, 5.3)):
-            u = surf(th_, az)
+            u = PI * bg.surf_dir(th_, az)
             pairs.add(VGroup(curve([-u, u], RED, 1.5, 0.35), dot(u, RED, 0.09), dot(-u, RED, 0.09)))
-        glue = self.flat(Tex(r"opposite points of the surface\\are the \emph{same} rotation", font_size=30, color=RED
-                             ).move_to(3.7 * RIGHT + 2.3 * DOWN))
-        self.say("The same holds everywhere on the surface: opposite points are glued together. That gluing is the "
-                 "whole secret.", FadeIn(pairs, lag_ratio=0.25), FadeIn(glue), run_time=2.5)
+        glue = self.txt(r"opposite points of the surface\\are the \emph{same} rotation", -1.6, RED)
+        self.say("The same holds all over the surface: opposite points are glued together. Reaching the surface on one "
+                 "side means coming back in from the other side. Let us call that a jump.",
+                 FadeIn(pairs, lag_ratio=0.25), FadeIn(glue), run_time=2.5)
         self.play(FadeOut(pairs), FadeOut(glue), run_time=0.7)
-        self.rv = np.zeros(3)
 
-        # ---- un tour autour de z
+        # ---- un tour
         a = ValueTracker(0.0)
-        a.add_updater(lambda m: follow(wrap_z(m.get_value())))
-        self.add(a)
-
-        def turn_path(n_turns):
-            def build():
-                v = a.get_value()
-                g = VGroup()
-                g.add(curve([np.zeros(3), min(v, PI) * ZH], VEC))
-                k = 1
-                while v > (2 * k - 1) * PI:                     # passages S → … après chaque saut
-                    top = min(v - 2 * k * PI, PI if k < n_turns else 0.0)
-                    g.add(curve([-PI * ZH, top * ZH], VEC))
-                    k += 1
-                g.add(dot(wrap_z(v), VEC, 0.11))
-                if v > PI - 1e-6:
-                    g.add(dot(PI * ZH, RED, 0.12), dot(-PI * ZH, RED, 0.12))
-                return g
-            return always_redraw(build)
-
-        p1 = turn_path(1)
-        lab = self.flat(Tex(r"one full turn about the vertical axis", font_size=30, color=VEC).move_to(3.7 * RIGHT + 1.6 * DOWN))
-        self.add(p1)
-        self.play(FadeIn(lab), run_time=0.6)
-        d = self.voice("Now, one full turn about the vertical axis. The point climbs from the centre to the top.")
-        self.play(a.animate.set_value(PI), run_time=d + 0.3, rate_func=linear)
-        d = self.voice("At half a turn it reaches the surface, reappears at the bottom, which is the same rotation, and "
-                       "climbs back to the centre. The cube has turned once: a closed loop.")
-        self.play(a.animate.set_value(2 * PI), run_time=d + 0.3, rate_func=linear)
+        a.add_updater(lambda m: setattr(self, "rv", bg.one_turn(m.get_value())))
+        p1 = always_redraw(lambda: loop_mob(bg.one_turn, max(a.get_value(), 1e-3), lambda t: VEC))
+        self.add(a, p1)
+        lab = self.txt(r"one full turn: one jump", -1.25, VEC)
+        self.play(FadeIn(lab), run_time=0.5)
+        d = self.voice("Now one full turn of the cube, about the vertical axis. The white point climbs from the centre "
+                       "to the top.")
+        self.play(a.animate.set_value(0.5), run_time=d + 0.3, rate_func=linear)
+        d = self.voice("At half a turn it reaches the surface, jumps to the bottom, which is the same rotation, and climbs "
+                       "back to the centre. The cube has turned once. That is a closed loop, with one jump.")
+        self.play(a.animate.set_value(1.0), run_time=d + 0.3, rate_func=linear)
         a.clear_updaters()
-        self.remove(p1)
+        self.remove(a, p1)
 
-        # coincée : la paire de sauts erre, toujours opposée
-        u = ValueTracker(0.0)
-
-        def np_(v):
-            return surf(1.05 * np.sin(PI * v) ** 2 + 0.0, 2 * PI * 1.25 * v)
-
-        def loop1():
-            Np = np_(u.get_value())
-            side = np.cross(Np, np.array([0.3, 0.2, 1.0]))
-            side = side / (np.linalg.norm(side) + 1e-9) * 0.25 * np.sin(PI * u.get_value()) ** 2
-            return VGroup(curve(bez(-Np, Np, side), VEC), dot(Np, RED, 0.12), dot(-Np, RED, 0.12))
-
-        l1 = always_redraw(loop1)
-        self.add(l1)
-        self.play(FadeOut(box), FadeOut(boxcap), run_time=0.6)
-        self.remove(box)
-        q = self.flat(Tex(r"can we shrink it to a point?", font_size=30).move_to(3.7 * RIGHT + 0.6 * UP))
-        self.say("Can we deform this loop, little by little, until it shrinks to nothing? That would undo the turn "
-                 "without ever tearing it.", FadeIn(q))
-        d = self.voice("Let us try. The trouble is the jump. Move the exit point anywhere on the sphere: the entry point "
-                       "has to stay exactly opposite. However we wander, the two never meet.")
-        self.play(u.animate.set_value(1.0), run_time=d + 1.5, rate_func=smooth)
-        stuck = self.flat(Tex(r"stuck: one turn cannot be undone", font_size=30, color=RED).move_to(3.7 * RIGHT + 0.0 * UP))
+        # coincée : la boucle se déforme, le curseur la parcourt sans cesse
+        u, tau = ValueTracker(0.0), ValueTracker(0.5)
+        upd = lambda m: setattr(self, "rv", bg.stuck(u.get_value(), tau.get_value() % 1.0))
+        tau.add_updater(upd)
+        l1 = always_redraw(lambda: loop_mob(lambda t: bg.stuck(u.get_value(), t), 1.0, lambda t: VEC))
+        self.add(tau, l1)
+        q = self.txt(r"can we shrink it to nothing?", -1.85)
+        self.say("Can we undo this turn smoothly? In the ball, that means deforming the loop, little by little, until "
+                 "it shrinks to a single point.", FadeIn(q))
+        d = self.voice("Let us try. The white point keeps running around the loop, and the cube keeps doing the "
+                       "movement. But the jump is a problem. Move it anywhere you like on the sphere: the point where we "
+                       "come back in must stay exactly opposite. They can never meet, so the jump can never go away.")
+        self.play(u.animate(rate_func=smooth).set_value(1.0), tau.animate(rate_func=linear).set_value(5.5),
+                  run_time=max(d + 1.0, 16.0))
+        tau.clear_updaters()
+        self.rv = np.zeros(3)
+        stuck = self.txt(r"stuck: one turn cannot be undone", -2.45, RED)
         self.say("This loop is stuck. One turn in space can never be undone.", FadeIn(stuck))
         self.play(FadeOut(VGroup(l1, lab, q, stuck)), run_time=0.7)
-        self.remove(l1)
+        self.remove(l1, tau)
 
-        # ---- deux tours
-        self.rv = np.zeros(3)
-        box = always_redraw(lambda: cube(self.rv))
-        a.set_value(0.0)
-        a.add_updater(lambda m: follow(wrap_z(m.get_value())))
-        p2 = turn_path(2)
-        lab2 = self.flat(Tex(r"two full turns", font_size=30, color=VEC).move_to(3.7 * RIGHT + 1.6 * DOWN))
-        self.add(p2)
-        self.play(FadeIn(box), FadeIn(boxcap), FadeIn(lab2), run_time=0.8)
-        d = self.voice("Now two full turns. The point goes through the ball twice, and jumps twice.")
-        self.play(a.animate.set_value(4 * PI), run_time=d + 2.5, rate_func=linear)
-        a.clear_updaters()
+        # ---- deux tours : 1er tour vert, 2e tour or
+        col2 = lambda t: GREEN if t < 0.5 else GOLD
+        off2 = lambda t: (DELTA if t < 0.5 else -DELTA) * NM
+        s, tau = ValueTracker(0.0), ValueTracker(0.0)
+        tau.add_updater(lambda m: setattr(self, "rv", bg.two_turns(s.get_value(), m.get_value() % 1.0)))
+        p2 = always_redraw(lambda: loop_mob(lambda t: bg.two_turns(0.0, t), max(tau.get_value(), 1e-3), col2, off2))
+        self.add(tau, p2)
+        lab = VGroup(self.txt(r"first turn", -1.25, GREEN), self.txt(r"second turn", -1.75, GOLD))
+        lab[0].shift(1.0 * LEFT); lab[1].move_to(lab[0]).shift(2.1 * RIGHT)
+        self.play(FadeIn(lab[0]), run_time=0.5)
+        d = self.voice("Now two full turns. Let us colour them. The first turn, in green: up, jump, back to the centre.")
+        self.play(tau.animate.set_value(0.5), run_time=d + 0.5, rate_func=linear)
+        self.play(FadeIn(lab[1]), run_time=0.5)
+        d = self.voice("Then the second turn, in gold: the same again. Two turns, so two jumps: a green one and a gold one.")
+        self.play(tau.animate.set_value(1.0), run_time=d + 0.5, rate_func=linear)
         self.remove(p2)
-        self.play(FadeOut(box), FadeOut(boxcap), run_time=0.6)
-        self.remove(box)
-
-        al = 0.7                                  # méridien suivi par la paire verte
-        nm = np.array([-np.sin(al), np.cos(al), 0.0])
-        phi = ValueTracker(0.0)
-        sp = ValueTracker(0.0)                    # écartement des deux passages
-
-        def loop2():
-            f = phi.get_value()
-            Np = surf(f, al)
-            S, N = -PI * ZH, PI * ZH
-            b = 0.28 * sp.get_value() * nm
-            g = VGroup(curve(bez(S, Np, b), VEC), curve(bez(-Np, N, -b), VEC),
-                       dot(N, GOLD, 0.12), dot(S, GOLD, 0.12))
-            if f < PI - 1e-3:
-                g.add(dot(Np, GREEN, 0.12), dot(-Np, GREEN, 0.12))
-            return g
-
-        l2 = always_redraw(loop2)
+        l2 = always_redraw(lambda: loop_mob(lambda t: bg.two_turns(s.get_value(), t), 1.0, col2, off2))
         self.add(l2)
-        lab3 = self.flat(Tex(r"two jumps: a gold pair, a green pair", font_size=30, color=VEC).move_to(3.7 * RIGHT + 1.6 * DOWN))
-        self.play(FadeOut(lab2), FadeIn(lab3), run_time=0.6)
-        self.say("Let us spread the loop apart to see it better. One jump goes through the gold pair of points, the "
-                 "other through the green pair.", sp.animate.set_value(1.0), run_time=2.0)
-        d = self.voice("This time, slide the green pair over the surface, keeping its two points opposite.")
-        self.play(phi.animate.set_value(0.55 * PI), run_time=d + 0.5, rate_func=smooth)
-        d = self.voice("Halfway round, the green pair lands on the gold pair, upside down. The two jumps cancel each "
-                       "other, and each piece of the loop shrinks away.")
-        self.play(phi.animate.set_value(PI), run_time=d + 0.5, rate_func=smooth)
-        l2.clear_updaters()
-        pt = ValueTracker(PI)
-        last = always_redraw(lambda: dot(pt.get_value() * ZH, VEC, 0.13))
-        self.play(FadeOut(l2), FadeIn(last), run_time=0.6)
-        self.say("What is left is a single point, which slides back to the centre. Two turns can be undone.",
-                 pt.animate.set_value(0.0), run_time=2.0)
-        self.play(FadeOut(VGroup(last, lab3)), run_time=0.5)
-        self.remove(last)
 
-        concl = self.flat(VGroup(Tex(r"in space, turns count only modulo 2", font_size=32, color=VEC),
-                                 Tex(r"$1$ turn $\neq 0$, \ $2$ turns $= 0$, \ $3$ turns $= 1$", font_size=30),
-                                 Tex(r"a root can only notice: even or odd", font_size=30),
-                                 Tex(r"$\Rightarrow$ only $\pm\psi$: the square root", font_size=34, color=SPIN)
-                                 ).arrange(DOWN, aligned_edge=LEFT, buff=0.32).move_to(3.55 * RIGHT + 0.2 * DOWN))
-        self.say("So in space, turns only count modulo two. One turn is not nothing, but two turns are, and three turns "
-                 "are the same as one.", FadeIn(concl[0]), FadeIn(concl[1]))
-        self.say("A root, whatever it is, can only notice whether the number of turns is even or odd. Two "
-                 "possibilities: psi, or minus psi. That is a square root, and nothing else is possible.",
-                 FadeIn(concl[2]), FadeIn(concl[3]))
-        self.say("The same is true in four dimensions, five, a hundred: the space of rotations always has exactly this "
-                 "two-fold twist. And you can feel it in your own arm: a waiter can turn a plate twice around and come "
-                 "back untwisted, but not once.")
-        self.clear(ball, rings, ctr, cap, concl, self.chapter_tag, hold=0.4)
+        # inclinaison de l'axe du premier tour (le curseur parcourt la boucle en boucle)
+        t1 = self.txt(r"tilt the axis of the \emph{first} turn", -2.3)
+        self.say("Here is the trick. Nobody forces the first turn to be about the vertical axis. Let us tilt its axis, "
+                 "little by little, and keep watching the cube.", FadeIn(t1))
+        d = self.voice("It is still two full turns: first one about a tilted axis, then one about the vertical axis. The "
+                       "green part of the loop simply swings over.")
+        self.play(s.animate(rate_func=smooth).set_value(0.5), tau.animate(rate_func=linear).set_value(3.0),
+                  run_time=max(d + 1.0, 11.0))
+        d = self.voice("Keep tilting, all the way, until the axis of the first turn points straight down.")
+        self.play(s.animate(rate_func=smooth).set_value(1.0), tau.animate(rate_func=linear).set_value(5.0),
+                  run_time=max(d + 1.0, 9.0))
+        t2 = self.txt(r"first turn: backwards $\;\Rightarrow\;$ it undoes the second", -2.85, VEC, 28)
+        d = self.voice("Now look. A turn about the downward axis is a turn the other way round. The first turn goes "
+                       "backwards, and the second turn brings the cube back. The cube turns one way, then turns back.")
+        self.play(FadeIn(t2), tau.animate(rate_func=linear).set_value(6.0), run_time=max(d + 0.5, 5.0))
+        tau.clear_updaters()
+        self.remove(l2)
+
+        # aller-retour qu'on raccourcit : les deux sauts disparaissent ENSEMBLE
+        A = ValueTracker(2 * PI)
+        tau.add_updater(lambda m: setattr(self, "rv", bg.back_forth(A.get_value(), m.get_value() % 1.0)))
+        l3 = always_redraw(lambda: loop_mob(lambda t: bg.back_forth(A.get_value(), t), 1.0, col2, off2))
+        self.add(l3)
+        self.play(FadeOut(t1), run_time=0.4)
+        t3 = self.txt(r"go back a little less\dots", -2.3)
+        d = self.voice("And a movement that goes and comes back can simply be made smaller: turn back a little less, and "
+                       "come back a little less.")
+        self.play(FadeIn(t3), A.animate(rate_func=linear).set_value(1.25 * PI), tau.animate(rate_func=linear).set_value(8.0),
+                  run_time=max(d + 0.5, 8.0))
+        d = self.voice("Watch the jumps. As soon as we no longer reach a half turn, there is nothing to jump over: the "
+                       "green jump and the gold jump vanish together.")
+        self.play(A.animate(rate_func=linear).set_value(0.75 * PI), tau.animate(rate_func=linear).set_value(10.0),
+                  run_time=max(d + 0.5, 7.0))
+        d = self.voice("The rest is easy: the loop shrinks to the centre, and the cube stays still. Two turns have been "
+                       "undone.")
+        self.play(A.animate(rate_func=smooth).set_value(0.0), tau.animate(rate_func=linear).set_value(12.0),
+                  run_time=max(d + 0.5, 6.0))
+        tau.clear_updaters()
+        self.rv = np.zeros(3)
+        self.play(FadeOut(VGroup(l3, lab, t2, t3)), run_time=0.6)
+        self.remove(l3, tau)
+
+        # ---- la leçon : les sauts vont par paires
+        concl = self.flat(VGroup(Tex(r"jumps only appear or vanish in pairs", font_size=30, color=VEC),
+                                 Tex(r"one turn: $1$ jump, stuck \quad two turns: $2$, undone", font_size=28),
+                                 Tex(r"turns count only modulo $2$", font_size=28),
+                                 Tex(r"$\Rightarrow$ a root sees only $\pm\psi$: the square root", font_size=30, color=SPIN)
+                                 ).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to(TX * RIGHT + 2.1 * DOWN))
+        self.say("That is the whole story. When you deform a loop, jumps can only appear or disappear in pairs, like the "
+                 "green and gold ones. One turn has a single jump, so it is stuck forever. Two turns have two jumps, "
+                 "and they can cancel.", FadeIn(concl[0]), FadeIn(concl[1]), run_time=2.0)
+        self.say("So in space, turns only count modulo two: three turns are the same as one. A root, whatever it is, can "
+                 "only notice whether the number of turns is even or odd. Two possibilities: psi, or minus psi. That is "
+                 "a square root, and nothing else is possible.", FadeIn(concl[2]), FadeIn(concl[3]), run_time=2.0)
+        self.say("The same is true in four dimensions, five, a hundred. And you can feel it in your own arm: a waiter "
+                 "can turn a plate twice around and come back untwisted, but not once.")
+        self.clear(ball, rings, cap, cursor, box, boxcap, concl, self.chapter_tag, hold=0.4)
         self.chapter_tag = None

@@ -112,6 +112,51 @@ check("rotation de π autour de n = rotation de π autour de −n (points oppos�
       np.allclose(R, expm(np.pi * np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]))))
 
 
+# boucles animées de s04b (module ballgeo) : vraies déformations, relevé spinoriel, sauts par paires
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "video" / "scenes"))
+import ballgeo as bg  # noqa: E402
+
+T = np.linspace(0, 1, 2001)
+
+
+def rot_dist(v, w):
+    return (Rotation.from_rotvec(v).inv() * Rotation.from_rotvec(w)).magnitude()
+
+
+def jumps(fn):
+    """Nombre de passages par le bord sur la boucle FERMÉE (échantillons au milieu des pas, jamais pile sur le bord)."""
+    P = np.array([bg.ball(fn(t)) for t in (T[:-1] + T[1:]) / 2])
+    P = np.vstack([P, P[:1]])
+    return int(np.sum(np.linalg.norm(np.diff(P, axis=0), axis=1) > 1.0))
+
+
+from scipy.spatial.transform import Rotation  # noqa: E402
+fams = {"two_turns": [lambda t, s=s: bg.two_turns(s, t) for s in np.linspace(0, 1, 21)],
+        "back_forth": [lambda t, A=A: bg.back_forth(A, t) for A in np.linspace(2 * np.pi, 0, 21)],
+        "stuck": [lambda t, u=u: bg.stuck(u, t) for u in np.linspace(0, 1, 21)]}
+ok_closed = all(rot_dist(f(0.0), f(1.0)) < 1e-9 for L in fams.values() for f in L)
+ok_based = all(rot_dist(f(0.0), np.zeros(3)) < 1e-9 for k in ("two_turns", "back_forth") for f in fams[k])
+ok_cont = max(max(rot_dist(f(a), f(b)) for a, b in zip(T[:-1], T[1:])) for L in fams.values() for f in L) < 0.02
+check("s04b : toutes les boucles sont fermées et continues (cube continu) ; deux tours et aller-retour partent du centre",
+      ok_closed and ok_based and ok_cont)
+check("s04b : aller-retour A = 2π est exactement la boucle « deux tours » inclinée jusqu'en bas (s = 1)",
+      max(rot_dist(bg.back_forth(2 * np.pi, t), bg.two_turns(1.0, t)) for t in T) < 1e-9)
+g = lambda s_, t: bg.two_turns(s_, t)
+cont_s = max(rot_dist(g(a, t), g(b, t)) for t in T[::50] for a, b in zip(np.linspace(0, 1, 201)[:-1], np.linspace(0, 1, 201)[1:]))
+check("s04b : la famille « deux tours » varie continûment avec l'inclinaison s (vraie déformation)", cont_s < 0.1,
+      f"pas max {cont_s:.3f}")
+signs = {k: {bg.spin_lift_sign([f(t) for t in T]) for f in L} for k, L in fams.items()}
+check("s04b : relevé spinoriel : un tour → −1 (toutes les boucles « stuck ») ; deux tours, aller-retour → +1",
+      signs == {"two_turns": {1}, "back_forth": {1}, "stuck": {-1}}
+      and bg.spin_lift_sign([bg.one_turn(t) for t in T]) == -1, str(signs))
+J2 = {jumps(f) for f in fams["two_turns"]}
+JA = [jumps(f) for f in fams["back_forth"]]
+JS = {jumps(f) for f in fams["stuck"]}
+As = np.linspace(2 * np.pi, 0, 21)
+check("s04b : sauts : deux tours → 2 pour tout s ; aller-retour → 2 si A > π, 0 si A < π ; un tour → 1 (toujours impair)",
+      J2 == {2} and all((j == 2) == (A > np.pi + 1e-9) and j in (0, 2) for j, A in zip(JA, As) if abs(A - np.pi) > 1e-6)
+      and all(j % 2 == 1 for j in JS), f"{J2}, {JA}, {JS}")
+
 # ---------------------------------------------------------------- s05/s06 : Clifford en toute dimension, J^spin
 def gammas(n):
     """n matrices hermitiennes 2^{⌊n/2⌋}×2^{⌊n/2⌋}, de carré 1, qui anticommutent (Jordan–Wigner)."""
