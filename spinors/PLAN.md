@@ -32,7 +32,7 @@ Vrai pour tout n ≥ 3 (π₁(SO(n)) = ℤ/2) — dit, pas démontré.
 | s08 | Dirac (racine de Klein–Gordon), neutrons tournés de 360° (1975), récapitulatif, carton final | §s08 |
 
 ## Fichiers
-- `prototypes/validate.py` : 41 vérifications numériques (tout ce qui est affirmé à l'écran) — `python3 spinors/prototypes/validate.py`.
+- `prototypes/validate.py` : 42 vérifications numériques (tout ce qui est affirmé à l'écran) — `python3 spinors/prototypes/validate.py`.
 - `video/scenes/sc.py` : socle (voix, couleurs : vecteur = or, spineur = violet, QC_CHECK=1), `video/scenes/sNN_*.py`.
 - `video/render.py` : `cd spinors/video && python3 render.py` (480p) ; `-q f` (1080p30) ; `--only s03` ; `--frames s03`.
 - Environnement : voir `path_integrals/ROADMAP.md`, section « Environnement (session neuve) ».
