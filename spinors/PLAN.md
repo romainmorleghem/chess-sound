@@ -38,6 +38,6 @@ Vrai pour tout n ≥ 3 (π₁(SO(n)) = ℤ/2) — dit, pas démontré.
 - `video/render.py` : `cd spinors/video && python3 render.py` (480p) ; `-q f` (1080p30) ; `--only s03` ; `--frames s03`.
 - Environnement : voir `path_integrals/ROADMAP.md`, section « Environnement (session neuve) ».
 
-## État : version finale 1080p30 rendue (18 min 37, media/sp_video/spinors_1080p30.mp4), QC_CHECK propre
+## État : version finale 1080p30 rendue (18 min 37, spinors/video/spinors_1080p30.mp4), QC_CHECK propre
 Durées : s00 1:09 · s01 2:04 · s02 1:57 · s03 2:05 · s04 0:40 · s04b (3D) 3:16 · s05 1:45 · s06 2:01 · s07 1:23 · s08 2:17.
 `cd spinors/video && python3 render.py` (480p, ≈ 15 min) ; final : `python3 render.py -q f`.
