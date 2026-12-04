@@ -12,7 +12,8 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
   envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
   Dirac, d'Alembertian, eta, Fermat (fɛɹmˈɑː), Lagrange, Euler-Lagrange, Klein-Gordon, Pierre, phonon(s),
-  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint déjà corrigés). Opérateur « a » : dire « eh », « eh dagger ». La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
+  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker déjà corrigés).
+  Lettres seules (A, B, C) : passer `speech=` avec « eh, bee, see ». Opérateur « a » : dire « eh », « eh dagger ». La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
 - Indices à l'oral : « x mu », « g mu nu », « x bar mu » sont corrects ; jamais « super » / « sub ».
 
 ## Structure
@@ -52,7 +53,7 @@ v2 : la partie ressort devient s03b (oscillation masse + x(t) reliés, pourquoi 
 | s06 | e^{iS/ħ} : flèches bout à bout (spirale de Cornu, S(ε) = S0 + π²ε²/4τ), ħ 0.15 → 0.02 ; lumière : phase stationnaire = Fermat ; bilan | |
 Validation : `python3 qft/prototypes/ep01_validate.py` → TOUT OK.
 
-## Épisode 02 — « The harmonic oscillator » (brouillon 480p v2, 7 min 42, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 02 — « The harmonic oscillator » — VALIDÉ (1080p30, 7 min 42 : `qft/video/ep02/qft_ep02_1080p30.mp4`)
 v2 : séquence phonons (s05) retirée à la demande (code conservé hors SEQUENCE) ; plus aucune mention des phonons.
 | Séq | Contenu | Démo exacte |
 |---|---|---|
@@ -64,6 +65,18 @@ v2 : séquence phonons (s05) retirée à la demande (code conservé hors SEQUENC
 | ~~s05~~ (retirée) | chaîne de 12 atomes (anneau) : mouvement désordonné, modes propres, dispersion ω_k = 2√(K/m)|sin(ka/2)|, amplitudes de modes indépendantes, H = Σ ħω_k(a_k†a_k + ½), phonons | modes = intégration directe (4.5e-7) |
 | s06 | image oscillateur ⇔ image particules ; bilan | |
 Validation : `python3 qft/prototypes/ep02_validate.py` → TOUT OK.
+
+## Épisode 03 — « Occupation numbers » (brouillon 480p, 7 min 36, QC propre) — EN ATTENTE DE RETOURS
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | trois électrons A, B, C échangés : rien ne change ; deux règles : bosons (+), fermions (−) | |
+| s01 | boîte périodique (anneau) : aiguilles de phase e^{ipx}, raccord au joint seulement si pL = 2πm (curseur, joint vert/rouge) ; peigne des impulsions ; énergies qui s'additionnent | |
+| s02 | |p1 p2 p1⟩ (A, B, C) → |21000⟩ ; H = Σ n_m E_m ; chaque colonne devient une échelle d'oscillateur (analogie quanta ↔ particules) | |
+| s03 | seul le vide |0⟩ ; a†_{p_m} crée ; |21000⟩ = (a1†)²/√2! · a2†|0⟩ ; formule générale | Fock exact |
+| s04 | λ = ±1 ; commutateurs (bosons) / anticommutateurs (fermions) ; (c†)² = 0 : Pauli (3 bosons empilés, le 2e fermion → 0) ; échange |110⟩ → |101⟩ → |011⟩ → |110⟩ en 6 opérateurs, signe suivi pas à pas : bosons +1, fermions −1 | Fock (Jordan–Wigner) |
+| s05 | L → ∞ : peigne → continu ; δ_ij → δ³, Σ → ∫ ; [a_p, a_q†] = δ³(p−q), H = ∫d³p E_p a_p†a_p ; |Ψ(x,y)|² bosons / fermions (nul sur x = y, doublé) | 1 ± cos((p−q)(x−y)) |
+| s06 | bilan | |
+Validation : `python3 qft/prototypes/ep03_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
