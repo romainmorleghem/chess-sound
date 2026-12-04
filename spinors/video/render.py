@@ -14,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parents[1] / "media" / "sp_video"
 SEQUENCE = [                                   # « The Square Root of a Vector » (spinors/PLAN.md)
     ("s00_hook", "Hook"), ("s01_plane", "Plane"), ("s02_formula", "Formula"), ("s03_space", "Space"),
-    ("s04_why_two", "WhyTwo"), ("s05_clifford", "Clifford"), ("s06_rotations", "Rotations"), ("s07_bott", "Bott"),
+    ("s04_why_two", "WhyTwo"), ("s04b_ball", "Ball"),
+    ("s05_clifford", "Clifford"), ("s06_rotations", "Rotations"), ("s07_bott", "Bott"),
     ("s08_outro", "Outro"),
 ]
 QUALITY = {"f": "1080p30", "l": "480p15", "m": "720p30", "h": "1080p60", "k": "2160p60"}

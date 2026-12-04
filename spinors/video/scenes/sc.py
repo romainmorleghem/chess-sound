@@ -165,3 +165,15 @@ class Dial(VGroup):
         new = arrow(self.ring.get_center(), self.tip(z), self.col)
         self.hand.become(new)
         return self
+
+
+from manim import ThreeDScene as _3D  # noqa: E402
+
+
+class Narrated3D(Narrated, _3D):
+    """Scène 3D narrée. Les textes se posent à l'écran avec self.flat(...) (fixés dans le cadre, puis FadeIn)."""
+
+    def flat(self, *mobs):
+        self.add_fixed_in_frame_mobjects(*mobs)
+        self.remove(*mobs)
+        return mobs[0] if len(mobs) == 1 else VGroup(*mobs)

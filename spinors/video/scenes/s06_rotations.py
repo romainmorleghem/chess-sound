@@ -60,20 +60,22 @@ class Rotations(Narrated):
             e.add_updater(lambda m, fn=fn: m.set_value(fn(th.get_value()) + 0.0))
         lv = MathTex(r"R^{\text{vec}}(\theta) =", font_size=36, color=VEC)
         gv = VGroup(lv, M).arrange(RIGHT, buff=0.25).move_to(3.4 * LEFT + 0.6 * DOWN)
-        da = Dial(ORIGIN, R=0.45, color=SPIN)
-        db = Dial(1.35 * RIGHT + 1.25 * DOWN, R=0.45, color=SPIN)
-        z1 = MathTex("0", font_size=30, color=MUTED).move_to(1.35 * RIGHT)
-        z2 = MathTex("0", font_size=30, color=MUTED).move_to(1.25 * DOWN)
-        core = VGroup(da, db, z1, z2)
-        br = brackets(core, SPIN)
+        # matrice des spineurs : cadrans sur la diagonale, chacun avec sa phase écrite dessous, DANS les crochets
+        da = Dial(ORIGIN, R=0.42, color=SPIN)
+        db = Dial(1.6 * RIGHT + 1.7 * DOWN, R=0.42, color=SPIN)
+        la = MathTex(r"e^{-i\theta/2}", font_size=26, color=SPIN).next_to(da.ring, DOWN, buff=0.12)
+        lb = MathTex(r"e^{+i\theta/2}", font_size=26, color=SPIN).next_to(db.ring, DOWN, buff=0.12)
+        z1 = MathTex("0", font_size=30, color=MUTED).move_to(1.6 * RIGHT)
+        z2 = MathTex("0", font_size=30, color=MUTED).move_to(1.7 * DOWN)
+        core = VGroup(da, db, la, lb, z1, z2)
+        br = brackets(core, SPIN, pad=0.22)
         ls = MathTex(r"R^{\text{spin}}(\theta) =", font_size=36, color=SPIN)
-        gs = VGroup(ls, VGroup(br, core)).arrange(RIGHT, buff=0.3).move_to(3.3 * RIGHT + 0.6 * DOWN)
+        gs = VGroup(ls, VGroup(br, core)).arrange(RIGHT, buff=0.3).move_to(3.3 * RIGHT + 0.55 * DOWN)
         da.add_updater(lambda m: m.set(np.exp(-0.5j * th.get_value())))
         db.add_updater(lambda m: m.set(np.exp(0.5j * th.get_value())))
-        ph = VGroup(MathTex(r"e^{-i\theta/2}", font_size=26, color=SPIN).next_to(da, LEFT, buff=0.12).shift(0.45 * UP),
-                    MathTex(r"e^{+i\theta/2}", font_size=26, color=SPIN).next_to(br, RIGHT, buff=0.12).align_to(db, DOWN))
+        ph = VGroup()
         ang = always_redraw(lambda: MathTex(rf"\theta = {np.degrees(th.get_value()):.0f}^\circ", font_size=40
-                                            ).move_to(2.6 * DOWN))
+                                            ).move_to(2.75 * DOWN))
         self.say("On the left, the rotation matrix for vectors: cosines and sines. On the right, the one for spinors: "
                  "two phases, drawn as dials.", FadeIn(gv), FadeIn(gs), FadeIn(ph), FadeIn(ang),
                  run_time=2.0)
