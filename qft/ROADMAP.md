@@ -66,7 +66,7 @@ v2 : séquence phonons (s05) retirée à la demande (code conservé hors SEQUENC
 | s06 | image oscillateur ⇔ image particules ; bilan | |
 Validation : `python3 qft/prototypes/ep02_validate.py` → TOUT OK.
 
-## Épisode 03 — « Occupation numbers » (brouillon 480p, 7 min 36, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 03 — « Occupation numbers » — VALIDÉ (1080p30, 7 min 36 : `qft/video/ep03/qft_ep03_1080p30.mp4`)
 | Séq | Contenu | Démo exacte |
 |---|---|---|
 | s00 | trois électrons A, B, C échangés : rien ne change ; deux règles : bosons (+), fermions (−) | |
@@ -77,6 +77,18 @@ Validation : `python3 qft/prototypes/ep02_validate.py` → TOUT OK.
 | s05 | L → ∞ : peigne → continu ; δ_ij → δ³, Σ → ∫ ; [a_p, a_q†] = δ³(p−q), H = ∫d³p E_p a_p†a_p ; |Ψ(x,y)|² bosons / fermions (nul sur x = y, doublé) | 1 ± cos((p−q)(x−y)) |
 | s06 | bilan | |
 Validation : `python3 qft/prototypes/ep03_validate.py` → TOUT OK.
+
+## Épisode 04 — « Field operators » (brouillon 480p, 8 min 12, QC propre) — EN ATTENTE DE RETOURS
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | a†_p : particule étalée ; Σ e^{−ipx} a†_p : la somme se resserre en un pic en x | noyau de Dirichlet |
+| s01 | ψ†(x), ψ(x) ; ⟨y|ψ†(x)|0⟩ → δ³(x−y) (hauteur 2M+1, aire 1) ; commutateurs ; ρ̂ = ψ†ψ | |
+| s02 | Â = Σ A_αβ a_α†a_β (détruire, pondérer, recréer ; diagramme animé) ; n̂, P̂, H_cin ; V̂ = Σ Ṽ_{p1−p2} a†_{p1}a_{p2} (diffusion p4 → p2) ; 3 niveaux : E0 − 3V/2, fondamental 1:1:1 | diagonalisation |
+| s03 | liaisons fortes sur un anneau de 16 sites, électron parti d'un site (évolution exacte) ; E_k = −2t cos ka (16 points) ; 2D : carte E_k, ligne E = 0 (losange) | |
+| s04 | V̂ = ½∫∫ψ†ψ†Vψψ (x, y, y, x) ; ordre normal, ⟨0|V|0⟩ = 0 ; ρρ = :ρρ: + auto-énergie (validé sur réseau) ; premier diagramme de Feynman animé, impulsion conservée | Fock fermions |
+| s05 | Hubbard : 2 sites, ↑ + ↓, 4 configurations, poids du fondamental en direct quand U/t va de 0 à 20 ; E0 = U/2 − ½√(U²+16t²) → −4t²/U | Fock (Jordan–Wigner) |
+| s06 | bilan | |
+Validation : `python3 qft/prototypes/ep04_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
