@@ -12,7 +12,7 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
   envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
   Dirac, d'Alembertian, eta, Fermat (fɛɹmˈɑː), Lagrange, Euler-Lagrange, Klein-Gordon, Pierre, phonon(s),
-  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker déjà corrigés).
+  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker, Poisson, Ampere déjà corrigés).
   Lettres seules (A, B, C) : passer `speech=` avec « eh, bee, see ». Opérateur « a » : dire « eh », « eh dagger ». La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
 - Indices à l'oral : « x mu », « g mu nu », « x bar mu » sont corrects ; jamais « super » / « sub ».
 
@@ -78,7 +78,7 @@ Validation : `python3 qft/prototypes/ep02_validate.py` → TOUT OK.
 | s06 | bilan | |
 Validation : `python3 qft/prototypes/ep03_validate.py` → TOUT OK.
 
-## Épisode 04 — « Field operators » (brouillon 480p, 8 min 12, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 04 — « Field operators » — VALIDÉ (1080p30, 8 min 12 : `qft/video/ep04/qft_ep04_1080p30.mp4`)
 | Séq | Contenu | Démo exacte |
 |---|---|---|
 | s00 | a†_p : particule étalée ; Σ e^{−ipx} a†_p : la somme se resserre en un pic en x | noyau de Dirichlet |
@@ -89,6 +89,19 @@ Validation : `python3 qft/prototypes/ep03_validate.py` → TOUT OK.
 | s05 | Hubbard : 2 sites, ↑ + ↓, 4 configurations, poids du fondamental en direct quand U/t va de 0 à 20 ; E0 = U/2 − ½√(U²+16t²) → −4t²/U | Fock (Jordan–Wigner) |
 | s06 | bilan | |
 Validation : `python3 qft/prototypes/ep04_validate.py` → TOUT OK.
+
+## Épisode 05 — « Hamiltonians and fields » (brouillon 480p, 8 min 06, QC propre) — EN ATTENTE DE RETOURS
+(La densité lagrangienne de la corde est déjà dans l'épisode 01 : ici, l'accent est mis sur ce qui est nouveau.)
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | masse au bout d'un ressort ↔ point dans l'espace des phases (ellipse tracée) | |
+| s01 | dérivation : p = ∂L/∂q̇, H = pq̇ − L conservé, H = énergie ; équations de Hamilton ; portrait de phase du pendule (lignes de niveau exactes, flot, 3 mouvements RK4) | H conservé à 1e−11 |
+| s02 | crochet de Poisson, dF/dt = {F, H} (F = H tangent au flot, F = q non) ; {q, p} = 1 → [q̂, p̂] = iħ | |
+| s03 | L = −mc²/γ, S = −mc²∫dτ ; A → B : ligne droite τ = 10, trajets tordus τ = 9.84, 9.42, 9.14, 7.09 ; p = γmv, E = γmc², limite ½mv² | temps propres intégrés |
+| s04 | L = −mc²/γ + qA·v − qV ; B = ∇×A, E = −∂ₜA − ∇V ; orbite cyclotron relativiste (v = 0.6, R = 0.75) ; γmv (or) vs p = γmv + qA (violet, ½γmv avec A = ½B×r) | RK4, rayon à 1e−11 |
+| s05 | F_μν (matrice E/B), ℒ = −¼FF = ½(E² − B²) ; boost : 6 composantes qui changent, B² − E² = 0.3000 et E·B = −0.1100 fixes ; ∂_λF^{λμ} = J^μ, Gauss, Ampère–Maxwell, continuité | invariants à 1e−15 |
+| s06 | π = ∂ℒ/∂φ̇, ℋ = πφ̇ − ℒ ; corde : impulsion et sa densité d'énergie (cinétique = potentielle), total constant ; ℋ_EM = ½(E² + B²) ; modes → oscillateurs → quanta ; bilan | |
+Validation : `python3 qft/prototypes/ep05_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash

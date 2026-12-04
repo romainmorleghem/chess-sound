@@ -66,7 +66,8 @@ IPA = {"Schrödinger": "ʃɹˈoʊdɪŋɚ", "Heaviside": "hˈɛvisaɪd", "Faraday
        "eigenstate": "ˈaɪɡənstˌeɪt", "eigenstates": "ˈaɪɡənstˌeɪts", "Eigenstates": "ˈaɪɡənstˌeɪts",
        "eigenvalue": "ˈaɪɡənvˌæljuː", "eigenvalues": "ˈaɪɡənvˌæljuːz", "adjoint": "ˈædʒɔɪnt",
        "boson": "bˈoʊzɑːn", "bosons": "bˈoʊzɑːnz", "Bosons": "bˈoʊzɑːnz", "fermion": "fˈɛɹmiɑːn",
-       "fermions": "fˈɛɹmiɑːnz", "Fermions": "fˈɛɹmiɑːnz", "Kronecker": "kɹˈoʊnɛkɚ", "Pauli": "pˈaʊli"}
+       "fermions": "fˈɛɹmiɑːnz", "Fermions": "fˈɛɹmiɑːnz", "Kronecker": "kɹˈoʊnɛkɚ", "Pauli": "pˈaʊli",
+       "Poisson": "pwɑːsˈɑːn", "Ampere": "ˈæmpɪɹ"}
 _NAMES = _re.compile(r"\b(" + "|".join(IPA) + r")('s)?\b")
 
 
