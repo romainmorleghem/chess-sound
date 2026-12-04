@@ -62,11 +62,11 @@ class WhyTwo(Narrated):
         d = self.voice("In the plane, a rotation is just an angle: rotations form a circle. Turning once means going "
                        "once around this circle. Turning three times, three times around.")
         self.play(th.animate.set_value(6 * np.pi), run_time=d + 0.5, rate_func=linear)
-        txt = VGroup(Tex(r"loops around a circle: counted by an integer", font_size=32),
-                     Tex(r"$0, \pm1, \pm2, \pm3, \dots$ \ never undone", font_size=32, color=VEC),
-                     Tex(r"$k$-th root: counts turns modulo $k$", font_size=32, color=GREEN)
+        txt = VGroup(Tex(r"loops around a circle: counted by an integer", font_size=28),
+                     Tex(r"$0, \pm1, \pm2, \pm3, \dots$ \ never undone", font_size=28, color=VEC),
+                     Tex(r"$k$-th root: counts turns modulo $k$", font_size=28, color=GREEN)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-        txt.move_to(0.3 * UP).align_to(1.1 * RIGHT, LEFT)
+        txt.move_to(0.3 * UP).align_to(0.9 * RIGHT, LEFT)
         self.say("A loop around a circle cannot be undone by wiggling it: the number of turns is an integer, and it "
                  "never changes. Every integer is available.", FadeIn(txt[0]), FadeIn(txt[1]))
         self.say("A cube root simply reads that integer modulo three. A k-th root, modulo k. That is why every root "
