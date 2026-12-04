@@ -25,7 +25,8 @@ Vrai pour tout n ≥ 3 (π₁(SO(n)) = ℤ/2) — dit, pas démontré.
 | s01 | Racine naïve composante par composante : contre-exemple chiffré ; ℝ² = ℂ, √z = √r e^{iθ/2} ; cadran : x fait 1 tour, ψ un demi ; ±ψ ; racine cubique (3 tours) | validate.py §s01 |
 | s02 | x₁ = ψ₁² − ψ₂², x₂ = 2ψ₁ψ₂ ; |x| = |ψ|² ; x = ψᵀγψ, γ₁, γ₂ ; γ² = 1, anticommutent ⇔ (x₁γ₁+x₂γ₂)² = |x|² | §s02 |
 | s03 | 3D : besoin de 3 matrices ; réel 2×2 impossible ((γ₁γ₂)² = −1) → Pauli, ψ ∈ ℂ² ; x = ψ†σψ sur la sphère ; deux cadrans ψ₁ (−θ/2), ψ₂ (+θ/2) ; 2π → −ψ, 4π → ψ | §s03 |
-| s04 | Pourquoi pas de racine cubique : cercle des rotations vs boule ℝP³ ; boucles 1 tour / 2 tours | §s04 |
+| s04 | Pourquoi pas de racine cubique : cercle des rotations (2D, compte des tours dans ℤ) | §s04 |
+| s04b | En 3D : boule des rotations + cube témoin ; points opposés recollés ; boucle 1 tour coincée (la paire de sauts erre sur la sphère), boucle 2 tours qui se défait (paire verte glissée sur la paire dorée) | §s04 |
 | s05 | Clifford : définition {e_μ, e_ν} = 2η_μν ; zoo ℂ, ℍ, M₂(ℝ), M₂(ℂ) ; dimension 2ⁿ | §s05 |
 | s06 | Rotations : J^vec et J^spin = −¼[γ_μ, γ_ν], même relations ; exp, n = 3 : R^vec(2π) = 1, R^spin(2π) = −1 ; vrai pour n = 2..8 | §s05/s06 |
 | s07 | Toutes dimensions, vite : table Clₙ,₀ / Cl₀,ₙ, périodicité 8 (Bott), N = 2^⌊n/2⌋ = √dim | §s07 |
@@ -37,6 +38,6 @@ Vrai pour tout n ≥ 3 (π₁(SO(n)) = ℤ/2) — dit, pas démontré.
 - `video/render.py` : `cd spinors/video && python3 render.py` (480p) ; `-q f` (1080p30) ; `--only s03` ; `--frames s03`.
 - Environnement : voir `path_integrals/ROADMAP.md`, section « Environnement (session neuve) ».
 
-## État : brouillon 480p complet (17 min 32), QC_CHECK propre, images de contrôle relues
-Durées : s00 1:09 · s01 2:04 · s02 1:57 · s03 2:05 · s04 2:52 · s05 1:45 · s06 2:01 · s07 1:23 · s08 2:17.
+## État : brouillon 480p complet (18 min 06), QC_CHECK propre, images de contrôle relues
+Durées : s00 1:09 · s01 2:04 · s02 1:57 · s03 2:05 · s04 0:40 · s04b (3D) 2:46 · s05 1:45 · s06 2:01 · s07 1:23 · s08 2:17.
 `cd spinors/video && python3 render.py` (480p, ≈ 15 min) ; final : `python3 render.py -q f`.

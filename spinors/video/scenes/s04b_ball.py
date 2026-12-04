@@ -77,7 +77,7 @@ class Ball(Narrated3D):
                        *[curve([surf(t, az) for t in np.linspace(0, 2 * PI, 90)], MUTED, 1.0, 0.3)
                          for az in (0, PI / 3, 2 * PI / 3)])
         ctr = dot(np.zeros(3), FG, 0.07)
-        cap = self.flat(Tex(r"rotations of space: a ball of radius $\pi$", font_size=34).move_to(2.6 * LEFT + 3.25 * UP))
+        cap = self.flat(Tex(r"rotations of space: a ball of radius $\pi$", font_size=34).move_to(2.6 * LEFT + 2.85 * UP))
         cur = ValueTracker(0.0)                 # paramètre générique ; la rotation affichée est lue dans self.rv
         self.rv = np.zeros(3)
         box = always_redraw(lambda: cube(self.rv))
