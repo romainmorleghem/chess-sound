@@ -53,21 +53,45 @@ def cube(rotvec):
     return c.shift(Q)
 
 
-def head(p, d, color, L=0.34, w=0.15):
-    """Pointe de flèche 3D en p (coordonnées de la boule), dirigée selon d : deux triangles croisés."""
-    d = np.asarray(d, float) / (np.linalg.norm(d) + 1e-12)
-    e1 = np.cross(d, [0.37, 0.52, 0.77]); e1 /= np.linalg.norm(e1)
-    e2 = np.cross(d, e1)
-    q = to(p)
-    tip, base = q + 0.55 * L * d, q - 0.45 * L * d
-    return VGroup(*[Polygon(tip, base + w * e, base - w * e, fill_color=color, fill_opacity=1, stroke_width=0)
-                    for e in (e1, e2)])
+def head(p, d, color, scale=1.0, L=0.38, w=0.17):
+    """Pointe de flèche PLATE en p (coordonnées de la boule), dans le plan de l'écran, dirigée selon la projection de d."""
+    d = np.asarray(d, float)
+    e = d - np.dot(d, VIEW) * VIEW
+    e = e / (np.linalg.norm(e) + 1e-12)
+    f = np.cross(VIEW, e)
+    q, L, w = to(p), L * scale, w * scale
+    return Polygon(q + 0.6 * L * e, q - 0.4 * L * e + w * f, q - 0.4 * L * e - w * f,
+                   fill_color=color, fill_opacity=1, stroke_width=0)
 
 
-def loop_mob(fn, tmax=1.0, color=lambda t: VEC, offs=lambda t: np.zeros(3), n=220, arrows=True):
+def arrows(fn, specs, tmax=1.0, offs=lambda t: np.zeros(3)):
+    """Flèches à des positions FIXES (τ exacts) : specs = [(τ, couleur), …] ; une flèche n'apparaît que lorsque le
+    tracé l'a dépassée (tmax). Sens = dérivée de la boucle en τ (différence finie)."""
+    g, h = VGroup(), 1e-3
+    for t, col in specs:
+        if tmax >= t + 0.04:
+            d = bg.ball(fn(t + h)) - bg.ball(fn(t - h))
+            g.add(head(bg.ball(fn(t)) + offs(t), d, col))
+    return g
+
+
+def arrows_back_forth(A):
+    """Aller-retour d'amplitude A : le vert descend (−z), l'or remonte (+z), aux milieux de chaque morceau ; les pointes
+    rapetissent avec leur morceau et disparaissent avec lui."""
+    g, z, off = VGroup(), bg.Z, DELTA * side(1.0)
+    runs = [(-min(A, PI) / 2 * z, min(A, PI))]
+    if A > PI:
+        runs.append(((PI - (A - PI) / 2) * z, A - PI))
+    for mid, ln in runs:
+        k = min(ln / 1.2, 1.0)
+        if k > 0.05:
+            g.add(head(mid + off, -z, GREEN, k), head(mid - off, z, GOLD, k))
+    return g
+
+
+def loop_mob(fn, tmax=1.0, color=lambda t: VEC, offs=lambda t: np.zeros(3), n=220):
     """Boucle τ ∈ [0, tmax] dessinée dans la boule : coupée à chaque saut (bord) et à chaque changement de couleur ;
-    un point de la couleur du morceau marque chaque passage par la surface ; une flèche au milieu de chaque morceau
-    assez long donne le sens de parcours."""
+    un point de la couleur du morceau marque chaque passage par la surface."""
     ts = np.linspace(0, tmax, n) + 1e-7
     P = np.array([bg.ball(fn(t)) for t in ts])
     cols = [color(t) for t in ts]
@@ -78,11 +102,6 @@ def loop_mob(fn, tmax=1.0, color=lambda t: VEC, offs=lambda t: np.zeros(3), n=22
             if len(idx) >= 2:
                 pts = [P[k] + offs(ts[k]) for k in idx]
                 g.add(curve(pts, cols[idx[0]]))
-                seg = np.linalg.norm(np.diff(np.array(pts), axis=0), axis=1)
-                if arrows and seg.sum() > 0.9:
-                    m = int(np.searchsorted(np.cumsum(seg), seg.sum() / 2))
-                    m = min(max(m, 1), len(pts) - 2)
-                    g.add(head(pts[m], pts[m + 1] - pts[m - 1], cols[idx[0]]))
             for k in (idx[0], idx[-1]):
                 if np.linalg.norm(P[k]) > PI - 0.06:
                     g.add(dot(P[k] / np.linalg.norm(P[k]) * PI + offs(ts[k]), cols[k], 0.12))
@@ -153,7 +172,8 @@ class Ball(Narrated3D):
         # ---- un tour
         a = ValueTracker(0.0)
         a.add_updater(lambda m: setattr(self, "rv", bg.one_turn(m.get_value())))
-        p1 = always_redraw(lambda: loop_mob(bg.one_turn, max(a.get_value(), 1e-3), lambda t: VEC))
+        p1 = always_redraw(lambda: VGroup(loop_mob(bg.one_turn, max(a.get_value(), 1e-3), lambda t: VEC),
+                                       arrows(bg.one_turn, [(0.25, VEC), (0.75, VEC)], a.get_value())))
         self.add(a, p1)
         lab = self.txt(r"one full turn: one jump", -1.25, VEC)
         self.play(FadeIn(lab), run_time=0.5)
@@ -170,7 +190,8 @@ class Ball(Narrated3D):
         u, tau = ValueTracker(0.0), ValueTracker(0.5)
         upd = lambda m: setattr(self, "rv", bg.stuck(u.get_value(), tau.get_value() % 1.0))
         tau.add_updater(upd)
-        l1 = always_redraw(lambda: loop_mob(lambda t: bg.stuck(u.get_value(), t), 1.0, lambda t: VEC))
+        l1 = always_redraw(lambda: VGroup(loop_mob(lambda t: bg.stuck(u.get_value(), t), 1.0, lambda t: VEC),
+                                       arrows(lambda t: bg.stuck(u.get_value(), t), [(0.5, VEC)])))
         self.add(tau, l1)
         q = self.txt(r"can we shrink it to nothing?", -1.85)
         self.say("Can we undo this turn smoothly? In the ball, that means deforming the loop, little by little, until "
@@ -192,7 +213,9 @@ class Ball(Narrated3D):
         off2 = lambda t: (DELTA if t < 0.5 else -DELTA) * side(s.get_value())
         s, tau = ValueTracker(0.0), ValueTracker(0.0)
         tau.add_updater(lambda m: setattr(self, "rv", bg.two_turns(s.get_value(), m.get_value() % 1.0)))
-        p2 = always_redraw(lambda: loop_mob(lambda t: bg.two_turns(0.0, t), max(tau.get_value(), 1e-3), col2, off2))
+        p2 = always_redraw(lambda: VGroup(
+            loop_mob(lambda t: bg.two_turns(0.0, t), max(tau.get_value(), 1e-3), col2, off2),
+            arrows(lambda t: bg.two_turns(0.0, t), [(0.125, GREEN), (0.375, GREEN), (0.625, GOLD), (0.875, GOLD)], tau.get_value(), off2)))
         self.add(tau, p2)
         lab = VGroup(self.txt(r"first turn", -1.25, GREEN), self.txt(r"second turn", -1.25, GOLD))
         lab[0].shift(1.05 * LEFT); lab[1].shift(1.05 * RIGHT)
@@ -203,7 +226,8 @@ class Ball(Narrated3D):
         d = self.voice("The second one, in gold.")
         self.play(tau.animate.set_value(1.0), run_time=max(d + 0.5, 4.0), rate_func=linear)
         self.remove(p2)
-        l2 = always_redraw(lambda: loop_mob(lambda t: bg.two_turns(s.get_value(), t), 1.0, col2, off2))
+        l2 = always_redraw(lambda: VGroup(loop_mob(lambda t: bg.two_turns(s.get_value(), t), 1.0, col2, off2),
+                                       arrows(lambda t: bg.two_turns(s.get_value(), t), [(0.125, GREEN), (0.375, GREEN), (0.625, GOLD), (0.875, GOLD)], 1.0, off2)))
         self.add(l2)
         a1 = self.txt(r"green $\uparrow$ \quad gold $\uparrow$: \ the turns add up", -1.85, FG, 30)
         self.say("The arrows show the way each turn goes. Both point up: the two turns add up.", FadeIn(a1))
@@ -224,7 +248,8 @@ class Ball(Narrated3D):
         # aller-retour : les flèches opposées se résorbent, les deux sauts disparaissent ensemble
         A = ValueTracker(2 * PI)
         tau.add_updater(lambda m: setattr(self, "rv", bg.back_forth(A.get_value(), m.get_value() % 1.0)))
-        l3 = always_redraw(lambda: loop_mob(lambda t: bg.back_forth(A.get_value(), t), 1.0, col2, off2))
+        l3 = always_redraw(lambda: VGroup(loop_mob(lambda t: bg.back_forth(A.get_value(), t), 1.0, col2, off2),
+                                       arrows_back_forth(A.get_value())))
         self.add(l3)
         t3 = self.txt(r"going and coming back $=$ nothing", -2.45, VEC)
         d = self.voice("Going somewhere and coming back is the same as not moving. So shrink the trip.")
