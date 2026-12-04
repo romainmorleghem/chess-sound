@@ -7,7 +7,7 @@
 4. You Can Take the Square Root of a Vector, but Never the Cube Root
 5. Turn It Once, It Comes Back Negative: the Square Root of a Vector
 
-(The thumbnail says "Square root of a vector?" and "turn it once… it comes back negative", which fits with every title.)
+(The thumbnail shows √(a 3D vector) = ??? and the words "Square root of a vector", which fits with every title.)
 
 ## Thumbnail
 `spinors/video/thumbnail.png` (1280×720). Source: `spinors/video/scenes/thumb.py`

@@ -1,52 +1,40 @@
-"""Miniature YouTube 1280×720 : cd spinors/video/scenes && manim -s -r 1280,720 thumb.py Thumbnail"""
-from sc import np, VGroup, MathTex, FG, MUTED, VEC, SPIN, BG, UP, DOWN, LEFT, RIGHT
-from manim import Scene, Text, BOLD, Arrow, Circle, DEGREES, VMobject, Polygon
+"""Miniature YouTube 1280×720 : cd spinors/video/scenes && manim -s -r 1280,720 thumb.py Thumbnail
+Épurée : √( vecteur 3D ) = ???, et « SQUARE ROOT OF A VECTOR » en bas."""
+from sc import np, VGroup, MathTex, FG, MUTED, VEC, UP, DOWN, LEFT, RIGHT
+from manim import ThreeDScene, Text, BOLD, Arrow3D, DashedLine, Dot3D, Polygon, DEGREES
+
+PHI, THETA = 66 * DEGREES, -40 * DEGREES
+RIGHT3 = np.array([-np.sin(THETA), np.cos(THETA), 0.0])
+UP3 = np.array([-np.cos(PHI) * np.cos(THETA), -np.cos(PHI) * np.sin(THETA), np.sin(PHI)])
 
 
-def vec(a, b, color, width=16):
-    return Arrow(a, b, buff=0, color=color, stroke_width=width,
-                 max_tip_length_to_length_ratio=0.3, max_stroke_width_to_length_ratio=20)
+def screen(p):
+    return np.array([np.dot(p, RIGHT3), np.dot(p, UP3), 0.0])
 
 
-def polar(c, r, deg):
-    return c + r * np.array([np.cos(deg * DEGREES), np.sin(deg * DEGREES), 0.0])
-
-
-def arc(c, r, a0, a1, color, width=10, tip=0.34):
-    """Arc fléché de centre c, du degré a0 au degré a1 (sens direct), pointe triangulaire au bout."""
-    pts = [polar(c, r, a) for a in np.linspace(a0, a1 - 6, 80)]
-    line = VMobject(stroke_color=color, stroke_width=width).set_points_smoothly(pts)
-    e = polar(c, r, a1)
-    t = np.array([-np.sin(a1 * DEGREES), np.cos(a1 * DEGREES), 0.0])
-    n = np.array([np.cos(a1 * DEGREES), np.sin(a1 * DEGREES), 0.0])
-    b = e - tip * t
-    return VGroup(line, Polygon(e + 0.25 * tip * t, b + 0.55 * tip * n, b - 0.55 * tip * n, fill_color=color,
-                                fill_opacity=1, stroke_width=0))
-
-
-class Thumbnail(Scene):
+class Thumbnail(ThreeDScene):
     def construct(self):
-        # √( vecteur ) = ± spineur
-        rad = MathTex(r"\sqrt{\phantom{MM}}", color=FG).scale(2.5).move_to(4.75 * LEFT + 1.95 * UP)
-        x0, x1 = rad.get_left()[0] + 0.42 * rad.width, rad.get_right()[0] - 0.15
-        y0, y1 = rad.get_bottom()[1] + 0.2, rad.get_top()[1] - 0.35
-        v = vec(np.array([x0 + 0.1, y0, 0]), np.array([x1, y1, 0]), VEC)
-        eq = MathTex(r"=\,\pm", color=FG).scale(2.2).next_to(rad, RIGHT, buff=0.3).shift(0.2 * DOWN)
-        o = eq.get_right() + 0.35 * RIGHT + 0.75 * DOWN
-        s = vec(o, polar(o, 1.6, 28), SPIN)
+        self.set_camera_orientation(phi=PHI, theta=THETA)
+        rad = MathTex(r"\sqrt{\rule{0pt}{1.55em}\hspace{2.3em}}", color=FG).scale(3.55).move_to(2.25 * LEFT + 0.7 * UP)
+        inside = rad.get_center() + 0.16 * rad.width * RIGHT + 0.12 * DOWN     # centre de l'intérieur du radical
 
-        # cadran : le vecteur fait un tour complet, le spineur seulement un demi-tour → −ψ
-        c = 4.7 * RIGHT + 1.8 * UP
-        ring = Circle(radius=1.45, color=MUTED, stroke_width=3).move_to(c)
-        full = arc(c, 1.18, 8, 344, VEC)
-        half = arc(c, 0.72, 8, 172, SPIN)
-        l1 = MathTex(r"360^\circ", color=VEC).scale(1.15).move_to(polar(c, 1.9, 40))
-        l2 = MathTex(r"-\psi", color=SPIN).scale(1.35).move_to(c + 0.42 * DOWN)
-        dial = VGroup(ring, full, half, l1, l2)
+        # vecteur + plancher (le carré sous lui) : on le met à l'échelle et on centre sa boîte écran sur `inside`
+        tip, L = np.array([1.0, 1.35, 1.4]), 1.0
+        floor = [np.zeros(3), np.array([1.6, 0, 0]), np.array([1.6, 1.75, 0]), np.array([0, 1.75, 0])]
+        pts = np.array([screen(p) for p in floor + [tip]])
+        k = 0.8 * rad.height / np.ptp(pts[:, 1])
+        mid = (pts.min(0) + pts.max(0)) / 2 * k
+        shift3 = (inside - mid)[0] * RIGHT3 + (inside - mid)[1] * UP3
+        P = lambda p: k * np.asarray(p, float) + shift3
+        foot = np.array([tip[0], tip[1], 0.0])
+        plane = Polygon(*[P(p) for p in floor], fill_color=MUTED, fill_opacity=0.16, stroke_color=MUTED,
+                        stroke_width=2.5, stroke_opacity=0.5)
+        dash = dict(stroke_width=4, color=MUTED, dash_length=0.12)
+        guides = VGroup(DashedLine(P(tip), P(foot), **dash), DashedLine(P(np.zeros(3)), P(foot), **dash))
+        v = Arrow3D(P(np.zeros(3)), P(tip), color=VEC, thickness=0.1, height=0.6, base_radius=0.23, resolution=24)
+        self.add(plane, guides, v, Dot3D(P(np.zeros(3)), radius=0.09, color=FG))
 
-        t1 = Text("SQUARE ROOT", font="DejaVu Sans", weight=BOLD, font_size=88, color=FG)
-        t2 = Text("OF A VECTOR?", font="DejaVu Sans", weight=BOLD, font_size=88, color=VEC)
-        txt = VGroup(t1, t2).arrange(DOWN, buff=0.3).scale_to_fit_width(11.6).move_to(1.55 * DOWN)
-        t3 = Text("turn it once… it comes back negative", font="DejaVu Sans", font_size=34, color=SPIN)
-        t3.scale_to_fit_width(8.6).next_to(txt, DOWN, buff=0.35)
-        self.add(rad, v, eq, s, dial, txt, t3)
+        eq = MathTex(r"=\;???", color=FG).scale(3.6).next_to(rad, RIGHT, buff=0.6).shift(0.25 * DOWN)
+        t = Text("SQUARE ROOT OF A VECTOR", font="DejaVu Sans", weight=BOLD, font_size=80, color=VEC)
+        t.scale_to_fit_width(12.0).move_to(2.85 * DOWN)
+        self.add_fixed_in_frame_mobjects(rad, eq, t)
