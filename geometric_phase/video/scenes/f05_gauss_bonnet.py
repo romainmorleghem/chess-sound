@@ -1,7 +1,6 @@
 """f05 · Gauss–Bonnet. Ce que tourne la boucle + la courbure à l'intérieur = 360° : cercle de Paris (271° + 89°),
-triangle à trois angles droits (3 × 90° + 90°), boucle sur une table (360° + 0°). Formule générale ; surfaces fermées :
-courbure totale 720° pour toute « patate », 0° pour une bouée (720° × (1 − trous)). Ouverture : holonomie = phase
-géométrique (lumière, chat, Berry, Aharonov–Bohm). Vérifications : validate.py §f05."""
+triangle à trois angles droits (3 × 90° + 90°), boucle sur une table (360° + 0°). Formule générale ;
+conclusion : holonomie = phase géométrique. Vérifications : validate.py §f05."""
 from sc import Narrated, np, VGroup, Tex, MathTex, FG, MUTED, VEC, PURPLE, UP, DOWN, LEFT, RIGHT, ORIGIN
 from manim import (FadeIn, FadeOut, Write, Create, Transform, Polygon, Circle, Ellipse, Rectangle, VMobject, Line,
                    GrowFromEdge, ManimColor, Annulus)
@@ -117,33 +116,6 @@ class GaussBonnet(Narrated):
                  "arrow. No need to leave the surface. That is exactly what Foucault's pendulum does.", FadeIn(t2))
         self.clear(VGroup(t1, f, labs, t2))
 
-        # ---- surfaces fermées
-        s1 = Circle(radius=1.05, fill_color=OCEAN, fill_opacity=1, stroke_color=ManimColor("#6F8AA8"), stroke_width=2)
-        s1.move_to(np.array([-3.4, 0.5, 0]))
-        t = np.linspace(0, 2 * np.pi, 160)
-        rr = 1.05 * (1 + 0.16 * np.sin(3 * t) + 0.1 * np.cos(2 * t) + 0.06 * np.sin(5 * t))
-        potato = Polygon(*[np.array([-3.4 + rr[k] * np.cos(t[k]), 0.5 + 0.85 * rr[k] * np.sin(t[k]), 0])
-                           for k in range(len(t))], fill_color=ManimColor("#7A5C3A"), fill_opacity=1,
-                         stroke_color=ManimColor("#B08A5A"), stroke_width=2)
-        l1 = MathTex(r"\text{total curvature} = 720^\circ", font_size=34, color=PURPLE).move_to(np.array([-3.4, -1.25, 0]))
-        self.say("Now take a whole sphere, with no loop at all. Its total curvature, its whole area, is seven hundred "
-                 "and twenty degrees: two full turns.", FadeIn(s1), FadeIn(l1))
-        self.play(Transform(s1, potato), run_time=1.6)
-        l2 = Tex(r"any potato: still $720^\circ$", font_size=30, color=FG).move_to(np.array([-3.4, -1.85, 0]))
-        self.say("Squash it into a potato: the curvature moves around, but the total stays seven hundred and twenty "
-                 "degrees.", FadeIn(l2))
-        tor = VGroup(Ellipse(width=2.8, height=1.6, fill_color=ManimColor("#B5651D"), fill_opacity=1,
-                             stroke_color=ManimColor("#D08A45"), stroke_width=2),
-                     Ellipse(width=1.0, height=0.42, fill_color=ManimColor("#0E1116"), fill_opacity=1,
-                             stroke_color=ManimColor("#D08A45"), stroke_width=2)).move_to(np.array([3.2, 0.5, 0]))
-        l3 = MathTex(r"\text{a doughnut: } 0^\circ", font_size=34, color=PURPLE).move_to(np.array([3.2, -1.25, 0]))
-        l4 = Tex(r"$720^\circ \times (1 - \text{number of holes})$", font_size=34, color=FG).move_to(np.array([0, -2.9, 0]))
-        self.say("A doughnut: zero. Curved outside, curved the other way inside, and it all cancels. The total "
-                 "curvature only counts the holes.", FadeIn(tor), FadeIn(l3))
-        self.say("Seven hundred and twenty degrees, times one minus the number of holes. Geometry, adding up to "
-                 "topology.", FadeIn(l4))
-        self.clear(VGroup(s1, l1, l2, tor, l3, l4))
-
         # ---- ouverture
         o1 = Tex(r"the turn a loop leaves on an arrow: a \emph{holonomy}", font_size=38, color=FG).move_to(2.0 * UP)
         o2 = Tex(r"in physics: a \emph{geometric phase}", font_size=38, color=VEC).move_to(1.2 * UP)
@@ -152,11 +124,5 @@ class GaussBonnet(Narrated):
         self.say("The turn that a loop leaves on an arrow has a name: a holonomy. In physics, it is called a geometric "
                  "phase. It does not depend on how fast you go around, only on the shape of the loop.",
                  FadeIn(o1), FadeIn(o2), FadeIn(o3))
-        nxt = VGroup(Tex(r"light in a coiled fibre", font_size=32, color=FG),
-                     Tex(r"a falling cat", font_size=32, color=FG),
-                     Tex(r"quantum mechanics: Berry (1984), Aharonov--Bohm (1959)", font_size=32, color=FG))
-        nxt.arrange(DOWN, buff=0.22).move_to(1.9 * DOWN)
-        self.say("We will meet it again and again: in light travelling through a coiled fibre, in a falling cat that "
-                 "lands on its feet, and at the heart of quantum mechanics, where Michael Berry found it in 1984, and "
-                 "where Aharonov and Bohm found a phase with no force at all.", FadeIn(nxt, lag_ratio=0.4))
-        self.clear(VGroup(o1, o2, o3, nxt), hold=2.0)
+        self.say("We will meet it again.")
+        self.clear(VGroup(o1, o2, o3), hold=2.0)
