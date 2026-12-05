@@ -7,7 +7,7 @@
 4. The Geometry Behind Foucault's Pendulum
 5. Foucault's Pendulum and the Curvature of the Earth
 
-(The thumbnail: an arrow carried along the 30° N parallel comes back reversed (holonomy 180°), with "FOUCAULT'S PENDULUM IS PURE GEOMETRY". Since the thumbnail already says title 1, titles 2 or 3 avoid repeating it.)
+(The thumbnail: the video's diagram, the globe seen from above the North Pole, tangent floors all around the parallel of Paris with north (white) and the plane of swing (gold), carried without turning; back at the start, the plane has turned. Text: "FOUCAULT'S PENDULUM IS PURE GEOMETRY", so titles 2 or 3 avoid repeating it.)
 
 ## Thumbnail
 `geometric_phase/video/thumbnail.png` (1280×720). Source: `geometric_phase/video/scenes/thumb.py`
