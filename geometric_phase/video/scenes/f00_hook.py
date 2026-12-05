@@ -28,7 +28,7 @@ class Hook(Narrated3D):
         hours = ValueTracker(0.0)          # temps « réel » affiché (heures)
         ph = ValueTracker(0.0)             # phase de l'oscillation (accélérée, pour l'œil)
         ph.add_updater(lambda m, dt: m.increment_value(dt * 2 * np.pi / 2.2))
-        psi = lambda: np.radians(RATE * hours.get_value())
+        psi = lambda: np.radians(70 + RATE * hours.get_value())   # départ : de gauche à droite
 
         def bob_pos():
             x = A * np.sin(ph.get_value())
@@ -41,8 +41,8 @@ class Hook(Narrated3D):
         line_now = always_redraw(lambda: Line(-A * swing_dir(psi()) + 0.01 * UP * 0, A * swing_dir(psi()),
                                               stroke_color=VEC, stroke_width=4).set_z_index(2))
         self.add(ph, floor)
-        t0 = self.flat(Tex(r"Paris, the Panth\'eon, 1851", font_size=40, color=FG).move_to(3.1 * UP))
-        t1 = self.flat(Tex(r"a 28\,kg ball, on a wire 67\,m long", font_size=30, color=MUTED).move_to(2.5 * UP))
+        t0 = self.flat(Tex(r"Paris, the Panth\'eon, 1851", font_size=40, color=FG).move_to(np.array([-4.3, 3.1, 0])))
+        t1 = self.flat(Tex(r"a 28\,kg ball, on a wire 67\,m long", font_size=30, color=MUTED).move_to(np.array([-4.3, 2.5, 0])))
         self.say("Paris, 1851. In the Panthéon, Léon Foucault hangs a heavy ball from a wire sixty-seven metres long, "
                  "and lets it swing.", FadeIn(t0), FadeIn(t1), FadeIn(wire), FadeIn(bob), FadeIn(line_now))
 
@@ -59,7 +59,7 @@ class Hook(Narrated3D):
                        "turns: about eleven degrees every hour.")
         self.play(FadeIn(lab_tl), run_time=0.3)
         for k in range(1, 9):
-            self.play(hours.animate(rate_func=linear).set_value(k * 2.0), run_time=max(d, 8.0) / 8)
+            self.play(hours.animate(rate_func=linear).set_value(k * 1.5), run_time=max(d, 8.0) / 8)
             fan.add(Line(-A * swing_dir(psi()), A * swing_dir(psi()), stroke_color=VEC, stroke_width=2,
                          stroke_opacity=0.35))
             self.add(fan[-1])

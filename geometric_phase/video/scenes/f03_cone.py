@@ -163,7 +163,6 @@ class Cone(Narrated3D):
                                                for a in np.linspace(a0 + TH, a0 + 2 * np.pi, 30)],
                         fill_color=PURPLE, fill_opacity=0.25, stroke_width=0)
         gap = 2 * np.pi - TH
-        gap_lab = MathTex(r"89^\circ", font_size=34, color=PURPLE).move_to(O + 1.75 * DOWN)
         self.flat(start, wedge)
         self.say("And with respect to where it started? Here it is, at the start. The two edges of the cut are the "
                  "same meridian.", FadeIn(start), FadeIn(wedge))
@@ -178,9 +177,9 @@ class Cone(Narrated3D):
         a_s = np.arctan2(dvec[1], dvec[0])
         ang = Arc(radius=0.55, start_angle=a_s, angle=gap, arc_center=p0, stroke_color=PURPLE, stroke_width=5)
         lab = MathTex(r"89^\circ", font_size=34, color=PURPLE).move_to(p0 + 0.85 * np.array([np.cos(a_s + gap / 2), np.sin(a_s + gap / 2), 0]))
-        self.flat(ang, lab, gap_lab)
+        self.flat(ang, lab)
         self.say("The arrow comes back turned by eighty-nine degrees: exactly the angle of the missing wedge.",
-                 Create(ang), FadeIn(lab), FadeIn(gap_lab))
+                 Create(ang), FadeIn(lab))
         self.say("On a flat table, nothing would be missing, and the arrow would come back unchanged. These "
                  "eighty-nine degrees are the curvature of the globe, caught by the loop.")
-        self.clear(VGroup(diag, th_lab, num, nl, start, wedge, gap_lab, end, dot_end, ang, lab))
+        self.clear(VGroup(diag, th_lab, num, nl, start, wedge, end, dot_end, ang, lab))

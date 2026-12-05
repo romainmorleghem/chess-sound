@@ -33,11 +33,11 @@ def station(phi, opacity=1.0, z=5):
     n = g.sph(LAT, lon)
     p = R * 1.01 * n
     nth, est = g.north(LAT, lon), g.east(LAT, lon)
-    disc = Polygon(*[p + 0.42 * (np.cos(a) * nth + np.sin(a) * est) for a in np.linspace(0, 2 * np.pi, 40)],
+    disc = Polygon(*[p + 0.64 * (np.cos(a) * nth + np.sin(a) * est) for a in np.linspace(0, 2 * np.pi, 40)],
                    fill_color=PAPER, fill_opacity=0.25 * opacity, stroke_color=PAPER, stroke_width=1.5,
                    stroke_opacity=0.6 * opacity).set_z_index(z - 1)
-    north_tick = flat_arrow(p, nth, n, MUTED, 0.42, 0.04, 0.13, z=z, opacity=opacity)
-    swing = seg(p, g.tangent(LAT, lon, g.heading_parallel(LAT, phi)), n, 0.42, VEC, 0.07, z + 1, opacity)
+    north_tick = flat_arrow(p, nth, n, FG, 0.62, 0.06, 0.18, z=z, opacity=0.8 * opacity)
+    swing = seg(p, g.tangent(LAT, lon, g.heading_parallel(LAT, phi)), n, 0.62, VEC, 0.11, z + 1, opacity)
     return VGroup(disc, north_tick, swing).shift(C)
 
 
@@ -80,7 +80,7 @@ class Pendulum(Narrated3D):
         self.play(FadeIn(sph), FadeIn(pars), FadeIn(mer), FadeIn(par), FadeIn(c0), run_time=1.0)
         self.add(st)
         leg = VGroup(Tex(r"gold: the plane of swing", font_size=28, color=VEC),
-                     Tex(r"grey: north, on the ground", font_size=28, color=MUTED)).arrange(DOWN, buff=0.15)
+                     Tex(r"white arrow: north, on the ground", font_size=28, color=FG)).arrange(DOWN, buff=0.15)
         leg.move_to(TX * RIGHT + 1.7 * UP)
         self.flat(leg)
         self.say("Watch one turn of the Earth, from above the North Pole. Paris travels around its circle.",

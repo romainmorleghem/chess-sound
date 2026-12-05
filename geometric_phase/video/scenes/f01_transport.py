@@ -4,7 +4,7 @@
 le même angle avec le chemin. Vérifications : validate.py §f01."""
 from sc import Narrated3D, np, VGroup, Tex, MathTex, FG, MUTED, VEC, PURPLE, UP, DOWN, LEFT, RIGHT
 from manim import (FadeIn, FadeOut, ValueTracker, always_redraw, linear, DEGREES, VMobject, Create, Dot,
-                   Polygon, Arc)
+                   Polygon, Arc, Circle, Line)
 import sphgeo as g
 from globe import R, globe, mesh, polyline, flat_arrow, tarrow, view_dir
 
@@ -108,18 +108,35 @@ class Transport(Narrated3D):
         arr = arrow_now()
         self.add(arr)
 
-        # ---- l'angle au pôle
+        # ---- l'angle au pôle (petit en 3D) + encart vu d'au-dessus du pôle
         apex = C + R * 1.012 * np.array([0, 0, 1.0])
         ang = polyline([apex + 0.55 * np.array([np.cos(a), np.sin(a), 0]) for a in np.linspace(LA, LB, 30)],
                        PURPLE, 5, 1.0, None, z=6)
+        self.play(FadeOut(VGroup(q, c1, cs)), run_time=0.5)
+        P = np.array([TX, 0.75, 0])
+        up2 = -np.array([np.cos(THETA), np.sin(THETA), 0])
+        scr = lambda lo: np.array([np.dot([np.cos(lo), np.sin(lo), 0], RIGHT3), np.dot([np.cos(lo), np.sin(lo), 0], up2), 0])
+        Z = np.array([0, 0, 1.0])
+        disc = Circle(radius=1.35, stroke_color=MUTED, stroke_width=2, fill_color=MUTED, fill_opacity=0.08).move_to(P)
+        rays = VGroup(*[Line(P, P + 1.35 * scr(lo), stroke_color=VEC, stroke_width=3, stroke_opacity=0.6) for lo in (LA, LB)])
+        a_start = flat_arrow(P, scr(LA), Z, VEC, 1.15, 0.08, 0.26, z=5, opacity=0.45)
+        a_end = flat_arrow(P, scr(LB), Z, VEC, 1.15, 0.08, 0.26, z=6)
+        aa, ab = np.arctan2(scr(LA)[1], scr(LA)[0]), np.arctan2(scr(LB)[1], scr(LB)[0])
+        arc2 = Arc(radius=0.6, start_angle=aa, angle=(ab - aa + np.pi) % (2 * np.pi) - np.pi, arc_center=P,
+                   stroke_color=PURPLE, stroke_width=5)
+        mid = (aa + ab) / 2 if abs(ab - aa) < np.pi else (aa + ab) / 2 + np.pi
+        l90 = MathTex(r"90^\circ", font_size=36, color=PURPLE).move_to(P + 0.95 * np.array([np.cos(mid), np.sin(mid), 0]))
+        ttl = Tex(r"seen from above the pole", font_size=28, color=MUTED).move_to(P + 1.75 * UP)
+        lg = Tex(r"faint: at the start \quad bright: at the end", font_size=24, color=VEC).move_to(P + 1.65 * DOWN)
+        inset = self.flat(VGroup(disc, rays, a_start, a_end, arc2, l90, ttl, lg))
         r1 = self.txt(r"back at the pole: turned by $90^\circ$,\\ though we never turned it", -1.75, PURPLE)
         self.say("Back at the pole, the arrow has turned by a quarter of a turn, ninety degrees, although we never "
-                 "turned it.", Create(ang), FadeIn(r1))
+                 "turned it.", Create(ang), FadeIn(inset), FadeIn(r1))
 
         # ---- d'où viennent les 90° : l'aire du triangle
         tri3 = mesh(lambda la, lo: R * 1.002 * g.sph(la, lo), np.linspace(0, np.pi / 2, 16), np.linspace(LA, LB, 16),
                     PURPLE, 0.35, view=V, z=1, stroke=0).shift(C)
-        self.play(FadeOut(VGroup(q, c1, cs)), run_time=0.6)
+        self.play(FadeOut(VGroup(inset, r1)), run_time=0.6)
         e1 = self.txt(r"three right angles: $270^\circ$, not $180^\circ$", 2.3)
         e2 = self.txt(r"the extra $90^\circ$ $=$ the rotation", 1.6, PURPLE)
         e3 = self.txt(r"$=$ the area of the triangle: $\tfrac18$ of the globe", 0.9, PURPLE)
@@ -135,7 +152,7 @@ class Transport(Narrated3D):
         self.say("This is the rule. Carried around a loop on a sphere, an arrow comes back turned by the area inside "
                  "the loop, divided by the square of the radius. That is what curvature means: a flat table has none, "
                  "a sphere has some everywhere.", FadeIn(rule))
-        g2 = self.txt(r"along each side (a great circle), the arrow keeps\\ the same angle with the road", -2.2, MUTED, 27)
+        g2 = self.txt(r"along each side (a great circle), the arrow keeps\\ the same angle with the road", -2.0, MUTED, 27)
         self.say("Notice also: along each side, a great circle, the arrow kept the same angle with the road. Remember "
                  "this: great circles will come back in a moment.", FadeIn(g2))
-        self.clear(VGroup(gl, trail, start_ghost, arr, ang, tri3, e1, e2, e3, e4, r1, rule, g2))
+        self.clear(VGroup(gl, trail, start_ghost, arr, ang, tri3, e1, e2, e3, e4, rule, g2))

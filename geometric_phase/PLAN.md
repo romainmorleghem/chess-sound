@@ -42,15 +42,15 @@ Notations : sphère de rayon R (Terre), latitude λ, Ω = 2π / jour sidéral (2
   surface courbe = un tour ». Bonus : triangle géodésique à trois angles droits (octant) : somme des angles = π + aire
   (π/2 pour l'octant de la sphère unité) ; Gauss–Bonnet global : ∬ K dA = 2π χ (sphère : 4π).
 
-## Épisode 1 — storyboard (premier jet)
-| # | Contenu | Visuel |
-|---|---|---|
-| e00 | Accroche : un pendule qui ne fait qu'osciller, et pourtant son plan tourne ; à Paris un tour en ~32 h, au pôle en 1 jour, à l'équateur jamais. Pourquoi sin λ ? Réponse : la géométrie de la sphère | pendule 3D au Panthéon stylisé, trace au sol qui tourne |
-| e01 | Transporter une flèche « sans la tourner » : plan (évident), puis sphère : triangle nord-pôle / équateur / équateur, la flèche revient tournée de 90° = aire / R² | sphère 3D, flèche tangente transportée, octant coloré |
-| e02 | Le ruban : bande droite collée sur l'équateur → à plat ; sur un parallèle → plis. Pourquoi : longueurs des deux bords | animation 3D du ruban qui épouse l'équateur puis plisse sur un parallèle |
-| e03 | Le cône tangent : on l'enroule sur le parallèle, on le déroule, la flèche « constante » sur le secteur, l'angle manquant apparaît | cône 3D tangent → déroulement animé → secteur plat |
-| e04 | Le pendule = la flèche : vitesse 2π sin λ par jour ; balayage des latitudes ; équateur (géodésique, cylindre) et pôle (la Terre tourne dessous) | sphère + plusieurs parallèles, compteur d'angle, courbe sin λ |
-| e05 | Gauss–Bonnet : virage de la courbe + courbure enclose = un tour ; vérif sur la calotte ; triangle sphérique ; ouverture : holonomie = trace de la courbure, et elle reviendra en quantique (Berry, Aharonov–Bohm) | barres « k_g » + « aire » qui s'additionnent à 2π |
+## Épisode 1 — storyboard (brouillon 480p rendu)
+| # | Contenu | Visuel | Durée |
+|---|---|---|---|
+| f00 | Panthéon 1851 (67 m, 28 kg) ; le plan tourne de 11,3°/h ; pôle 23 h 56, Paris 31,8 h, équateur jamais ; pourquoi sin λ ? → la géométrie ; titre | pendule 3D, éventail de traces au sol, accéléré | 0:55 |
+| f01 | Table plate : la flèche revient identique. Globe : pôle → équateur → ¼ d'équateur → pôle, la flèche revient tournée de 90° = 270° − 180° = aire (π/2) ; règle : angle = aire / R² ; le long d'un grand cercle, angle constant avec la route | triangle 2D, globe 3D, encart vu du pôle | 1:40 |
+| f02 | Ruban droit : à plat sur l'équateur (cylindre tangent) ; posé à plat à 50° N il suit un grand cercle (géodésique) ; forcé le long du parallèle : bourrelets (bord nord plus court) ; une bande à plat ici doit être courbe | globe 3D + ruban en facettes | 1:14 |
+| f03 | Cône tangent au parallèle de Paris ; même plan tangent → même transport ; on le déroule : secteur 271° = 360° sin λ ; flèche constante, nord (vers la pointe) qui tourne : 271° par rapport au nord ; recollage : 89° par rapport au départ (coin manquant) | cône 3D déroulé (isométrie), schéma plat | 1:42 |
+| f04 | Aucune force ne tord le plan → transport parallèle ; un tour de Terre vu du pôle : 271° ; remarque honnête (approximation, Coriolis donne pareil) ; toutes latitudes : courbe 360° sin λ, bande (équateur), secteur (Paris), disque (pôle) | globe vu d'en haut, station de Paris, schémas plats | 1:44 |
+| f05 | Gauss–Bonnet : virage + courbure = 360° (Paris 271 + 89, triangle 270 + 90, table 360 + 0) ; formule ; surfaces fermées 720° × (1 − trous) ; holonomie = phase géométrique ; suite : fibre, chat, Berry, Aharonov–Bohm | barres, formule, patate, bouée | 2:21 |
 
 ## Synthèse : phénomènes classiques de phase géométrique (de mémoire, références à confirmer par recherche web)
 - Pendule de Foucault (1851) — holonomie de la sphère.
@@ -71,7 +71,12 @@ Notations : sphère de rayon R (Terre), latitude λ, Ω = 2π / jour sidéral (2
 - Witten (1989) : théorie de Chern–Simons et polynôme de Jones des nœuds.
 
 ## État
-Plan seulement (rien de codé). Prochaine étape : `geometric_phase/prototypes/validate.py` (formules ci-dessus,
-y compris transport parallèle numérique le long d'un parallèle et déroulement du cône), puis prototypes 3D (ruban,
-cône), puis scènes. Recherche web pour confirmer les références de la synthèse.
+Brouillon 480p complet de l'épisode 1 (≈ 9 min 40) ; `prototypes/validate.py` : 61/61 ; QC_CHECK propre.
+Fichiers : `video/scenes/sphgeo.py` (géométrie : transport, ruban, cône déroulé), `video/scenes/globe.py` (dessin du globe :
+sphère d'abord, puis facettes plates au z_index plus grand, faces cachées omises), `video/scenes/sc.py` (socle ;
+`self.live(fn)` pour un objet fixé à l'écran ET redessiné), `video/render.py` (`--only f03`, `--frames f03`, `-q f`).
+Références confirmées par recherche web (Tomita–Chiao PRL 57, 937 (1986) ; Kane–Scher 1969 ; Montgomery 1993 ;
+Hannay J. Phys. A 18, 221 (1985) ; Shapere–Wilczek J. Fluid Mech. 198, 557 (1989) ; Rytov 1938, Vladimirskii 1941 ;
+pendule : 67 m, 28 kg). Point d'honnêteté : la géométrie ne « cause » pas la précession, elle coïncide avec le résultat
+physique (Coriolis) dans l'approximation adiabatique — dit dans f04.
 Environnement : comme `spinors/` (voir `path_integrals/ROADMAP.md`, branche path_integrals, section « Environnement »).
