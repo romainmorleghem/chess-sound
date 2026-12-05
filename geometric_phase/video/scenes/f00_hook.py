@@ -71,7 +71,7 @@ class Hook(Narrated3D):
             Tex(r"North Pole: a full turn in 23\,h\,56\,min", font_size=32, color=FG),
             Tex(r"Paris: $11.3^\circ$ per hour, a full turn in 31.8\,h", font_size=32, color=VEC),
             Tex(r"equator: it never turns", font_size=32, color=FG)).arrange(DOWN, buff=0.22, aligned_edge=LEFT)
-        rows.move_to(np.array([-3.2, 2.85, 0]))
+        rows.move_to(np.array([-3.7, 2.85, 0]))
         self.flat(rows)
         self.say("At the North Pole, it would make a full turn in one day. At the equator, it would not turn at all. "
                  "And in Paris, a full turn takes almost thirty-two hours.", FadeIn(rows, lag_ratio=0.4))
