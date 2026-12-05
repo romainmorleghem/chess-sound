@@ -41,7 +41,7 @@ rates_t = {d: T.rate(np.radians(d)) for d in (0, 45, 90, 135, 180)}
 check("donut : 0°, 255°, 360°, 255°, 0° (équateur ext., 45°, dessus, 135°, équateur int.)",
       [round(v) for v in rates_t.values()] == [0, 255, 360, 255, 0], ", ".join(f"{v:.1f}" for v in rates_t.values()))
 check("donut : dessous −360° (sens inverse)", abs(T.rate(-PI / 2) + 360) < 1e-6)
-for r in (1.0, 0.7, 0.4, 0.2):
+for r in (1.0, 0.9, 0.6, 0.35, 0.18):
     t = -np.log(r)
     check(f"trompette : r = {r} R → 360° × r/R = {360 * r:.0f}°", abs(P.rate(t) - 360 * r) < 1e-3, f"{P.rate(t):.2f}")
 

@@ -17,15 +17,15 @@ class Doughnut(Narrated):
         cam = d3.Cam(38, -90, 2.35, (-2.4, -0.55))
         pl = Planet(S, cam, nv=96)
         body = pl.body()
-        ax = VGroup(d3.axis(cam, 0.0, 1.25), d3.spin_arrow(cam, 1.05, 0.22))
+        ax = VGroup(d3.axis(cam, 0.0, 1.7), d3.spin_arrow(cam, 1.45, 0.22))
         self.say("Now, a doughnut planet, spinning around the axis through its hole.", FadeIn(body), FadeIn(ax))
         F, B = -PI / 2, PI / 2                                   # méridien de devant, méridien du fond
-        spots = [(0.0, F), (PI / 4, F), (PI / 2, F), (3 * PI / 4, B), (PI - 0.02, B)]
+        spots = [(0.0, F), (PI / 4, F), (PI / 2, F), (3 * PI / 4, B), (PI, B)]
         day = Day(pl, spots, 0.17)
-        labs = day.labels([(-0.7, -0.05), (-0.75, 0.0), (-0.72, 0.12), (0.72, 0.1), (0.7, -0.12)], fs=28)
+        labs = day.labels([(-0.7, -0.05), (-0.75, 0.0), (-0.72, 0.12), (-0.72, 0.1), (0.62, 0.05)], fs=28)
         names = VGroup(Tex(r"outer equator", font_size=24, color=MUTED).next_to(pl.place(0.0, F), DOWN, buff=0.3),
-                       Tex(r"inner equator", font_size=24, color=MUTED).move_to(pl.place(PI, B) + np.array([0.0, 0.42, 0])))
-        ck = clock(day, np.array([-2.4, -3.3, 0]))
+                       Tex(r"inner equator", font_size=24, color=MUTED).move_to(pl.place(PI, B) + np.array([1.95, -0.12, 0])))
+        ck = clock(day, np.array([TX, -3.3, 0]))
         c1 = self.txt(r"the vertical tilts like on a ball,\\ going round the tube", 2.4)
         self.say("Walk from the outer equator, over the top, and down into the hole. Your vertical tilts just like "
                  "on a ball.", FadeIn(day.mobs), FadeIn(names), FadeIn(c1))

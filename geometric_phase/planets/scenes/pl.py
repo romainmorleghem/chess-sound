@@ -31,7 +31,8 @@ class Planet:
         self.color = color or COL[S.name]
 
     def body(self, kmax=None):
-        return d3.surface(self.S, self.cam, color=self.color, ts=samples(self.S), nv=self.nv, kmax=kmax)
+        m = d3.surface(self.S, self.cam, color=self.color, ts=samples(self.S), nv=self.nv, kmax=kmax)
+        return m.set_z_index(-1 if kmax else -2)          # la surface reste toujours sous les pendules et les textes
 
     def place(self, t, v):
         return self.cam.p(self.S.X(t, v))
