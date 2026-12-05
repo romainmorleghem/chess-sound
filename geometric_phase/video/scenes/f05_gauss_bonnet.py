@@ -124,5 +124,4 @@ class GaussBonnet(Narrated):
         self.say("The turn that a loop leaves on an arrow has a name: a holonomy. In physics, it is called a geometric "
                  "phase. It does not depend on how fast you go around, only on the shape of the loop.",
                  FadeIn(o1), FadeIn(o2), FadeIn(o3))
-        self.say("We will meet it again.")
         self.clear(VGroup(o1, o2, o3), hold=2.0)
