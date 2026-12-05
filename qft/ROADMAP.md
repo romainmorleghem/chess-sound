@@ -115,7 +115,7 @@ Validation : `python3 qft/prototypes/ep05_validate.py` → TOUT OK.
 Validation : `python3 qft/prototypes/ep06_validate.py` → TOUT OK.
 Piège noté : un paquet en somme discrète sur p est périodique en x (période 2π/Δp) ; toujours intégrer sur moins d'une période.
 
-## Épisode 07 — « How to write down a theory » (brouillon 480p, 6 min 12, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 07 — « How to write down a theory » — VALIDÉ (1080p30, 6 min 12 : `qft/video/ep07/qft_ep07_1080p30.mp4`)
 Toutes les animations de champ sont des simulations sur réseau 1D (saute-mouton, `e07.py`, L = 40, N = 800).
 | Séq | Contenu | Démo exacte |
 |---|---|---|
@@ -127,6 +127,16 @@ Toutes les animations de champ sont des simulations sur réseau 1D (saute-mouton
 | s05 | deux champs, U = g(φ1²+φ2²)² ; flèches (φ1, φ2) ; rotation θ : E = 4.774305 fixe ; tourner puis évoluer = évoluer puis tourner (fantômes) ; SO(2) | 5e−15 |
 | s06 | ψ = (φ1 + iφ2)/√2, Argand ; ℒ complexe ; U(1) e^{iα} ; bilan | |
 Validation : `python3 qft/prototypes/ep07_validate.py` → TOUT OK.
+
+## Épisode 08 — « The passage of time » (brouillon 480p, 5 min 30, QC propre) — EN ATTENTE DE RETOURS
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | pas d'opérateur temps ; images de Schrödinger / Heisenberg | |
+| s01 | U(t2,t1) : axe du temps, composition, inverse, U(t,t) = 1 ; U = e^{−iH(t2−t1)} ; unitarité : phaseurs d'énergie à longueur fixe | matrices (oscillateur tronqué) |
+| s02 | ⟨O⟩ = ⟨ψ(0)|U†OU|ψ(0)⟩ ; état cohérent : la tache tourne (S) / l'axe x_H(t) tourne (H), même ⟨x⟩ en direct ; dO_H/dt = i[H, O_H] ; x_H, a†(t) = a†e^{iEt} | 1e−13 |
+| s03 | A(x,t) = ⟨x|e^{−iHt}|0⟩ (1D, m = 1, ε = 0.2) = i m τ K1(ms)/(πs), échelle log : queue hors du cône ∝ e^{−ms} ; boîte : E − m ≥ 2m pour L ≤ π/√8 ≈ 1.11/m | formule fermée vs intégrale 1e−12 |
+| s04 | mesures locales, Terre/Andromède (genre espace), [O(x), O(y)] = 0, champs φ̂(x) ; bilan | |
+Validation : `python3 qft/prototypes/ep08_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
