@@ -38,7 +38,10 @@ class Thumbnail(ThreeDScene):
         sph = Sphere(radius=R, resolution=(48, 96), fill_opacity=1, stroke_width=0, checkerboard_colors=False,
                      fill_color=OCEAN).shift(C)
         gr = grid(parallels=(0, 30, 60), view=V).shift(C)
-        par = polyline([R * 1.004 * g.sph(LAT, t) for t in np.linspace(0, 2 * np.pi, 241)], VEC, 4, 0.9, V, z=1).shift(C)
+        ring = [R * 1.004 * g.sph(LAT, t) for t in np.linspace(0, 2 * np.pi, 241)]
+        BRIGHT = ManimColor("#FFC93C")
+        par = VGroup(polyline(ring, BRIGHT, 22, 0.18, V, z=1), polyline(ring, BRIGHT, 12, 0.35, V, z=1),
+                     polyline(ring, ManimColor("#FFE08A"), 6, 1.0, V, z=2)).shift(C)   # halo + trait vif
         ghosts = VGroup(*[station(p, opacity=0.6, z=3) for p in np.radians(np.arange(45, 360, 45))])
         final = station(2 * np.pi, start_line=True, z=6)
         self.add(sph, gr, par, ghosts, final)
