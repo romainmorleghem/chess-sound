@@ -12,7 +12,7 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
   envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
   Dirac, d'Alembertian, eta, Fermat (fɛɹmˈɑː), Lagrange, Euler-Lagrange, Klein-Gordon, Pierre, phonon(s),
-  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker, Poisson, Ampere déjà corrigés).
+  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker, Poisson, Ampere, Stueckelberg, Ernst déjà corrigés).
   Lettres seules (A, B, C) : passer `speech=` avec « eh, bee, see ». Opérateur « a » : dire « eh », « eh dagger ». La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
 - Indices à l'oral : « x mu », « g mu nu », « x bar mu » sont corrects ; jamais « super » / « sub ».
 
@@ -90,7 +90,7 @@ Validation : `python3 qft/prototypes/ep03_validate.py` → TOUT OK.
 | s06 | bilan | |
 Validation : `python3 qft/prototypes/ep04_validate.py` → TOUT OK.
 
-## Épisode 05 — « Hamiltonians and fields » (brouillon 480p, 8 min 06, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 05 — « Hamiltonians and fields » — VALIDÉ (1080p30, 8 min 06 : `qft/video/ep05/qft_ep05_1080p30.mp4`)
 (La densité lagrangienne de la corde est déjà dans l'épisode 01 : ici, l'accent est mis sur ce qui est nouveau.)
 | Séq | Contenu | Démo exacte |
 |---|---|---|
@@ -102,6 +102,18 @@ Validation : `python3 qft/prototypes/ep04_validate.py` → TOUT OK.
 | s05 | F_μν (matrice E/B), ℒ = −¼FF = ½(E² − B²) ; boost : 6 composantes qui changent, B² − E² = 0.3000 et E·B = −0.1100 fixes ; ∂_λF^{λμ} = J^μ, Gauss, Ampère–Maxwell, continuité | invariants à 1e−15 |
 | s06 | π = ∂ℒ/∂φ̇, ℋ = πφ̇ − ℒ ; corde : impulsion et sa densité d'énergie (cinétique = potentielle), total constant ; ℋ_EM = ½(E² + B²) ; modes → oscillateurs → quanta ; bilan | |
 Validation : `python3 qft/prototypes/ep05_validate.py` → TOUT OK.
+
+## Épisode 06 — « Klein–Gordon » (brouillon 480p, 5 min 30, QC propre) — EN ATTENTE DE RETOURS
+(Chapitre court : 5 pages.)
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | recette de Schrödinger (E → iħ∂ₜ, p → −iħ∇) ; onde plane entrante, phaseurs | |
+| s01 | √ d'un opérateur → on élève au carré : (∂² + m²)φ = 0 ; E = ±√(p² + m²), écart 2m, parabole de Schrödinger tangente ; branche négative sans fond ; phaseurs E > 0 / E < 0 | |
+| s02 | ∂_μj^μ = 0, ρ = i(φ*∂ₜφ − φ∂ₜφ*), onde plane ρ = 2|N|²E ; paquet fréquences + (x = −9) et − (x = −1) : lobe positif et lobe négatif, ∫ρ = 0.4004 constant | somme sur 961 impulsions (période en x ≈ 400) |
+| s03 | m d²x/dτ² = qF dx/dτ : τ → −τ ≡ q → −q ; mouvement hyperbolique exact, même ligne d'univers lue « +q vers le futur » / « −q vers le passé » ; J_em ; absorber (−E, +e, p) = émettre (E, −e, −p) : même état final | |
+| s04 | solution générale = particule entrante + antiparticule sortante ; bilan | |
+Validation : `python3 qft/prototypes/ep06_validate.py` → TOUT OK.
+Piège noté : un paquet en somme discrète sur p est périodique en x (période 2π/Δp) ; toujours intégrer sur moins d'une période.
 
 ## Environnement (session neuve)
 ```bash
