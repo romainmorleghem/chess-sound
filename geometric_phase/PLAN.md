@@ -50,7 +50,7 @@ Notations : sphère de rayon R (Terre), latitude λ, Ω = 2π / jour sidéral (2
 | f02 | Ruban droit : à plat sur l'équateur (cylindre tangent) ; posé à plat à 50° N il suit un grand cercle (géodésique) ; forcé le long du parallèle : bourrelets (bord nord plus court) ; une bande à plat ici doit être courbe | globe 3D + ruban en facettes | 1:14 |
 | f03 | Cône tangent au parallèle de Paris ; même plan tangent → même transport ; on le déroule : secteur 271° = 360° sin λ ; flèche constante, nord (vers la pointe) qui tourne : 271° par rapport au nord ; recollage : 89° par rapport au départ (coin manquant) | cône 3D déroulé (isométrie), schéma plat | 1:42 |
 | f04 | Aucune force ne tord le plan → transport parallèle ; un tour de Terre vu du pôle : 271° ; remarque honnête (approximation, Coriolis donne pareil) ; toutes latitudes : courbe 360° sin λ, bande (équateur), secteur (Paris), disque (pôle) | globe vu d'en haut, station de Paris, schémas plats | 1:44 |
-| f05 | Gauss–Bonnet : virage + courbure = 360° (Paris 271 + 89, triangle 270 + 90, table 360 + 0) ; formule ; surfaces fermées 720° × (1 − trous) ; holonomie = phase géométrique ; suite : fibre, chat, Berry, Aharonov–Bohm | barres, formule, patate, bouée | 2:21 |
+| f05 | Gauss–Bonnet : virage + courbure = 360° (Paris 271 + 89, triangle 270 + 90, table 360 + 0) ; formule ; holonomie = phase géométrique (fin) | barres, formule | 1:30 |
 
 ## Synthèse : phénomènes classiques de phase géométrique (de mémoire, références à confirmer par recherche web)
 - Pendule de Foucault (1851) — holonomie de la sphère.
@@ -71,7 +71,7 @@ Notations : sphère de rayon R (Terre), latitude λ, Ω = 2π / jour sidéral (2
 - Witten (1989) : théorie de Chern–Simons et polynôme de Jones des nœuds.
 
 ## État
-Brouillon 480p complet de l'épisode 1 (≈ 9 min 40) ; `prototypes/validate.py` : 61/61 ; QC_CHECK propre.
+Épisode 1 rendu en 1080p30 (8 min 44, media/gp_video/foucault_1080p30.mp4, non versionné) ; f05 coupé : plus de surfaces fermées, fin sur « only on the shape of the loop » ; `prototypes/validate.py` : 61/61 ; QC_CHECK propre.
 Fichiers : `video/scenes/sphgeo.py` (géométrie : transport, ruban, cône déroulé), `video/scenes/globe.py` (dessin du globe :
 sphère d'abord, puis facettes plates au z_index plus grand, faces cachées omises), `video/scenes/sc.py` (socle ;
 `self.live(fn)` pour un objet fixé à l'écran ET redessiné), `video/render.py` (`--only f03`, `--frames f03`, `-q f`).
