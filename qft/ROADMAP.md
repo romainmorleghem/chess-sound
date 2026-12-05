@@ -12,7 +12,7 @@ OUP 2014), chapitres 0 à 50. Narration anglaise (Kokoro `af_heart`), style somb
 - **Prononciation vérifiée pour chaque terme technique** : `python3 qft/prototypes/pronounce_check.py NN` affiche l'IPA
   envoyée à Kokoro ; corriger dans `qc.IPA` (ex. Lagrangian = ləɡɹˈɑːndʒiən, g doux ; femtometre, Minkowski, Feynman,
   Dirac, d'Alembertian, eta, Fermat (fɛɹmˈɑː), Lagrange, Euler-Lagrange, Klein-Gordon, Pierre, phonon(s),
-  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker, Poisson, Ampere, Stueckelberg, Ernst déjà corrigés).
+  Hermite (ɛɹmˈiːt), eigenstate(s), eigenvalue(s), adjoint, boson(s), fermion(s), Pauli, Kronecker, Poisson, Ampere, Stueckelberg, Ernst, Poincaré, Wigner déjà corrigés ; « Lie » à dire « Lee » via speech=).
   Lettres seules (A, B, C) : passer `speech=` avec « eh, bee, see ». Opérateur « a » : dire « eh », « eh dagger ». La lettre « a » seule se lit comme un article : écrire « eh » (« eh mu »).
 - Indices à l'oral : « x mu », « g mu nu », « x bar mu » sont corrects ; jamais « super » / « sub ».
 
@@ -128,7 +128,7 @@ Toutes les animations de champ sont des simulations sur réseau 1D (saute-mouton
 | s06 | ψ = (φ1 + iφ2)/√2, Argand ; ℒ complexe ; U(1) e^{iα} ; bilan | |
 Validation : `python3 qft/prototypes/ep07_validate.py` → TOUT OK.
 
-## Épisode 08 — « The passage of time » (brouillon 480p, 5 min 30, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 08 — « The passage of time » — VALIDÉ (1080p30, 5 min 30 : `qft/video/ep08/qft_ep08_1080p30.mp4`)
 | Séq | Contenu | Démo exacte |
 |---|---|---|
 | s00 | pas d'opérateur temps ; images de Schrödinger / Heisenberg | |
@@ -137,6 +137,17 @@ Validation : `python3 qft/prototypes/ep07_validate.py` → TOUT OK.
 | s03 | A(x,t) = ⟨x|e^{−iHt}|0⟩ (1D, m = 1, ε = 0.2) = i m τ K1(ms)/(πs), échelle log : queue hors du cône ∝ e^{−ms} ; boîte : E − m ≥ 2m pour L ≤ π/√8 ≈ 1.11/m | formule fermée vs intégrale 1e−12 |
 | s04 | mesures locales, Terre/Andromède (genre espace), [O(x), O(y)] = 0, champs φ̂(x) ; bilan | |
 Validation : `python3 qft/prototypes/ep08_validate.py` → TOUT OK.
+
+## Épisode 09 — « Transformations » (brouillon 480p, 6 min 12, QC propre) — EN ATTENTE DE RETOURS
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | actif / passif ; Û unitaire, U(0) = 1, composition : groupe de Lie | |
+| s01 | p̂ engendre les translations ; paquet déplacé pas à pas, U(a) = e^{−ip̂a} ; état |q⟩ : phase e^{−iqa} ; e^{iĤt}, e^{ip̂·a} | FFT exacte |
+| s02 | U(θ) = e^{−iJ·θ} ; champ de vecteurs : positions seules (faux) vs positions + flèches (juste) ; U†VU = R V(R⁻¹x) | |
+| s03 | représentations : scalaire, vecteur, spin ½ tournés de 0 à 4π (spin ½ : −1 à 2π) ; [J^i, J^j] = iε J^k | |
+| s04 | U|x⟩ = |x+a⟩ vs U†φ(x)U = φ(x−a) (viseur et cible) ; a†_m → e^{im·a}a†_m ; U†ΦU = DΦ(R⁻¹x) | |
+| s05 | boosts e^{iKφ} ; [K¹, K²] = −iJ³ ; boucle x, y, −x, −y : rotation de Thomas–Wigner lue en direct (≈ φ², 78° à φ = 1) ; groupes de Lorentz et de Poincaré ; bilan | polaire exacte |
+Validation : `python3 qft/prototypes/ep09_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
