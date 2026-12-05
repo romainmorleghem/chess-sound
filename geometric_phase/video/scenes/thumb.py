@@ -1,9 +1,9 @@
 """Miniature YouTube 1280×720 (ép. 1) : cd geometric_phase/video/scenes && manim -s -r 1280,720 thumb.py Thumbnail
 Le schéma de f04 : globe vu d'au-dessus du pôle, le parallèle de Paris, et tout autour les sols tangents (disques) avec
-le nord (blanc) et le plan d'oscillation (or), transporté sans tourner (cap = φ sin λ). Au point de départ : le plan au
+le nord (blanc) et le plan d'oscillation (rouge), transporté sans tourner (cap = φ sin λ). Au point de départ : le plan au
 départ (pâle) et après un tour (vif). « FOUCAULT'S PENDULUM IS PURE GEOMETRY »."""
 from sc import np, VGroup, FG, MUTED, VEC, BG, UP, DOWN, LEFT, RIGHT
-from manim import ThreeDScene, Text, BOLD, DEGREES, Sphere, Polygon
+from manim import ThreeDScene, Text, BOLD, DEGREES, Sphere, Polygon, ManimColor
 import sphgeo as g
 from globe import R, PAPER, OCEAN, grid, polyline, flat_arrow, view_dir
 from f04_pendulum import seg
@@ -14,9 +14,10 @@ C = np.array([-2.35, -0.15, 0.0])
 LAT = np.radians(48.85)
 LON0 = -np.pi / 2
 SIZE = 0.48
+SWING = ManimColor("#E5484D")                 # le pendule (plan d'oscillation) : rouge, comme « FOUCAULT'S PENDULUM »
 
 
-def station(phi, swing_color=VEC, opacity=1.0, z=5, start_line=False):
+def station(phi, swing_color=SWING, opacity=1.0, z=5, start_line=False):
     lon = LON0 + phi
     n = g.sph(LAT, lon)
     p = R * 1.01 * n
@@ -41,8 +42,8 @@ class Thumbnail(ThreeDScene):
         ghosts = VGroup(*[station(p, opacity=0.6, z=3) for p in np.radians(np.arange(45, 360, 45))])
         final = station(2 * np.pi, start_line=True, z=6)
         self.add(sph, gr, par, ghosts, final)
-        t1 = Text("FOUCAULT'S", font="DejaVu Sans", weight=BOLD, font_size=96, color=FG)
-        t2 = Text("PENDULUM", font="DejaVu Sans", weight=BOLD, font_size=96, color=FG)
+        t1 = Text("FOUCAULT'S", font="DejaVu Sans", weight=BOLD, font_size=96, color=SWING)
+        t2 = Text("PENDULUM", font="DejaVu Sans", weight=BOLD, font_size=96, color=SWING)
         t3 = Text("IS PURE", font="DejaVu Sans", weight=BOLD, font_size=96, color=VEC)
         t4 = Text("GEOMETRY", font="DejaVu Sans", weight=BOLD, font_size=96, color=VEC)
         txt = VGroup(t1, t2, t3, t4).arrange(DOWN, buff=0.22).scale_to_fit_width(5.6).move_to(np.array([3.95, 0.0, 0]))
