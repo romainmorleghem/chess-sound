@@ -7,7 +7,7 @@
 4. The Geometry Behind Foucault's Pendulum
 5. Foucault's Pendulum and the Curvature of the Earth
 
-(The thumbnail asks "WHY 271°?" over the globe with its paper cone; it complements every title.)
+(The thumbnail: an arrow carried around a triangle on the globe comes back pointing elsewhere, "I NEVER TURNED IT / so why did it turn?". It goes with every title.)
 
 ## Thumbnail
 `geometric_phase/video/thumbnail.png` (1280×720). Source: `geometric_phase/video/scenes/thumb.py`
