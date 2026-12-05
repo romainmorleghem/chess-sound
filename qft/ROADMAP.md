@@ -138,7 +138,7 @@ Validation : `python3 qft/prototypes/ep07_validate.py` → TOUT OK.
 | s04 | mesures locales, Terre/Andromède (genre espace), [O(x), O(y)] = 0, champs φ̂(x) ; bilan | |
 Validation : `python3 qft/prototypes/ep08_validate.py` → TOUT OK.
 
-## Épisode 09 — « Transformations » (brouillon 480p, 6 min 12, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 09 — « Transformations » — VALIDÉ (1080p30, 6 min 12 : `qft/video/ep09/qft_ep09_1080p30.mp4`)
 | Séq | Contenu | Démo exacte |
 |---|---|---|
 | s00 | actif / passif ; Û unitaire, U(0) = 1, composition : groupe de Lie | |
@@ -148,6 +148,18 @@ Validation : `python3 qft/prototypes/ep08_validate.py` → TOUT OK.
 | s04 | U|x⟩ = |x+a⟩ vs U†φ(x)U = φ(x−a) (viseur et cible) ; a†_m → e^{im·a}a†_m ; U†ΦU = DΦ(R⁻¹x) | |
 | s05 | boosts e^{iKφ} ; [K¹, K²] = −iJ³ ; boucle x, y, −x, −y : rotation de Thomas–Wigner lue en direct (≈ φ², 78° à φ = 1) ; groupes de Lorentz et de Poincaré ; bilan | polaire exacte |
 Validation : `python3 qft/prototypes/ep09_validate.py` → TOUT OK.
+
+## Épisode 10 — « Symmetry » (brouillon 480p, 5 min 00, QC propre) — EN ATTENTE DE RETOURS
+Simulations sur réseau 1D (`e10.py`, L = 120, N = 2400, masse m²(x, t) possible).
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | invariant ≠ conservé ; translation ↔ impulsion, rotation ↔ moment cinétique, temps ↔ énergie | |
+| s01 | ∂L/∂x = ṗ ; bol rond (L = 1.080 fixe) vs bol écrasé (L oscille, change de signe), E conservée | RK4, 1e−13 |
+| s02 | dérivation de Noether : Dφ, Π^μ, W^μ, J^μ_N = Π^μDφ − W^μ, Q = ∫J⁰ ; recette en 5 étapes | |
+| s03 | T^{μν}, P⁰ = ∫ℋ, P^k ; collision φ⁴ (λ = 3) : E = 4.240, P = 0.195 constants ; fenêtre : continuité locale | 2e−4, flux 8e−3 |
+| s04 | colline de masse m²(x) : E constante, P s'inverse ; masse pulsée m²(t) : P fixe, E grandit (1.6 → 6.1) | |
+| s05 | charges de Lorentz Q^{ij}, Q^{0i} ; centre d'énergie = x0 + (P/E) t à travers la collision ; bilan | 4e−4 |
+Validation : `python3 qft/prototypes/ep10_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
