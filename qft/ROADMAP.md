@@ -103,7 +103,7 @@ Validation : `python3 qft/prototypes/ep04_validate.py` → TOUT OK.
 | s06 | π = ∂ℒ/∂φ̇, ℋ = πφ̇ − ℒ ; corde : impulsion et sa densité d'énergie (cinétique = potentielle), total constant ; ℋ_EM = ½(E² + B²) ; modes → oscillateurs → quanta ; bilan | |
 Validation : `python3 qft/prototypes/ep05_validate.py` → TOUT OK.
 
-## Épisode 06 — « Klein–Gordon » (brouillon 480p, 5 min 30, QC propre) — EN ATTENTE DE RETOURS
+## Épisode 06 — « Klein–Gordon » — VALIDÉ (1080p30, 5 min 30 : `qft/video/ep06/qft_ep06_1080p30.mp4`)
 (Chapitre court : 5 pages.)
 | Séq | Contenu | Démo exacte |
 |---|---|---|
@@ -114,6 +114,19 @@ Validation : `python3 qft/prototypes/ep05_validate.py` → TOUT OK.
 | s04 | solution générale = particule entrante + antiparticule sortante ; bilan | |
 Validation : `python3 qft/prototypes/ep06_validate.py` → TOUT OK.
 Piège noté : un paquet en somme discrète sur p est périodique en x (période 2π/Δp) ; toujours intégrer sur moins d'une période.
+
+## Épisode 07 — « How to write down a theory » (brouillon 480p, 6 min 12, QC propre) — EN ATTENTE DE RETOURS
+Toutes les animations de champ sont des simulations sur réseau 1D (saute-mouton, `e07.py`, L = 40, N = 800).
+| Séq | Contenu | Démo exacte |
+|---|---|---|
+| s00 | la chaîne ℒ → Euler–Lagrange → équation → ondes → particules | |
+| s01 | ℒ = ½(∂φ)², ∂²φ = 0 ; deux impulsions se croisent, φ = φ_a + φ_b (1e−14) ; E = |p| sans gap | réseau |
+| s02 | + ½m²φ² (potentiel parabolique) ; Klein–Gordon, gap m ; bosse lâchée : m = 0 se scinde proprement, m = 1 laisse un sillage | dispersion du réseau |
+| s03 | + Jφ ; source statique e^{−m|x|}/2m (curseur m, portée 1/m) ; source oscillante Ω = 1 : m = 0.6 rayonne, m = 1.6 reste local (< 1 %) | réseau |
+| s04 | φ⁴ : potentiel non parabolique ; collision λ = 0 / λ = 6, superposition violée (écart 1.26), pointillés = pulses isolés | énergie conservée 1e−4 |
+| s05 | deux champs, U = g(φ1²+φ2²)² ; flèches (φ1, φ2) ; rotation θ : E = 4.774305 fixe ; tourner puis évoluer = évoluer puis tourner (fantômes) ; SO(2) | 5e−15 |
+| s06 | ψ = (φ1 + iφ2)/√2, Argand ; ℒ complexe ; U(1) e^{iα} ; bilan | |
+Validation : `python3 qft/prototypes/ep07_validate.py` → TOUT OK.
 
 ## Environnement (session neuve)
 ```bash
